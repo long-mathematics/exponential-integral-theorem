@@ -40,7 +40,7 @@
       "source": "papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex",
       "source_sha256": "438864ccb4699292ef3408126e4d79efbd7ab8d351319f7be04a85b0457b11bf",
       "pdf": "output/pdf/relative-exponential-nori-ayoub.pdf",
-      "pdf_sha256": "34ea24b84e5035e34feba4415ea5aee7259e065b1b7fa3cd584e63152ebec864",
+      "pdf_sha256": "55b1e65d5f70d32f7e7f930040b6fa694105037fe6dfae2e416740eac9ebbc92",
       "pages": 42
     },
     {
@@ -54,14 +54,14 @@
       "source": "papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex",
       "source_sha256": "c56adf069f4539403e64915c726ec6fb913878082af26f210b9db4943beadaa7",
       "pdf": "output/pdf/polynomial-flag-exponential-periods.pdf",
-      "pdf_sha256": "ed9f12134f83e8b743e16839f9a0a74a623d96d8715bc9f8ab21188524febc10",
+      "pdf_sha256": "bb88e42dccdcaa8b1ec7f141928996a3eac06391657a488399110d2fbdd3f716",
       "pages": 29
     },
     {
       "source": "papers/06-exponential-factorial-moments/exponential-factorial-moments.tex",
       "source_sha256": "87d05cd3aa88001add87f8e010ec351a607b26279de2ec2ec388fe699e43d73e",
       "pdf": "output/pdf/exponential-factorial-moments.pdf",
-      "pdf_sha256": "b06d1d6f1a931055cbc0a8cb8ced4c7bec8bffa810f8e08eb4d07ade40751e96",
+      "pdf_sha256": "0ec2c1f315bbc05ff0384cad8946ba1027637539097033cd2f76713915c5c2ba",
       "pages": 12
     },
     {
