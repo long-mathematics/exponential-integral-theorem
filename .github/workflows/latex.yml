@@ -28,6 +28,9 @@ jobs:
         run: PATH=/usr/bin:$PATH make test
       - name: Compile and verify committed PDFs
         run: make check
+      - name: Build diagnostic snapshots after a failed check
+        if: failure()
+        run: make pdf
       - name: Upload compiled PDFs and logs
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

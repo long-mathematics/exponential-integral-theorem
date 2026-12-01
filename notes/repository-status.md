@@ -2,6 +2,10 @@
 
 This page is the single entry point for the repository's revision history, mathematical audit records, repair notes, and current review boundaries. The root [README](../README.md) describes the papers as they stand now; this page explains how that state was reached.
 
+## November 30 submission revision
+
+The [dated audit](provenance/papers-iv-vi-submission-audit-2026-11-30.md) reviews IV–VI and current arXiv/Hexagon overlap. IV adds a finite presentation for arbitrary Gamma subpackets; V adds an attributed quantitative E-function corollary; VI adds a first radial correction, positive integer Gamma weights, and eventual nonvanishing for its complex-parameter families. The latter strengthens the October infinite-nonvanishing conclusion.
+
 ## Current snapshot
 
 | Area | Current status |
@@ -11,7 +15,7 @@ This page is the single entry point for the repository's revision history, mathe
 | Paper III | Current polynomial Kontsevich–Zagier theorem and supplement retained. September audit/repair is integrated; October 5 prior-art framing and the normalized quadratic comparison are integrated. |
 | Paper IV | The canonical manuscript uses the arithmetic mixed-sheaf realization replacement, including its enhancement, tensor and absolute-comparison proofs. The separate October 5 lissity and geometric-origin repairs remain integrated; the realization-to-arithmetic-to-PV chain has the scoped follow-up audit linked below. |
 | Paper V | Two-level comparison: (W),(M) and actual detection give linear comparison and scalar transcendence without (Q)/(R) or (F). Full independence uses finite root separation (R) and intrinsic boundary disjointness, with spectral/rank certificates. The full weighted (M),(R) locus is nonempty Zariski open. Positive extrema, including critical value zero, and a directly proved noncoprime rank-three application are included; elliptic and rank-six examples are retained. |
-| Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; carefully separated complex-scale FC and eventual-nonvanishing conclusions. |
+| Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; eventual nonvanishing at complex scales outside the stated algebraic exceptions, without claiming nonzero limiting periods there. |
 | Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. Neither unrestricted simplex nonvanishing nor actual multichain formal/numerical completeness is asserted. |
 | Build | make test, make pdf, and make check are the repository validation entry points. The committed PDF manifest records current source/PDF hashes and page counts. |
 

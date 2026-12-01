@@ -81,6 +81,8 @@ The Morse and separated-difference conditions hold on a **nonempty Zariski-open 
 
 The proof uses direct simple-spectrum formal diagonalization and stable-lattice boundary obstruction. The fields use **only the specified faces**, not all compact line periods. Multiple chains/phases and unrestricted formal completeness are not claimed. The actual comparison does not depend on Paper IV or on companion formal-comparison theorems.
 
+The November revision adds a quantitative specialization corollary by applying Adamczewski–Faverjon's E-function estimate to the actual combined boundary-and-moment system. The estimate is explicitly attributed; the new use here is its application to the concrete comparison theorem.
+
 The [October 10 integration audit](notes/provenance/papers-v-vi-audit-2026-10-10.md) records the new proof interfaces and scope. The [pre-two-level source/PDF archive](notes/archives/2026-10-10-paper-v-before-two-level/README.md) preserves the preceding canonical V unchanged. The [October 6 candidate and audit](notes/candidates/2026-10-06-single-chain/README.md), [corrected successor](notes/candidates/2026-10-06-single-chain/successor/generic-single-chain-theorem-v2.tex), and [integration record](notes/provenance/paper-v-single-chain-integration-2026-10-06.md) retain their historical status. The [earlier archived manuscript](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.tex) and [its PDF](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.pdf) retain the separate geometric and multicolumn material, which is not used as an unproved input to the current comparison.
 
 ### Paper VI — Exponential periods and factorial moments
@@ -95,13 +97,17 @@ The [October 10 integration audit](notes/provenance/papers-v-vi-audit-2026-10-10
 
 The simplex has coordinate volume $1/(n-1)!$. A nonzero limit proves that every sufficiently large factorial moment is nonzero, which is stronger than the Factorial Conjecture conclusion for that polynomial.
 
+The November revision computes the first correction with an $O(m^{-2})$ remainder. A nonzero first correction proves eventual nonvanishing even when the leading period vanishes; an explicit complex quadratic example exhibits this. Replication of variables extends the limit and correction to positive integer Gamma weights.
+
 **Explicit families.** An odd-degree weighted planar family works at every nonzero algebraic scale in every dimension, with degree increasing with dimension. A second elliptic construction gives degree-four flat-top families in every dimension. For it, a characteristic-five twisted-remainder argument proves an all-exponent nonexactness theorem whenever $v(\xi)\le0$ at some place above five; the same choice $\xi=101i$ works in every dimension. Exact polynomial gcd checks remove all algebraic parameter exceptions for dimensions $3\le n\le103$. This finite range is not extrapolated to all exponents.
 
 A block-radial theorem supplies nonflat families with arbitrarily many active angular blocks and arbitrary lower-degree cross-block couplings. The degree-next-to-top angular correction is controlled; arbitrary coupling in that layer is not established. The analytic limits and certificates are proved in VI; its transcendence/nonvanishing input is Paper V, not a re-audit of that paper's global geometry.
 
-**Complex scales and limits of the result.** Algebraic specialization extends the FC conclusion to complex scales outside the specified finite algebraic exception sets; power closure gives infinitely many nonzero moments. This does not prove eventual nonvanishing or a nonzero radial limit at every transcendental scale. Neither unrestricted FC(n), arbitrary algebraic polynomial-phase simplex nonvanishing, nor multicolumn independence is asserted.
+**Complex scales and limits of the result.** Specializing the equations indexed by a hypothetical infinite zero set proves eventual nonvanishing at complex scales outside the specified finite algebraic exception sets. Thus the odd-degree family works at every complex scale, and so does the quartic family in dimensions 3 through 103. This strengthens the October conclusion of infinitely many nonzero moments. It does not establish a nonzero radial limit at every transcendental scale or an effective uniform threshold. Neither unrestricted FC(n), arbitrary algebraic polynomial-phase simplex nonvanishing, nor multicolumn independence is asserted.
 
 ## Status
+
+The [November 30 audit and revisions](notes/provenance/papers-iv-vi-submission-audit-2026-11-30.md) records the submission assessment for IV–VI, recent literature, and the strengthenings applied before deposit.
 
 These are working research drafts. Compilation and computational checks do not constitute independent peer review or formal verification.
 
