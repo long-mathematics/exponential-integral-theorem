@@ -11,9 +11,9 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 | I | Algebraic Exponential Integrals: Transcendence and Linear Relations | [Read PDF](output/pdf/exponential-integral-theorem.pdf) | [Source](papers/01-exponential-integral-theorem/exponential-integral-theorem.tex) |
 | II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) |
 | III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) |
-| IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) |
-| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) |
-| VI | Exponential Periods and Factorial Moments | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) |
+| IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem · [Hexagon](https://hexagonmath.org/2612.00056v1) | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) |
+| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields · [Hexagon](https://hexagonmath.org/2612.00057v1) | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) |
+| VI | Exponential Periods and Factorial Moments · [Hexagon](https://hexagonmath.org/2612.00058v1) | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) |
 
 The PDFs are committed snapshots of the corresponding sources, not expiring build-artifact links. Access follows the repository's visibility.
 
