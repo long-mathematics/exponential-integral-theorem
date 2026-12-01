@@ -66,4 +66,8 @@ The exact suite passes 25 tests, including the existing 101 gcd checks, normal f
 
 All 12 managed documents compile locally. The local Ubuntu 26.04 TeX distribution produces layout differences from the repository's established Ubuntu 24.04 snapshots, already present before this revision. Unrelated PDF snapshots are preserved. The CI diagnostic build produces fresh artifacts after a failed comparison without changing that failure to a success; revised snapshots are then verified by the original check.
 
-Final CI, visual inspection and deposit identifiers are recorded in the completion entry below.
+### Completion of the manuscript audit
+
+The revised snapshots were taken from the established Ubuntu 24.04 build, with all unrelated snapshots preserved. [CI run 46577016464](https://github.com/long-mathematics/exponential-integral-theorem/actions/runs/46577016464) passed the original `make test` and `make check` on commit `e403bee26946aad15d3113571e61582048e53697`. All 83 pages of the three revised PDFs were rendered and visually inspected, including separate inspection of the new formulas and specialization proof. No clipping, missing formulas, or broken references were found. Paper VI retains one nonfatal underfull bibliography box.
+
+The source packages contain the canonical TeX and, for V and VI, the relevant exact-check scripts under `anc/`. Private Hexagon drafts have been prepared; preparation and successful compilation are not submission or acceptance. Public deposit identifiers, if assigned, belong in a later submission record. The audit verdict remains that IV, V and VI are suitable for submission as research preprints with their stated hypotheses and limits; specialist refereeing and formal verification remain distinct from this audit.
