@@ -102,7 +102,7 @@
 \title{Relative Exponential Periods on Polynomial Chains:\\
 Algebraic Independence over Fixed Boundary Fields}
 \author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier: \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}}}
-\date{September 2026}
+\date{November 2026}
 
 
 \newcommand{\Hq}{H_q^2}
@@ -172,7 +172,9 @@ used here belong to the exponential Kontsevich--Zagier framework
 one actual column over its fixed boundary field. They do not assert a
 presentation of all formal exponential-period relations. The functional and
 numerical independence proofs do not use the companion formal-comparison
-theorems or Paper IV.
+theorems or Paper IV. Papers~I--III \cite{PaperI,PaperII,PaperIII} concern
+the affine-line theory; the present paper supplies a separate
+two-dimensional comparison with explicit geometric hypotheses.
 
 \paragraph{Structure and previous version.}
 Section~\ref{sec:boundary-construction} constructs actual systems and their
@@ -193,7 +195,10 @@ withdrawn; it is not restored by this theorem.
 comparison without root or boundary separation, the positive-domain extremum
 detector, finite root separation and its Zariski-open locus, and the noncoprime
 rank-three application. It retains the 6 October single-chain proof and both
-of its examples. The author list and original month-year date are unchanged.
+of its examples. The November revision adds the quantitative consequence
+in Section~\ref{sec:quantitative} and updates the literature comparison.
+The original manuscript was dated September 2026; the displayed date is
+the date of this revision, and the author list is unchanged.
 The factorial-moment applications are developed separately in Paper~VI
 \cite{PaperVI}; the present proofs do not depend on that paper.
 
@@ -1467,6 +1472,49 @@ all such $\xi$.
 so algebraicity forces all $a_{r,m}(\xi)=0$ by (iii), which gives the exactness;
 conversely exactness gives membership by Stokes. \qed
 
+\subsection{Quantitative specialization}\label{sec:quantitative}
+The following quantitative consequence uses the recent general
+$E$-function estimate of Adamczewski and Faverjon; the estimate itself is
+not a new transcendence theorem of this paper.
+
+\begin{corollary}[A measure for the actual moments]\label{cor:measure}
+Assume Theorem~\ref{thm:main}. Choose a finite closed boundary vector
+$B(z)$ as in Theorem~\ref{thm:boundary-system}, and put
+$\tau=\mu+\trdeg_{k(z)}K_{\partial,0}$. Fix $\xi\in k^\times$.
+There is $C_2>0$, and for each integer $d\ge1$ there is $C_1(d)>0$,
+such that for every integer-coefficient polynomial $P$ of degree at most
+$d$ in the coordinates of $B$ and $M$,
+\[
+ P(B(\xi),M(\xi))\ne0
+ \quad\Longrightarrow\quad
+ |P(B(\xi),M(\xi))|\ge C_1(d)H(P)^{-C_2d^\tau}.
+\]
+Here $H(P)$ is the maximum absolute coefficient. The nonvanishing
+condition holds whenever $P(B(\xi),X)$ is not the zero polynomial in
+$X$. In particular it holds for every nonzero polynomial in the moment
+coordinates alone. The constants may depend on the fixed system and
+$\xi$; no explicit numerical values are claimed here.
+\end{corollary}
+\begin{proof}
+The closed combined vector $(B,M)$ consists of $E$-functions, has
+functional transcendence degree $\tau$, and its system is regular at
+$\xi$. Apply \cite[Theorem~1.1, case (E)]{AdamczewskiFaverjonMeasures}.
+For degrees at most $d$, take the minimum of its finitely many
+degree-dependent positive constants. The final assertion follows from
+independence over $K_{\partial,\xi}$ in Theorem~\ref{thm:main}(iii).
+\end{proof}
+
+General algorithms for algebraic relations among $E$-function values
+already exist \cite{AdamczewskiFaverjonRelations}. Here the geometric
+comparison identifies the relations in a concrete boundary-relative
+form, and the Laurent remainder is a direct finite certificate for a
+given amplitude. The recent solution of the ordinary differential
+Ritt problem \cite{FangFreitagHarrisonTrainor} provides a separate
+decidability result for differential prime components. It does not
+identify the solution selected by an integration chain or replace the
+arithmetic specialization argument. We use no unimplemented
+component-selection algorithm in the comparison theorem.
+
 \section{The rank-six example}\label{sec:example}
 
 Let $q=x^4+y^3+xy-y$, so $(a,b)=(4,3)$, $\mu=6$,
@@ -1950,6 +1998,16 @@ remaining errors.
 \small
 \begin{thebibliography}{99}
 
+\bibitem{AdamczewskiFaverjonRelations} B.~Adamczewski and C.~Faverjon,
+\emph{Relations alg\'ebriques entre valeurs de $E$-fonctions ou de
+$M$-fonctions}, C. R. Math. \textbf{362} (2024), 1215--1241.
+\href{https://doi.org/10.5802/crmath.634}{doi:10.5802/crmath.634}.
+
+\bibitem{AdamczewskiFaverjonMeasures} B.~Adamczewski and C.~Faverjon,
+\emph{Algebraic independence measures for values of $E$-functions and
+$M$-functions}, preprint, 2025,
+\href{https://arxiv.org/abs/2502.09999v1}{arXiv:2502.09999v1}.
+
 \bibitem{AGV} V.~I.~Arnold, S.~M.~Gusein-Zade, A.~N.~Varchenko,
  \emph{Singularities of Differentiable Maps}, vol.~II, Birkh\"auser, 1988.
 
@@ -1977,6 +2035,10 @@ in \emph{Mathematics Unlimited--2001 and Beyond},
 Springer, Berlin, 2001, pp.~771--808.
 \href{https://doi.org/10.1007/978-3-642-56478-9_39}{doi:10.1007/978-3-642-56478-9\_39}.
 
+\bibitem{FangFreitagHarrisonTrainor} J.~Fang, J.~Freitag, and
+M.~Harrison-Trainor, \emph{The Ritt problem is decidable}, preprint, 2026,
+\href{https://arxiv.org/abs/2611.27008v1}{arXiv:2611.27008v1}.
+
 \bibitem{MilneAG}J.~S.~Milne,
 \emph{Algebraic Groups: The Theory of Group Schemes of Finite Type
  over a Field}, Cambridge Studies in Advanced Mathematics, vol.~170,
@@ -1984,7 +2046,7 @@ Cambridge University Press, 2017, Proposition~15.15 and Corollary~22.43.
 \href{https://www.jmilne.org/math/Books/iAG2017.pdf}{Author-hosted text}.
 
 \bibitem{PaperVI} C.~D.~Long and A.-A.~Le~Blanc,
- \emph{Exponential Periods and Factorial Moments}, Paper~VI, October 2026,
+ \emph{Exponential Periods and Factorial Moments}, Paper~VI, November 2026,
  working manuscript in the same repository.
 
 \bibitem{PaperVPrevious} C.~D.~Long and A.-A.~Le~Blanc,
@@ -1993,6 +2055,21 @@ Cambridge University Press, 2017, Proposition~15.15 and Corollary~22.43.
  Paper~V, September 2026; repository snapshot
  \href{https://github.com/long-mathematics/exponential-integral-theorem/tree/d5ae8f9081c7bc34d1622316bd8463482f244395}{d5ae8f90},
  inspected 6 October 2026.
+
+\bibitem{PaperI} C.~D.~Long and A.-A.~Le~Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+Paper~I, Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.00736v1}{hexagon:2611.00736v1}.
+
+\bibitem{PaperII} C.~D.~Long and A.-A.~Le~Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential Periods
+on the Affine Line}, Paper~II, Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.00737v1}{hexagon:2611.00737v1}.
+
+\bibitem{PaperIII} C.~D.~Long and A.-A.~Le~Blanc,
+\emph{A Polynomial Kontsevich--Zagier Theorem for Compact Exponential
+Periods on the Affine Line}, Paper~III, Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.00738v1}{hexagon:2611.00738v1}.
 
 \bibitem{Sabbah}C. Sabbah, \emph{Hypergeometric periods for a tame polynomial},
 Portugal. Math. \textbf{63} (2006), 173--226.

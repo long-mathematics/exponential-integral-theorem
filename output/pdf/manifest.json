@@ -38,10 +38,10 @@
     },
     {
       "source": "papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex",
-      "source_sha256": "82bca80220ecf54a5f10f90951430cf6d14ae4df386a39a946985f719797ea55",
+      "source_sha256": "438864ccb4699292ef3408126e4d79efbd7ab8d351319f7be04a85b0457b11bf",
       "pdf": "output/pdf/relative-exponential-nori-ayoub.pdf",
-      "pdf_sha256": "a2d9b69c0e8ded97d92b5837f76402af6503110f1d3ca6cc6a5d7c722bc256bc",
-      "pages": 41
+      "pdf_sha256": "55b1e65d5f70d32f7e7f930040b6fa694105037fe6dfae2e416740eac9ebbc92",
+      "pages": 42
     },
     {
       "source": "papers/04-relative-exponential-nori-ayoub/repairs/paper-iv-repair-note.tex",
@@ -52,17 +52,17 @@
     },
     {
       "source": "papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex",
-      "source_sha256": "32dbf4c1dc93bb807769338dd43a49bf4eb43b96c8a5ba5c078b4059f0ee59e9",
+      "source_sha256": "c56adf069f4539403e64915c726ec6fb913878082af26f210b9db4943beadaa7",
       "pdf": "output/pdf/polynomial-flag-exponential-periods.pdf",
-      "pdf_sha256": "9c69990246e7c364e2b79d6a275df58b6b0896d224b7081d18c5a593e57d6169",
-      "pages": 28
+      "pdf_sha256": "bb88e42dccdcaa8b1ec7f141928996a3eac06391657a488399110d2fbdd3f716",
+      "pages": 29
     },
     {
       "source": "papers/06-exponential-factorial-moments/exponential-factorial-moments.tex",
-      "source_sha256": "d038dc4dcb464c18a8df93457b862b6edbeb0583445cde0d2473ff51179bc87b",
+      "source_sha256": "87d05cd3aa88001add87f8e010ec351a607b26279de2ec2ec388fe699e43d73e",
       "pdf": "output/pdf/exponential-factorial-moments.pdf",
-      "pdf_sha256": "e9371cd9803dbeea202b8efc5c7e543374857c78aa6f65172b5781958e0e98aa",
-      "pages": 11
+      "pdf_sha256": "0ec2c1f315bbc05ff0384cad8946ba1027637539097033cd2f76713915c5c2ba",
+      "pages": 12
     },
     {
       "source": "notes/eit-structural-companion.tex",

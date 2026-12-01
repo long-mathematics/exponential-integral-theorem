@@ -101,7 +101,7 @@
 
 \title{Exponential Periods and Factorial Moments}
 \author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier: \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}}}
-\date{October 2026}
+\date{November 2026}
 
 
 \newcommand{\Hq}{H_q^2}
@@ -126,6 +126,8 @@
 We relate factorial moments of complex polynomials to compact exponential
 periods on simplices. An exact radial limit depends only on the highest two
 homogeneous layers and tolerates arbitrary complex lower-degree terms.
+We compute the first correction with an $O(m^{-2})$ remainder; it also
+detects eventual nonvanishing when the leading period vanishes.
 Using the linear comparison theorem of Paper V, we obtain explicit families
 with eventually nonzero factorial moments in every dimension. One family
 allows every nonzero algebraic phase parameter, with degree increasing with
@@ -136,10 +138,10 @@ parameter exceptions through dimension 103.
 
 A block-radial limit gives nonflat families with arbitrarily many active
 angular variables and arbitrary lower-degree cross-block couplings. Algebraic
-specialization extends the Factorial-Conjecture conclusion to the indicated
-complex-parameter families; power closure gives infinitely many nonzero
-moments there. These conclusions are distinguished from eventual
-nonvanishing of moments, which follows from a nonzero limiting period.
+specialization of any hypothetical infinite set of zero moments extends
+eventual nonvanishing to the indicated complex-parameter families, even
+when their limiting period vanishes. The threshold may depend on the
+parameters; no uniform threshold is asserted.
 No unrestricted Factorial Conjecture or arbitrary-simplex nonvanishing
 theorem is asserted.
 \end{abstract}
@@ -161,7 +163,7 @@ Equivalently,
 \end{equation}
 The Factorial Conjecture asks whether
 $\Lcal_n(f^m)=0$ for all integers $m\ge1$ forces $f=0$; see
-\cite{EdoEssen}. We say that a nonzero polynomial \emph{satisfies the FC
+\cite{EssenWrightZhao,EdoEssen}. We say that a nonzero polynomial \emph{satisfies the FC
 conclusion} when at least one of these moments is nonzero. This paper proves
 that conclusion for structured families, not for all polynomials in any new
 dimension. It does not address the consecutive-moment assertion of the
@@ -175,19 +177,37 @@ The principal distinction is between three statements:
  \ \Longrightarrow\
  \text{the FC conclusion}.
 \]
-A nonzero radial limit proves the first. Algebraic specialization alone
-proves the last; power closure supplies the middle statement in our families.
+A nonzero radial limit proves the first. Specializing the equations indexed
+by a hypothetical infinite zero set also transfers the first statement
+from algebraic to complex parameters. This stronger use of specialization
+does not establish nonvanishing of the limiting period.
 
 \paragraph{Results.}
 Theorem~\ref{thm:radial} identifies the normalized radial limit.
+Proposition~\ref{prop:first-correction} computes its first correction,
+and Corollary~\ref{cor:integer-gamma} extends the limit to positive integer
+Gamma weights.
 Theorem~\ref{thm:odd-family} gives an all-dimensional family for every
 algebraic scale, using an interior extremum and no critical-root separation.
 Theorems~\ref{thm:modfive} and~\ref{thm:elliptic-family} give a quartic family
 with a parameter class uniform in dimension. Proposition~\ref{prop:finite}
 records the exact finite exception-free range. Theorem~\ref{thm:block-limit}
 and Corollary~\ref{cor:block-family} give nonflat analogues. Finally,
-Section~\ref{sec:complex} treats complex parameters without claiming
-nonzero limiting periods at every transcendental scale.
+Section~\ref{sec:complex} proves eventual nonvanishing for complex parameters
+without claiming nonzero limiting periods at every transcendental scale.
+
+\paragraph{Revision and related work.}
+The November 2026 revision adds the first radial correction, positive integer
+Gamma weights, and eventual nonvanishing at complex parameters to the
+October manuscript. The last strengthening uses specialization of an
+infinite subset of the moment equations, not only of all positive moments.
+Long's separate two-variable paper \cite{LongFC2} treats arbitrary
+bivariate polynomials, with its stated dependence on Paper~I in the flat
+case; it is not an input here. Recent preprints of van Rijn \cite{VanRijn}
+and Barez \cite{Barez} address, respectively, the Strong Factorial Conjecture
+for univariate binomials and for the family
+$X_1\cdots X_m(\mu_1X_1+\cdots+\mu_mX_m)$. Their consecutive-moment
+conclusions concern different families and are not used in our proofs.
 
 \paragraph{Dependency.}
 Our analytic limits and finite algebraic certificates are proved here.
@@ -258,6 +278,102 @@ its $m$th moment by $\lambda^m$. Both operations preserve the indicated
 nonvanishing conclusions. No sign assumption on the coefficients of $f$
 or on its lower layers is used.
 \end{remark}
+
+\begin{proposition}[The first radial correction]\label{prop:first-correction}
+In Theorem~\ref{thm:radial}, suppose $D\ge2$, and put
+$A=f_{D-1}|_{\Delta_{n-1}}$ and $B=f_{D-2}|_{\Delta_{n-1}}$. Then
+\begin{equation}\label{eq:first-correction}
+ \frac{\Lcal_n(f^m)}{\Gamma(Dm+n)}
+ =I_0+\frac{I_1}{m}+O(m^{-2}),
+\end{equation}
+where
+\[
+ I_0=\int_{\Delta_{n-1}}e^{A/D}\,dt,\qquad
+ I_1=\int_{\Delta_{n-1}}e^{A/D}
+ \left(\frac{B}{D^2}-\frac{(D-1)A^2}{2D^3}
+                    -\frac{(n-1)A}{D^2}\right)dt.
+\]
+The error is uniform when the coefficients of the homogeneous layers range
+over a bounded set, with $n,D$ fixed. In particular, if $I_0=0$ and
+$I_1\ne0$, every sufficiently large factorial moment is nonzero.
+\end{proposition}
+\begin{proof}
+Use the coefficients $C_{m,\mathbf k}$ from the proof of
+Theorem~\ref{thm:radial} and write $e=J-K$. Restrict first to
+$K\le m^{1/8}$. Taylor expansion of the logarithms of the two falling
+factorials, uniformly in this range, gives, for $\mathbf k=(k,0,\ldots,0)$,
+\[
+ C_{m,\mathbf k}=D^{-k}\left[
+ 1-\frac{(D-1)k(k-1)/2+(n-1)k}{Dm}
+ +O\!\left(\frac{(1+k)^4}{m^2}\right)\right].
+\]
+For $e=1$ the only possibility is $\mathbf k=(k,1,0,\ldots,0)$, and
+\[
+ C_{m,\mathbf k}=\frac{D^{-(k+2)}}m
+ \left[1+O\!\left(\frac{(1+k)^2}{m}\right)\right].
+\]
+For $e\ge2$, every denominator factor is at least $Dm/2$ for sufficiently
+large $m$ in this range. Hence
+\[
+ 0\le C_{m,\mathbf k}\le(2/D)^Jm^{-e}
+ \le m^{-2}\max(1,2/D)^{DK}.
+\]
+All error terms are summable against
+$\prod_j\|A_j\|_\infty^{k_j}/k_j!$. The discarded range
+$K>m^{1/8}$ contributes less than every fixed negative power of $m$:
+use $C_{m,\mathbf k}\le1$ and
+\[
+ \sum_{|\mathbf k|=K}\prod_j\frac{\|A_j\|_\infty^{k_j}}{k_j!}
+ =\frac{(\sum_j\|A_j\|_\infty)^K}{K!}.
+\]
+The tails of the displayed approximating series, including their polynomial
+factors in $k$, have the same property. Summing $e=0$ uses
+$\sum k u^k/k!=ue^u$ and $\sum k(k-1)u^k/k!=u^2e^u$,
+with $u=A/D$; summing $e=1$ gives $Be^{A/D}/(D^2m)$.
+Integration gives the formula and the stated uniformity.
+If $I_0=0$ and $I_1\ne0$, multiply \eqref{eq:first-correction} by $m$.
+\end{proof}
+
+\begin{example}[A vanishing leading period]\label{ex:zero-leading}
+Let $n=D=2$ and
+$f=(x_1+x_2)^2+4\pi i x_1$. With $t=t_1$, we have $A=4\pi i t$,
+$B=0$, and
+\[
+ I_0=\int_0^1e^{2\pi i t}\,dt=0,\qquad
+ I_1=\int_0^1e^{2\pi i t}(\pi^2t^2-\pi i t)\,dt
+     =-\frac{\pi i}{2}.
+\]
+Thus $\Lcal_2(f^m)/\Gamma(2m+2)=-\pi i/(2m)+O(m^{-2})$.
+This eventual nonvanishing is not detected by the leading limit alone.
+The coefficients in this example are complex, not all algebraic.
+\end{example}
+
+\begin{corollary}[Positive integer Gamma weights]\label{cor:integer-gamma}
+Let $\alpha_1,\ldots,\alpha_n$ be positive integers and
+$a=\sum_i\alpha_i$. Define
+$\Lcal_{\boldsymbol\alpha}(x^{\mathbf e})=\prod_i(\alpha_i)_{e_i}$,
+where $(\alpha)_e=\Gamma(\alpha+e)/\Gamma(\alpha)$.
+For $f$ as in Theorem~\ref{thm:radial},
+\[
+ \lim_{m\to\infty}
+ \frac{\Lcal_{\boldsymbol\alpha}(f^m)}{\Gamma(Dm+a)}
+ =\frac1{\prod_i\Gamma(\alpha_i)}
+  \int_{\Delta_{n-1}} e^{f_{D-1}(t)/D}
+                       \prod_i t_i^{\alpha_i-1}\,dt.
+\]
+For $D\ge2$ the first-correction formula also holds with $n$ replaced by
+$a$ and with this weighted measure. Either nonvanishing criterion above
+therefore applies to these weighted factorial moments.
+\end{corollary}
+\begin{proof}
+Replace $x_i$ by a sum of $\alpha_i$ independent variables. For each monomial
+the ordinary factorial functional of these $a$ variables gives
+$e_i!\binom{e_i+\alpha_i-1}{\alpha_i-1}=(\alpha_i)_{e_i}$ on block $i$.
+The top homogeneous part remains the $D$th power of the total sum.
+Apply the radial limit and first correction in dimension $a$. Slicing its
+simplex by the block sums gives the measure
+$\prod_i t_i^{\alpha_i-1}dt/\prod_i(\alpha_i-1)!$, proving both assertions.
+\end{proof}
 
 \section{The exponential-period input}\label{sec:input}
 For a real algebraic polynomial phase
@@ -618,29 +734,35 @@ coupled angular phases at that degree would require a new nonvanishing
 argument. No several-phase comparison theorem is used to multiply the
 individual nonzero numbers.
 
-\section{Complex parameters and power closure}\label{sec:complex}
+\section{Eventual nonvanishing at complex parameters}\label{sec:complex}
 \begin{lemma}[Algebraic specialization of moment equations]\label{lem:specialization}
 Let a polynomial family $f_\theta$ be defined over $\Qbar$ on an affine
 finite-type parameter space, and let $U$ be a Zariski-open subset defined
 over $\Qbar$. If no $\Qbar$-point of $U$ has all its positive factorial moments zero,
-then no $\C$-point of $U$ does.
+then no $\C$-point of $U$ does. More strongly, if every $\Qbar$-point of
+$U$ has only finitely many zero positive factorial moments, the same is
+true of every $\C$-point of $U$.
 \end{lemma}
 \begin{proof}
 A hypothetical complex point lies in a principal affine open contained in
-$U$. Adjoin an inverse to its defining nonvanishing polynomial. The moment
-polynomials generate an ideal in this finitely generated $\Qbar$-algebra.
-The complex point makes it proper. The weak Nullstellensatz gives a
-$\Qbar$-valued point of its zero set, at which every moment still vanishes and
-the same open condition holds, a contradiction. No finite uniform moment
-bound is required: Noetherianity applies to the ideal of all moments.
+$U$. Adjoin an inverse to its defining nonvanishing polynomial. For the
+first assertion take all positive indices; for the second take the infinite
+set $Z$ of zero-moment indices of this particular complex point. The
+moment polynomials with these indices generate an ideal in the resulting
+finitely generated $\Qbar$-algebra. The complex point makes it proper.
+The weak Nullstellensatz gives a $\Qbar$-valued point of its zero set,
+satisfying the same open condition and every equation indexed by $Z$.
+This contradicts the corresponding hypothesis. The ideal is finitely
+generated even when $Z$ is infinite. Neither the generators nor the
+eventual-nonvanishing threshold need be uniform in the parameter.
 \end{proof}
 
 \begin{theorem}\label{thm:complex}
-The odd-degree family \eqref{eq:odd-family} satisfies the FC conclusion for
-every $\xi\in\C$. The elliptic family \eqref{eq:elliptic-family} satisfies it
-for every $\xi\in\C\setminus E_{n-3}$, with zero included. For
-$3\le n\le103$ it therefore holds for every complex scale. In all these
-families there are infinitely many nonzero factorial moments.
+The odd-degree family \eqref{eq:odd-family} has eventually nonzero factorial
+moments for every $\xi\in\C$. The elliptic family
+\eqref{eq:elliptic-family} has eventually nonzero factorial moments for
+every $\xi\in\C\setminus E_{n-3}$, with zero included. For
+$3\le n\le103$ this holds for every complex scale.
 Analogous conclusions hold for the block-separable families when each scale
 lies outside its indicated finite algebraic exception set.
 \end{theorem}
@@ -652,30 +774,24 @@ parameters. For the elliptic family at a nonzero scale outside $E_{n-3}$,
 at least one specialized remainder coordinate is nonzero. After clearing
 powers of $\xi$, invert that coordinate and $\xi$. At every algebraic point
 in this open set, scalar comparison and Theorem~\ref{thm:radial} give a
-nonzero limit. The lemma applies. At $\xi=0$ the radial limit is directly
+nonzero limit. Apply the stronger assertion of the lemma, since a nonzero
+limit gives eventual nonvanishing at every algebraic point. At $\xi=0$ the radial limit is directly
 the simplex volume, for arbitrary complex $R$. The block argument uses the
 product of the selected nonvanishing conditions and Corollary~\ref{cor:block-family}.
 
-These families are closed under positive powers with the same angular phase
-and scales. For a flat top,
-\[
- (S^D+f_{D-1}+R)^N
- =S^{DN}+N S^{D(N-1)}f_{D-1}+R',\qquad \deg R'\le DN-2.
-\]
-Thus $D$ changes to $DN$ while $f_{D-1}/D$ on $S=1$ is unchanged.
-For the block family $d_j$ changes to $Nd_j$ and $G$ to
-$NF_0^{N-1}G$, preserving the same block angular correction.
-If only finitely many moments of $f$ were nonzero, choose $N$ larger than
-all their indices. Then every positive moment of $f^N$ would vanish,
-contradicting its FC conclusion.
+In the odd-degree case as well, use the stronger assertion of the lemma.
+The lower coefficients are parameters in a finite-dimensional affine
+space for each fixed degree. No power-closure argument is needed for
+this stronger conclusion.
 \end{proof}
 
 \begin{remark}
 The specialization theorem does not show that the limiting exponential
 period is nonzero for every transcendental scale. Its conclusion concerns
-the polynomial moment equations. Eventual nonvanishing is asserted where a
-nonzero limit was proved; infinitely many nonzero moments is the conclusion
-obtained from specialization and power closure alone.
+the polynomial moment equations. It transfers finiteness of their zero set
+without providing an effective threshold or a nonzero leading asymptotic
+coefficient. Example~\ref{ex:zero-leading} illustrates why these conclusions
+must be distinguished.
 \end{remark}
 
 \section{General transfers, verification, and remaining problems}
@@ -720,8 +836,10 @@ computational; Theorem~\ref{thm:modfive} is an all-exponent proof.
 \paragraph{Boundaries.}
 The explicit families do not establish unrestricted FC$(n)$, arbitrary
 flat-top phases, or unrestricted simplex exponential nonvanishing. Neither
-does a zero leading radial limit disprove FC: higher asymptotic coefficients
-may be nonzero. Uniform emptiness of every $E_k$ and nonvanishing for coupled
+does a zero leading radial limit disprove FC:
+Proposition~\ref{prop:first-correction} gives the next coefficient, and
+Theorem~\ref{thm:complex} gives a separate specialization argument.
+Uniform emptiness of every $E_k$ and nonvanishing for coupled
 angular phases remain separate targets. The companion simplex candidate
 \cite{SimplexCandidate} records these distinctions and a counterexample to
 the overly broad positive-amplitude induction. The multicolumn project is
@@ -743,14 +861,32 @@ Ann. of Math. (2) \textbf{163} (2006), 369--379.
 
 \bibitem{EdoEssen} E.~Edo and A.~van den Essen,
 \emph{The Strong Factorial Conjecture},
-preprint, 2013, \href{https://arxiv.org/abs/1304.3956}{arXiv:1304.3956}.
-We use its definition of the Factorial Conjecture, not a Strong-Factorial
-conclusion.
+J. Algebra \textbf{397} (2014), 443--456.
+\href{https://arxiv.org/abs/1304.3956v2}{arXiv:1304.3956v2}.
+
+\bibitem{EssenWrightZhao} A.~van den Essen, D.~Wright, and W.~Zhao,
+\emph{On the Image Conjecture}, J. Algebra \textbf{340} (2011), 211--224.
+\href{https://doi.org/10.1016/j.jalgebra.2011.04.036}{doi:10.1016/j.jalgebra.2011.04.036}.
+
+\bibitem{LongFC2} C.~D.~Long,
+\emph{Factorial Moments in Two Variables: Exact Leaf Transport and Trace
+Orthogonality}, Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.00813v1}{hexagon:2611.00813v1}.
+
+\bibitem{VanRijn} R.~van Rijn,
+\emph{The Strong Factorial Conjecture for Univariate Binomials},
+Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.01063v1}{hexagon:2611.01063v1}.
+
+\bibitem{Barez} S.~Barez,
+\emph{Polynomial composition rigidity via critical values},
+Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2611.01318v1}{hexagon:2611.01318v1}.
 
 \bibitem{PaperV} C.~D.~Long and A.-A.~Le~Blanc,
 \emph{Relative Exponential Periods on Polynomial Chains:
 Algebraic Independence over Fixed Boundary Fields}, Paper~V,
-September 2026, two-level revision October 2026, working manuscript.
+September 2026, revised November 2026, working manuscript.
 \href{https://github.com/long-mathematics/exponential-integral-theorem/blob/main/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex}{Repository source}.
 
 \bibitem{SimplexCandidate} C.~D.~Long and A.-A.~Le~Blanc,
