@@ -146,7 +146,10 @@ of the period and its derivatives through order $q(d-1)-1$. Algebraic
 specialization of any hypothetical infinite set of zero moments extends
 eventual nonvanishing to the indicated complex-parameter families, even
 when their limiting period vanishes. The threshold may depend on the
-parameters; no uniform threshold is asserted.
+parameters. In the paired and barycentric-product families the exceptional
+real scale at odd order is unique and simple. We determine its asymptotic
+location, prove stability under fixed real lower terms, and give an explicit
+positivity cutoff on bounded real scale intervals for zero perturbation.
 No unrestricted Factorial Conjecture or arbitrary-simplex nonvanishing
 theorem is asserted.
 \end{abstract}
@@ -206,6 +209,10 @@ Section~\ref{sec:complex} proves eventual nonvanishing for complex parameters
 without claiming nonzero limiting periods at every transcendental scale.
 
 \paragraph{Revision and related work.}
+Version 3 determines the location of the real exceptional scales in
+Theorem~\ref{thm:real-scales}. The finite computations accompanying it
+bracket roots of the actual moment polynomials by exact rational arithmetic.
+
 The November 2026 revision adds the first radial correction, positive integer
 Gamma weights, and eventual nonvanishing at complex parameters to the
 October manuscript. Specialization uses the moment equations indexed by
@@ -975,6 +982,143 @@ coefficient by symmetry and leaves every even coefficient positive.
 The symmetric value theorem above comes from Salikhov. The window
 theorem concerns the derivatives at zero.
 
+\subsection{Effective measures for selected periods}
+For the unmarked cube periods of Corollary~\ref{cor:cube-scales}, select a
+finite list at distinct nonzero rational scales (allowing several functions
+at each scale). Write $R_{\mathbf a}(T)=\prod_i(1+a_iT)^{-1}$ and
+\[
+ s=\sum_\lambda\dim_{\Q}\operatorname{span}_{\Q}
+       \{R_{\mathbf a}(T):\mathbf a\text{ selected at }\lambda\}.
+\]
+The rational rank after adjoining $1$ is exactly $1+s$ by that corollary.
+Thus a nonzero integer affine form in the selected periods has magnitude
+at least $cH^{-s-\varepsilon}$ for every rational $\varepsilon>0$, with
+computable $c>0$ and maximum coefficient height $H$. This is the selected-value
+theorem of Chudnovsky, Fischler and Rivoal \cite[Theorem~2]{CFRsharp}
+and its effective form for certified strict inputs \cite{EffectiveCFR}.
+Indeed the divided coefficients at a rational scale are
+$\lambda^n R_{\mathbf a}(n)$. The product of finitely many least common
+multiples through $An+B$ and the denominator of $\lambda^n$ clear them through
+order $n$ after fixing integer denominators of the $a_i$. They have geometric
+growth, and the coefficient ratio gives a scalar differential equation.
+The same argument applied to $k$ selected derivatives from
+Corollary~\ref{cor:simplex-powers} at a nonzero rational argument gives
+the exponent $\binom{k+l}{l}-1+\varepsilon$ for nonzero integer
+polynomials of total degree at most $l$. Independence supplies the full
+monomial rank. For the arithmetic bounds one can parametrize the simplex
+by successive stick lengths in the unit cube. Integration of each monomial
+gives a product of reciprocals of integers $\le An+B$, both before and
+after inserting the fixed derivative amplitude.
+
+\subsection{The real exceptional scales}\label{sec:real-scales}
+Write the two families in Corollary~\ref{cor:moment-scales} as
+$f_{-r}=F-brG+R$ with real $r$ (so $\xi=-r$) and $D=\deg F$.
+For the barycentric-product family set
+\[
+ F=S^{dq+1},\quad G=(x_1\cdots x_d)^q,\quad b=dq+1,\quad
+ \ell=d,\quad U=(t_1\cdots t_d)^q,\quad M=d^{-dq}
+\]
+with $d\ge2$, $q\ge1$ integral and $t$ uniform on the probability simplex.
+For the paired family with positive integer $a_j$ set
+\[
+ F=\prod_j S_j^{d_j},\quad G=\prod_j X_j^{a_j},\quad
+ b=d_1=a_1+1,\quad \ell=2,\quad U=\prod_j u_j^{a_j},\quad M=1
+\]
+with $d_j=a_j$ for $j>1$, $S_j=X_j+Y_j$, and independent uniform $u_j$
+on $[0,1]$. In both cases $M$ is the upper endpoint of the support of $U$.
+Both $0$ and $M$ belong to the support, with $0<U<M$ almost surely.
+
+\begin{theorem}[Location of the real exceptional scale]\label{thm:real-scales}
+Let $R$ be any fixed real polynomial of degree at most $D-1$.
+Every positive even moment $\Lcal(f_{-r}^{\,m})$ is positive at every real
+$r$. For each odd $m\ge1$ there is exactly one real zero $r_m(R)$, and it
+is simple. As $m$ tends to infinity through odd integers,
+\[
+ \frac{r_m(R)}m\longrightarrow\frac{w_b}{bM},\qquad
+ w_b=\min_{v>0}\{v+b^b e^{v-b}v^{1-b}\}.
+\]
+The convergence is uniform on bounded sets of coefficients of $R$ for the
+fixed family and degree. For $R=0$ the root is algebraic and satisfies
+\[
+ r_m(0)>\frac{(b-1)m+\ell}{bM}.
+\]
+Consequently $\Lcal(f_{\xi}^{\,m})>0$ for all $\xi\in[-T,0]$, $R=0$, and
+positive integers $m$ with $(b-1)m+\ell\ge bMT$.
+\end{theorem}
+\begin{proof}
+The factorial functional integrates against the strictly positive
+weight $\exp(-\sum x_i)$ on the positive orthant. Even powers have
+positive integral since the leading form $F$ is nonzero. For odd $m$
+the derivative in $r$ is $-mb\Lcal(G f_{-r}^{\,m-1})<0$, since $G>0$
+in the open orthant. The polynomial in $r$ has odd degree $m$ and
+negative leading coefficient, which proves existence, uniqueness and simplicity.
+
+First set $R=0$. In simplex radial coordinates $x_i=s t_i$ the moment,
+up to a positive factor independent of $r$, is
+\[
+ \mathbb E[(X_m-brU)^m],\qquad X_m\sim\operatorname{Gamma}((b-1)m+\ell,1),
+ \quad X_m\ \text{independent of }U .
+\]
+Indeed $f_{-r}=s^{b-1}(s-brU)$ and the Jacobian contributes $s^{d-1}$.
+For the paired family use $X_j=S_j u_j,\ Y_j=S_j(1-u_j)$ in the original
+variables, factor $\prod_j S_j^{a_j}$ from $f_{-r}$, and integrate out
+all radial variables except $S_1$. Its Jacobian contributes $S_1$,
+giving the same identity with $\ell=2$.
+
+Put $\sigma=(b-1)m+\ell$. For $a<\sigma$ the power series
+\[
+ \mathbb E[e^{z(X_m-a)}]
+ =\exp\!\left((\sigma-a)z+\sigma\sum_{j\ge2}z^j/j\right)
+\]
+has strictly positive coefficients in every positive degree.
+At $r=\sigma/(bM)$ one has $a=brU<\sigma$ almost surely. The moment
+is therefore positive there, proving the strict bound and the interval
+cutoff by monotonicity for odd $m$. The root is algebraic for $R=0$ since
+the factorial moment polynomial has rational coefficients.
+
+For the limit take $r=mt$ with fixed $t>0$ and replace the Gamma radial
+variable by $mv$. After division by a common positive factor, the positive
+and negative contributions for odd $m$ are the $m$th powers of the $L^m$
+norms of $e^{-v}v^{b-1}(v-btu)_\pm$ against
+$v^{\ell-1}dv\,d\mathbb P_U(u)$, where $x_\pm=\max(\pm x,0)$.
+Each function lies in $L^1\cap L^\infty$, and its $L^m$ norm tends to its
+essential supremum. This follows from the $L^1$ and $L^\infty$ bounds above
+and a positive-measure set near its supremum below. By the support endpoints
+and continuity, the two suprema are respectively
+\[
+ P=b^be^{-b},\qquad N(t)=\max_{v>0}e^{-v}v^{b-1}(btM-v)_+.
+\]
+The maximum for $N(t)$ is attained. Rearrangement gives $N(t)<P$ if
+$btM<w_b$, and $N(t)>P$ if $btM>w_b$. The minimum defining $w_b$ is
+attained since its defining function tends to infinity at both endpoints.
+
+For general $R$, substitute $x=my$ in the full orthant integral and remove
+$m^{Dm+n}$, where $n$ is the number of variables. The positive and negative
+norms now use Lebesgue measure and the two parts of
+\[
+ e^{-\sum y_i}\{F(y)-btG(y)+m^{-D}R(my)\}.
+\]
+The weighted perturbation has $L^1$ and $L^\infty$ norms $O_R(1/m)$ by
+the degree bound, uniformly for bounded coefficients. By interpolation its
+$L^m$ norm satisfies the same bound, and taking positive or negative parts
+is $1$-Lipschitz. In the simplex case the unperturbed suprema on the full
+orthant are exactly $P,N(t)$. In the paired case both are multiplied by
+$\prod_{j>1}\max_{v\ge0}e^{-v}v^{a_j}>0$. Thus the strict sign comparison
+on either side of $w_b/(bM)$ persists uniformly for large odd $m$.
+Bracketing the unique zero gives the stated convergence.
+\end{proof}
+
+For a nonzero perturbation the first root may be negative: for $d=2,q=1$
+and $R=-6S^2$ it is $r_1=-4$, whereas $r_1(0)=8$. At $m=301$ the exact
+intervals for $r_m/m$ are $(5.490267,5.490268]$ and
+$(5.540612,5.540613]$, respectively. Both have limiting slope
+$5.567285\ldots$. For one pair with $a_1=1,R=0$ the corresponding interval
+is $(1.127681,1.127682]$ and the limiting slope is $1.121542\ldots$.
+The ancillary script \texttt{verify\_scales.py} evaluates moment polynomial
+signs by clearing rational denominators. For the examples the angular
+moments are $(k!)^2/(2k+1)!$ on the simplex and $1/(k+1)$ on the cube.
+The decimal slopes are numerical evaluations of the minimum in the theorem.
+
 \section{Eventual nonvanishing at complex parameters}\label{sec:complex}
 \begin{lemma}[Algebraic specialization of moment equations]\label{lem:specialization}
 Let a polynomial family $f_\theta$ be defined over $\Qbar$ on an affine
@@ -1088,13 +1232,21 @@ separate from the product argument of Corollary~\ref{cor:block-family}.
 
 \paragraph{AI assistance and responsibility.}
 OpenAI ChatGPT and Anthropic Claude were used for proof exploration,
-drafting, symbolic checks, and adversarial review. They are not authors.
+drafting, symbolic checks, and adversarial review. OpenAI Codex assisted with the exceptional-scale proof and the verification of its examples in this revision. They are not authors.
 The authors are responsible for the statements, proofs, citations, and
 remaining errors. Compilation and finite certificates do not constitute
 independent peer review or formal verification.
 
 \small
 \begin{thebibliography}{99}
+\bibitem{CFRsharp} G.~V. Chudnovsky, S.~Fischler and T.~Rivoal,
+\emph{A sharp measure of linear independence for values of $E$-functions
+with rational coefficients}, 2026, Theorem~2 and Corollary~6.
+\url{https://hexagonmath.org/2612.00136v1}.
+\bibitem{EffectiveCFR} C.~D. Long (contributor),
+\emph{An effective form of the Chudnovsky--Fischler--Rivoal theorem on values of $E$-functions},
+Hexagon submission 2612.00250v2 (2026).
+\href{https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2}{Exact submitted manuscript and source}.
 \bibitem{Beukers} F.~Beukers,
 \emph{A refined version of the Siegel--Shidlovskii theorem},
 Ann. of Math. (2) \textbf{163} (2006), 369--379.
