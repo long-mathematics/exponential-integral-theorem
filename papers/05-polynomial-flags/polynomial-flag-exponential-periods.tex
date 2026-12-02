@@ -102,7 +102,7 @@
 \title{Relative Exponential Periods on Polynomial Chains:\\
 Algebraic Independence over Fixed Boundary Fields}
 \author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier: \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}}}
-\date{November 2026}
+\date{December 2026}
 
 
 \newcommand{\Hq}{H_q^2}
@@ -150,6 +150,10 @@ the elliptic and rank-six triangles and add a directly proved noncoprime
 rank-three example with phase $x^4+y^2+x$. All boundary fields use only the
 specified faces. Unrestricted simplex nonvanishing, several-chain comparison,
 and general formal completeness are not asserted.
+For selected rational moments we give effective linear and polynomial
+measures with the exponents of Chudnovsky, Fischler and Rivoal. For the
+elliptic triangle at one we give an explicit all-height constant at exponent
+$5/2$ and determine the exact normalized minimum through height $10^{100}$.
 \end{abstract}
 
 \medskip
@@ -1493,7 +1497,7 @@ Here $H(P)$ is the maximum absolute coefficient. The nonvanishing
 condition holds whenever $P(B(\xi),X)$ is not the zero polynomial in
 $X$. In particular it holds for every nonzero polynomial in the moment
 coordinates alone. The constants may depend on the fixed system and
-$\xi$; no explicit numerical values are claimed here.
+$\xi$; this general algebraic-data estimate leaves the constants unspecified.
 \end{corollary}
 \begin{proof}
 The closed combined vector $(B,M)$ consists of $E$-functions, has
@@ -1503,6 +1507,44 @@ For degrees at most $d$, take the minimum of its finitely many
 degree-dependent positive constants. The final assertion follows from
 independence over $K_{\partial,\xi}$ in Theorem~\ref{thm:main}(iii).
 \end{proof}
+
+\begin{corollary}[Effective measures for selected real moments]\label{cor:selected-measures}
+Take nonzero rational $\xi$ and $k$ distinct basic interior moments
+$\theta_i=M_i(\xi)$ whose rescaled functions $M_i(\xi z)$ have certified
+strict rational $E$-data. Fix a positive rational $\varepsilon$.
+Under Theorem~\ref{thm:linear}, one can compute $c>0$ such that
+\[
+ |h_0+\textstyle\sum_{i=1}^k h_i\theta_i|\ge c H^{-k-\varepsilon},
+ \qquad 0\ne h\in\Z^{k+1},\quad H=\max_i|h_i|.
+\]
+Under Theorem~\ref{thm:main}, for each $d\ge1$ one can compute $c_d>0$
+such that every nonzero integer polynomial of total degree at most $d$
+satisfies
+\[
+ |P(\theta_1,\ldots,\theta_k)|\ge c_d H(P)^{-(\binom{k+d}{d}-1)-\varepsilon}.
+\]
+\end{corollary}
+\begin{proof}
+The boundary span contains $1$, so linear comparison gives rational
+independence of $1,\theta_1,\ldots,\theta_k$. Full comparison gives independence
+of all $\binom{k+d}{d}$ monomials, including $1$. Apply
+\cite[Theorem~2 and Corollary~6]{CFRsharp} to the selected values and
+their products. The effective theorem for certified strict data
+\cite{EffectiveCFR} computes the constants. Here the data comprise a
+differential equation, initial Taylor terms and geometric bounds for
+divided-power coefficients and their simultaneous denominators.
+For rational polynomial parametrizations of the integration cubes these
+bounds follow by expanding the polynomial phase and integrating monomials:
+a common coefficient denominator to the $n$th power and a fixed number of
+factors $\operatorname{lcm}(1,\ldots,An+B)$ suffice through order $n$.
+\end{proof}
+For the elliptic pair the exponents before $\varepsilon$ are $2,5,9$ in
+degrees one, two and three. More generally, adjoining selected boundary
+values $b$ to $k$ moments independent over $\Q(b)$ gives monomial rank
+$\sum_{j=0}^d\binom{k+j-1}{j}D_b(d-j)$, where $D_b(l)$ is the rational
+rank of boundary monomials through degree $l$. This follows by collecting
+terms of each interior multidegree. Corollary~\ref{cor:measure} also covers
+algebraic data outside the rational selected-value assertion.
 
 General algorithms for algebraic relations among $E$-function values
 already exist \cite{AdamczewskiFaverjonRelations}. Here the geometric
@@ -1802,6 +1844,21 @@ normalization and the finite generating boundary vector. Thus this is
 also a specialization of the general proof, not just an abstract
 identification of two homogeneous equations.
 \end{proof}
+\begin{theorem}[An elliptic measure at all heights]\label{thm:elliptic-heights}
+For the actual moments in this section put $T_0=2$, $T_{j+1}=2^{T_j}$,
+$\Lambda=h_0+h_1M_0(1)+h_2M_1(1)$, and $H=\max_i|h_i|$.
+For every nonzero $h\in\Z^3$ one has
+\[
+ |\Lambda|>2^{-T_{2000}}H^{-5/2}.
+\]
+For $1\le H\le10^{100}$ the minimum of $H^{5/2}|\Lambda|$ is
+$|M_1(1)|=0.01190037909\ldots$, attained only at $h=\pm(0,0,1)$.
+For $H\ge T_{2000}$ the normalized form exceeds $11901/10^6$.
+\end{theorem}
+The proof and the finite certificates are given in Appendix~\ref{app:elliptic}.
+In particular $119/10000$ is admissible in the two stated height ranges.
+Whether it is admissible in the intervening range remains open.
+
 \section{A noncoprime rank-three comparison}\label{sec:noncoprime}
 
 The preceding geometric irreducibility proof uses coprime weights, but
@@ -1989,15 +2046,242 @@ These tests verify finite calculations, not the general monodromy or
 Galois proofs. Compilation, regression tests, and AI-assisted audits are
 not independent specialist refereeing or formal verification.
 
+\paragraph{December 2026 revision.} Corollary~\ref{cor:selected-measures} and
+Theorem~\ref{thm:elliptic-heights} add effective selected-value measures and
+an explicit elliptic application. OpenAI Codex assisted with the proofs,
+second proof audit, and executable certificates for these additions.
 \paragraph{AI assistance and responsibility.}
 OpenAI ChatGPT and Anthropic Claude were used for proof exploration,
 drafting, symbolic checks, and adversarial review. They are not authors.
 The authors are responsible for the statements, proofs, citations, and
 remaining errors.
 
+\appendix
+\section{Proof and certificates for the elliptic measure}\label{app:elliptic}
+We prove Theorem~\ref{thm:elliptic-heights}. The notation $D$ in this appendix,
+when used as an integer, denotes the auxiliary degree of the Pad\'e construction.
+\subsection{The finite lattice certificate}\label{app:finite}
+
+Through height 1,000 the enclosed verifier checks 2,002,000 pairs up to sign, with an exact enclosure for the two moments. Apart from the two signed minimizers, it checks the stronger constant \(11901/10^6>|M_1(1)|\). For the rest, take consecutive windows \([l,u]\), starting at \(l=1001\), with \(u=\min(2(l-1),10^{100})\) and next \(l=u+1\). The verifier uses rational Taylor sums \(s_i\) through order 270. Since \(|q|\le3\), the area is 1 and \(|x|\le1/2\), the common absolute error is at most \(t=2\cdot3^{271}/271!\).
+
+For an integer scale \(S=2^ku^3\) in the saved witness, set \(a_i=\operatorname{round}(Ss_i)\) and \(d=\max_i|Ss_i-a_i|+St\). A counterexample in this window would give a nonzero vector in the lattice
+\[
+ (h_1,h_2,Sh_0+a_0h_1+a_1h_2)
+\]
+of squared norm at most \(R=2u^2+(2ud+S(11901/10^6)/\lfloor\sqrt{l^5}\rfloor)^2\).
+For each saved basis the verifier checks lattice membership of its three rows and determinant of absolute value \(S\), hence equality of lattices. If \(g_j\) is the leading Gram determinant of the first \(j\) rows, \(g_0=1\), every nonzero lattice vector has squared norm at least \(\min_j g_j/g_{j-1}\), by projecting at its last nonzero basis coefficient. Across the 323 windows the least ratio of this lower bound to \(R\) exceeds \(2.00104\). These inequalities certify the full height intervals. Basis reduction serves only to find the witnesses.
+
+
+\subsection{A closed system for the actual integrals}\label{app:system}
+Put \(p(x)=-x^3+x^2+2x+1/4\), \(P_i=\int_{-1/2}^{1/2}x^i e^{zp(x)}dx\),
+\(Q_0=\int_{-1}^1 e^{z(y^2-11/8)}dy\), \(E_b=e^{11z/8}\), \(E_a=e^{-3z/8}\), and \(U=(E_b-E_a)/z\) with its removable value at zero. Use the column
+\[
+ F=(1,M_0,M_1,P_0,P_1,Q_0,E_b,U)^{\mathsf t},\quad
+ F(0)=(1,1,-1/6,1,0,2,1,7/4)^{\mathsf t}.
+\]
+It satisfies \(F'=(C+B/z)F\). The table gives the rows as linear forms.
+\[
+\begin{array}{c|l|l}
+ & (CF)_i &(BF)_i\\ \hline
+1&0&0\\
+M_0&2M_1&-5M_0/6+P_0/2-P_1/3+Q_0/6\\
+M_1&2M_0&-7M_1/6-14P_0/9+5P_1/18+7Q_0/12+U/9\\
+P_0&17P_0/36+14P_1/9-5U/18&-P_0/3+E_b/3\\
+P_1&28P_0/27+163P_1/108-41U/108&P_0/9-2P_1/3-E_b/9\\
+Q_0&-11Q_0/8-U&-Q_0/2+E_b\\
+E_b&11E_b/8&0\\
+U&-3U/8&7E_b/4-U
+\end{array}
+\]
+For example, integration of \((x^j e^{zp(x)})'\) gives
+\(3zP_{j+2}=2z(P_{j+1}+P_j)+jP_{j-1}-2^{-j}E_b+(-1/2)^jE_a\).
+Together with the two oriented Stokes identities of Section~\ref{sec:elliptic-example}, this verifies the first moment rows and both \(P_i\) rows. The \(Q_0\) row uses integration of \((ye^{z(y^2-11/8)})'\). The symbolic verifier checks all eight identities. A separate calculation integrates the eight columns directly through order 151 in two finite fields, as described below.
+
+Write \(F=\sum A_n z^n/n!\). We may use \(\|A_n\|_\infty\le8^{n+1}\) and a common denominator through order \(n\) at most \(2^{40(n+1)}\). Indeed \(u=1/2-x,\ y=uv\) gives \(8q=11-18u-12u^2+8u^3+8u^2v^2\) with Jacobian \(u\), \(u\in[0,1]\), \(v\in[-1,1]\). The faces give polynomials with the same denominator 8 and degree at most 3 in each integration variable. The normalized coefficients of \(U\) are \(((11/8)^{n+1}-(-3/8)^{n+1})/(n+1)\). A simultaneous denominator divides
+\[
+ 2\cdot8^{n+1}\operatorname{lcm}(1,\ldots,3n+5)^2 .
+\]
+The elementary estimate \(\operatorname{lcm}(1,\ldots,m)\le 8^m\) gives the asserted bound. The absolute bound follows directly on the three compact integration domains and from the two exponentials.
+
+The spectrum of \(B\) is \(0,0,-1,-1/2,-1/3,-2/3,-5/6,-7/6\).
+The simple spectrum of \(C\) has characteristic polynomial
+\[
+ y(y^2-4)(8y-11)(8y+3)(8y+11)(432y^2-856y-389)/221184 .
+\]
+In an eigenbasis of \(C\), the diagonal of \(B\) has multiset
+\(0,0,-1,-1,-1,-1/2,-1/2,-1/2\). For \(p_s(y)=\det(yI-C-sB)\)
+the code checks \(-(\partial_s p_s)_{s=0}/p_0'\) at all eight roots.
+These data control rational invariant subspaces at both ends of the line.
+
+
+\subsection{Bounding the degree of every required subspace}\label{app:degree}
+In the CFR construction take two rows of eight variables \(t^{(i)}\).
+Let \(V_j\) be the homogeneous polynomials of total degree \(j\) in them and
+\(W=V_D\oplus V_{D-1}^{\,2}\). In the monomial basis the matrices on these spaces come from sums of copies of the original linear action on individual tensor factors, with the adjoint sign or transpose as appropriate. The differential matrix still has the form \(C_*+B_*/z\).
+
+\paragraph{Degree lemma.}
+For an invariant \(k\)-plane over \(\overline{\Q}(z)\) in such a space, the primitive polynomial Pl\"ucker coordinates have degree at most \(13kD/6\). For the original rank-eight system and its dual use \(D=1\).
+
+In the exterior power let \(w=\sum_{j=0}^N w_jz^j\) be the primitive polynomial vector spanning this line, in a convention in which
+\(w'=(C_*+B_*/z)w+g w\). Primitivity implies some coordinate is nonzero at each finite point, so \(g\) is regular there except possibly for a simple pole at zero. A coordinate of largest degree shows that \(g\) is bounded at infinity. Thus \(g=-\lambda+\mu/z\). The equation at zero makes \(-\mu\) an eigenvalue of \(B_*\); tensor and exterior weights give \(|\mu|\le7kD/6\). At infinity \(w_N\) belongs to the \(\lambda\)-eigenspace of the semisimple \(C_*\).
+Projection of the next coefficient gives
+\[
+ (N-\mu)w_N=\Pi_\lambda B_*w_N .
+\]
+In the tensor eigenbasis, changing one factor off-diagonally changes its \(C\)-eigenvalue and hence changes the total weight. The action preserves each of the two copies of the eight-dimensional representation. At a repeated total weight, a change in a single factor can preserve the weight only if its original eigenvalue is preserved; the original eigenvalues are simple. Consequently the weight-preserving part of \(B_*\) is diagonal, with sums of at most \(kD\) of the diagonal entries from Appendix~\ref{app:system}, up to sign. This assertion passes to symmetric powers, their direct sums and exterior powers. Thus \(|N-\mu|\le kD\), proving the lemma, including \(N=0\).
+
+\paragraph{Checking the input independence.}
+The space of rational-function relations on \(F\) is a stable annihilator. If it were nonzero its rank would be at most 7. In a nonzero pivot chart, multiplying the normalized graph by one Pl\"ucker coordinate gives a nonzero polynomial relation of degree at most \(13\cdot7/6<16\). The ordinary Taylor recurrence \((nI-B)[z^n]F=C[z^{n-1}]F\) gives the \(152\times152\) table of \([z^n](z^j F_i)\), \(0\le n<152,\ 0\le j\le18\). Its rank modulo 1009 is 152, with all required pivots of \(nI-B\) invertible. An independent check expands $(8q)^n$ in $u,v^2$, integrates termwise using $\int_0^1u^jdu=1/(j+1)$ and $\int_{-1}^1v^{2j}dv=2/(2j+1)$, and computes the faces by the same rule, with $v=1$ on a slanted edge. After division by $8^n n!$ the tableau (columns ordered by $i$, then $j$) has determinant $230\bmod 1009$ and $509\bmod 1013$. All integration denominators are smaller than either prime. This excludes such a relation, including after extending constants by rational Taylor linear algebra. Independence of \(1,M_0(1),M_1(1)\) follows from Corollary~\ref{thm:intro-elliptic}. The system on Appendix~\ref{app:system} already has the CFR form, with no nonzero finite singularities.
+
+\paragraph{Finite dimensions.}
+Choose the analytic margins \(\delta=\eta=1/64\).
+The Hilbert-function estimate in \cite{EffectiveCFR}, ``Uniform computation and quantitative dependence,'' with 16 variables and tolerance \(\delta/2\), gives a degree \(2\le D\le 8(17)^2(128)^2=37{,}879{,}808\).
+At this degree the canonical quotient submodule has ranks \(r,e\) with \(3-\delta\le r/e\le3\), by slow growth, maximality and the slope--fibre inequality. The raw rank \(w=\rank W\le3(D+1)^{16}<2^{420}\). All graph degrees below are at most \(L=3wD\).
+
+
+\subsection{Rational equations for the canonical module}\label{app:rank}
+Write \(\phi'=-\phi(C+B/z)\), \(\phi(1)=I\), and let \(c\) have the two selector rows for \(M_0,M_1\). Write \(O_j\) for the rational-function kernel of polynomial evaluation at \(t=c\phi(z)\) in degree \(j\); use the saturated polynomial lattice when taking fibres. Then \(T=O_D\oplus O_{D-1}^{\,2}\). We need size bounds for some rational polynomial bases of \(W/T\) and its selected submodule.
+
+\paragraph{A finite identity test.}
+For monomials of degree at most \(s\) in the eight functions \(F_i\), use the direct sum of the monomial systems, of total dimension \(m\le(s+1)^8\). The coefficient numerator in the original frame has degree at most 1 over denominator \(z\), and the absolute residue eigenvalues are at most \(2s\). For an expression in these monomials with coefficient polynomials of degree at most \(b\), it is enough to test Taylor coefficients at zero through
+\[
+ J(b,m,s)=(b+1)m+2m^2+2sm+5 .
+\]
+Indeed the order of a nonzero single remainder is bounded by the one-point multiplicity lemma of \cite{EffectiveCFR}, with its simple-pole spectral constant \( \max(2,1+d\binom m2+\lfloor V\rfloor)\), \(d\le1,\ V\le2sm\). At an ordinary centre with numerator degree at most 1 and denominator degree at most 1 use the same bound with \(s=0\), from the ordinary-point case \(R=\kappa=0\) of that lemma. Both bounds apply to polynomial coefficients over \(\C\) and allow functional dependence among the monomials.
+
+The degree lemma implies that polynomial vectors of degree \(\le L\) in each orbit kernel span it over \(\Q(z)\). Their coefficients solve a rational linear system obtained by testing the single horizontal evaluation at the ordinary centre \(1\), through \(J(L,\dim V_j,0)\) in \(z-1\). The initial evaluation on monomials is rational. Taking the kernel and extracting independent columns therefore constructs polynomial generators of the rational-function space. The same equations serve over \(\overline{\Q}\).
+
+\paragraph{Computing the rank condition without a height bound for relations at one.}
+For any invariant lift \(T\subseteq U'\subseteq W\), consider the map modulo \(O_D\)
+\[
+ \Phi_F(P)=P_0+\sum_{i=1}^2 P_i\,\bigl(t^{(i)} F(z)\bigr).
+\]
+Here \(t^{(i)} F(z)\) denotes a row times a column, multiplied by \(P_i\).
+The orbit kernels form a homogeneous ideal, and \(t^{(i)}F\) is horizontal for the polynomial connection since \(\phi F=F(1)\). Thus the induced analytic map is horizontal on a disk about 1. In horizontal bases of the invariant source and target it is constant. Its generic rank on \(U'/T\) equals the rank at 1, precisely \(e(U')\) by the matrix description in \cite{EffectiveCFR}. In particular that rank can be tested by analytic identities at zero after denominators have been cleared.
+
+Choose pivot rows giving a graph \([I;P/d]\) regular at 1, with \(d(1)=1\). For the graph matrix \(G\), connection \(\partial+A\), and pivot rows \(I\), impose \(G'+AG=G(AG)_I\) and \(v=Gv_I\) for generators of \(T\), clearing denominators and equating coefficients. Append a basis of \(O_D\) to the columns \(\Phi_F(d[I;P/d])\). If \(h=\rank O_D\), all minors of order \(h+e+1\) must vanish identically and one of order \(h+e\) must survive. Each minor is polynomial in the \(F_i\) of degree at most \(w\), with polynomial coefficients in \(z\) and the graph variables. Use \(J\) to turn the identities into rational polynomial equations; choose one nonzero jet of a surviving minor and adjoin its inverse as a variable. Empty minor lists impose no equations. This gives the actual rank stratum on the selected chart.
+
+
+\subsection{A height bound for the unique rational graph}\label{app:height}
+Take the actual maximum of \(r/e\), then the largest \(r\) at that slope. Maximality and the uniqueness and descent theorem of \cite{EffectiveCFR} apply to invariant modules over \(\overline{\Q}(z)\). Fix a chart regular at 1 for the unique lift. Restrict the degree of the common denominator to its actual minimum in this chart, retaining \(d(1)=1\); the Pl\"ucker bound still applies to the numerators after cancellation. Fix any surviving jet as on Appendix~\ref{app:rank}. Every algebraic point of the resulting rational polynomial system describes the same normalized graph. Its coefficients are rational: the normalized graph is unique, the least common denominator is unique up to a scalar, and normalization fixes that scalar. The inverse variable is then also unique. The bounds below hold for every possible choice of degree, ranks, pivot chart and surviving jet, so none of these choices must be determined numerically. One can fix the degree, pivot, ranks, denominator degree and jet attained by the canonical module before bounding coordinates. Uniqueness is needed only on this fixed nonempty stratum. In particular an arbitrary rational point of an arbitrary chart need not satisfy the height estimate.
+
+\paragraph{Singleton coefficient lemma.}
+Suppose a nonempty affine system over \(\Q\), after integer clearing, has at most \(x\) variables and equations, degree at most \(x\), and integer coefficients of modulus at most \(x\), where \(x\ge 2^{4096}\). If a coordinate has the same rational value \(b\) at all algebraic points, both its reduced numerator and its denominator are smaller than \(E_{48}(x)\), where \(E_0(x)=x,\ E_{i+1}(x)=2^{E_i(x)}\).
+
+To see this, append \(X_i-t=0\) over \(\Q(t)\). The augmented system is inconsistent over its algebraic closure: over \(\overline{\Q}\) the original ideal has \(X_i-b\) in its radical, hence a power in its ideal, and this identity survives the field extension. Ignore identically zero equations. Cube the equations to avoid the degree-two exception in Koll\'ar's effective Nullstellensatz \cite[Thm.~1.5, Cor.~1.9]{KollarSharp}; constant equations are immediate. The theorem gives an identity for 1 of total degree at most \(K=(4x+4)^{2x+2}\). Equivalently, solve a Macaulay linear system over \(\Q(t)\) with monomial multipliers of degrees at most \(K-\deg_X f_i\) for the cubed equations \(f_i\). Choose independent columns spanning the right-hand side and restrict to an invertible row minor. Since the whole linear system is consistent, the solution on these columns solves every row. Its nonsingular pivot determinant \(q(t)\) clears a solution by Cramer's rule, giving a polynomial identity with left side \(q(t)\). Substitution of a genuine solution at \(t=b\) yields \(q(b)=0\). After integer clearing and removing powers of \(t\), the rational root theorem bounds numerator and denominator by the largest coefficient of this determinant; \(b=0\) needs no test. The matrix dimension is at most \((x+3)(K+2)^{x+1}\); the polynomial coefficients in \(t\) have degree at most three after cubing the appended equation. Expanding the determinant and clearing denominators fits the arithmetic bound on Appendix~\ref{app:budget}. This bounds a coordinate by the input to elimination, without bounding rational points on a positive-dimensional variety.
+
+\paragraph{Constructing frames.}
+For each orbit space choose independent polynomial generator columns. Over \(\Q[z]\), triangularize their matrix by unimodular row operations. The inverse change of frame sends the leading coordinate subspace to the saturation of their rational-function span. Its complementary columns give polynomial quotient coordinates. Do this for \(O_D,O_{D-1}\), use their direct sum for \(T\), and repeat for the columns of the selected lift in \(W/T\). This provides polynomial representatives \(\mathcal C_1,\ldots,\mathcal C_r\) for the selected quotient submodule in \(W\).
+
+All gauges are unimodular at zero. For the operator \(z\nabla\) the extra gauge derivative vanishes there. On the invariant subquotient the residue eigenvalues are therefore among those of the raw system, in absolute value \(\le 2D\). Let \(d_*\ge1\) bound the numerator degree over \(z\) of the selected connection. For the multiplicity and integer-budget interfaces of \cite{EffectiveCFR} take
+\[
+ c_1=2+(d_*+1)r^2+2Dr .
+\]
+The simple-pole spectral estimate gives this bound; if zero is ordinary, its ordinary-point estimate also lies below it. Clearing the selected numerator coefficients and the rational \(\beta_\kappa(\mathcal C_i)(1)\) gives \(d_B,d_\beta\), respectively.
+
+
+\subsection{An analytic estimate that bypasses evaluation of a small minor}\label{app:analytic}
+In polynomial quotient coordinates let \(\Psi\) be the matrix of \(\Phi_F\) on the selected basis and \(\Delta\) a nonzero \(e\times e\) minor. We may choose a minor nonzero at 1, since the fibre rank is \(e\). All following estimates hold uniformly for any such choice. Entries and cofactors are polynomials in \(z,F_0,\ldots,F_7\) over \(\Q\). Let \(a=\ord_0\Delta\), bounded by \(J\) on Appendix~\ref{app:rank} with its polynomial degree in \(z\) and the system of all monomials of degrees at most \(e\). Choose integers \(C_\Delta,D_\Delta\ge1\) bounding the absolute divided coefficients by \(C_\Delta^{n+1}\) and their simultaneous denominator through order \(n\) by \(D_\Delta^{n+1}\). For \(g=z^{-a}\Delta\) use
+\[
+ b=(a!D_\Delta^{a+1})^{-1}\le|g(0)|,\qquad
+ B_0=C_\Delta 3^{4C_\Delta}\ge\sup_{|z|\le4}|g(z)|.
+\]
+The second assertion follows on the outer circle and then by the maximum principle.
+
+Jensen's formula on radius 4 bounds the number of zeros in \(|z|<3\), counted with multiplicity, by \(N=\lceil 4B_0/b+4\rceil\); use \(\log(4/3)>1/4\) and a limiting circle for boundary zeros. Divide \(g\) by the radius-three Blaschke factors \(3(z-\zeta)/(9-\bar\zeta z)\) for these zeros. The resulting zero-free function \(G\) has \(\sup_{|z|\le3}|G|\le B_0\) and \(|G(0)|\ge b\). Harnack's inequality on radius 3 for \(\log(B_0/|G|)\) gives \(|G|\ge b^3/B_0^2\) on \(|z|\le3/2\).
+
+Choose \(\rho\in[1/4,1/2]\) at distance at least \(1/(16(N+1))\) from every number \(|1-\zeta|\); the excluded intervals have total length less than \(1/8\). On \(|z-1|=\rho\) each factor has magnitude at least \(1/(80(N+1))\), and \(|z|\ge1/2\). It follows that
+\[
+ |\Delta(z)|\ \ge\ L_0=2^{-a}b^3B_0^{-2}(80(N+1))^{-N}
+ \qquad (|z-1|=\rho).
+\]
+The adjugate identity in \cite{EffectiveCFR} writes \(\Delta Y_c(P)\) as a sum of \(e^2\) products of a small Pad\'e remainder, a cofactor and a basis pairing. The inequality on this circle, where division is legitimate, therefore bounds \(Y_c(P)\) there. This function is holomorphic on the full disk, including zeros of \(\Delta\); the maximum principle gives the same upper bound throughout \(|z-1|\le1/4\). The estimate at zero in that identity gives \(c_2=a+2D\), since the normalized adjoint at its simple pole has generalized order at least \(-2\) in every entry by the residue spectrum.
+
+Use \(r_0=1/4\). On \(|z-1|\le1/2\) bound entries of \(\phi\) by \(3^{\lceil\|C\|+\;2\|B\|\rceil+1}\) using compatible matrix norms (either take the row-sum norm throughout or enlarge both norms to their entrywise sums). Evaluating the polynomial lifts at \(t=c\phi\) gives \(B_C\) bounding the \(\beta_\kappa(\mathcal C_i)\); their sum weighted by \(\theta\) gives \(B_Y\), using \(|M_i(1)|\le 8\cdot3^8\). Use \(B_\alpha\) to bound the cofactors on that disk. If \(C_E\ge1\) bounds both sizes and common denominators of the selected \(\Psi\) entries in divided powers, the admissible integer constants, rounded upwards, are
+\[
+ C_0=(4C_E^2)^{r^2},\quad C_1=4C_E,\quad A_1=9rB_C,\quad
+ A_2=\left\lceil 2e^2L_0^{-1}B_\alpha B_Y r C_E3^{4C_E}\right\rceil .
+\]
+These follow from the tail estimate in \cite{EffectiveCFR} and the circle argument above.
+
+
+\subsection{Checking the size of the symbolic computation}\label{app:budget}
+Use \(x_0=2^{4096}<T_5\). A block replaces the current size bound \(x\) by \(E_{48}(x)\). Size includes dimensions, term counts, degrees, and absolute numerators and denominators, with zero represented by \(0/1\). The following accounting allows independent worst cases in the same operation. Each item in a row can use a fresh block up to the indicated allowance, and independent choices in the same step share the maximum bound.
+\begin{center}\small
+\begin{tabular}{p{.74\linewidth}r}
+\toprule Construction & Blocks allowed\\\midrule
+Degree, monomial frames, raw matrices, graph degree & 3\\
+Orbit jets, kernel and independent columns, saturated frames for both orbit degrees & 6\\
+Lift graph variables, invariance, rank minors, finite jet equations, inverse and integer clearing & 6\\
+Singleton elimination, reduced rational graph and polynomial representatives & 4\\
+Image in the quotient, its saturation, frames, connection, and fibre denominators & 6\\
+Reduction entries, minors, cofactors, degree and multiplicity tests, arithmetic bounds & 6\\
+Circle estimates, adjoint norms, \(c_1,c_2,C_0,C_1,A_1,A_2\) & 6\\
+Parameter thresholds, final exponent of 2 & 3\\\midrule
+Total & 40\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Arithmetic cost per block.}
+At most \(E_{16}(x)\) field operations on rationals of height \(\le x\) give heights at most \((2x)^{2^{2E_{16}(x)}}<E_{20}(x)\), since each operation raises the current maximum \(u\) to at most \(2u^2\). Here are explicit bounds for the operation counts used in the table.
+
+\begin{itemize}[leftmargin=1.2em,itemsep=3pt]
+\item In a polynomial or Taylor block, dimensions of the initial arrays, indices and degrees are \(\le x\). Graph variables number at most \(2(w+1)^2(L+1)\). A rank minor has at most \(w!\) terms, degree in the graph variables \(\le2w\), degree in \(F\) at most \(w\), and degree in \(z\) at most \(w\) times the maximum column degree. There are at most \(2^{4w}\) minors for the concatenated matrix. With incoming degrees \(\le x\), the order \(J\) is less than \((10x)^{25}\) even after these degree products. Dense polynomials in \(v\) variables through individual degree \(d\) have at most \((d+1)^v\) slots. Convolution of arrays of length at most \(l\) uses at most \(3l^2\) rational operations. Taylor recurrences use linear solves or convolution at each order. Gaussian elimination on a side \(n\) uses at most \(10(n+1)^3\) operations. These bounds, including all minors and all coefficients, are below \(E_{16}(x)\). For the Macaulay determinant, its side \(s\le(x+3)(K+2)^{x+1}<E_3(x)\) gives at most \(s!\) products of \(s\) univariate polynomials of degree three. Integer clearing can multiply all coefficient denominators. The resulting operation count is also below \(E_{16}(x)\).
+\item A saturation on side at most \(x\) takes at most \(2x^2\) pairwise row reductions and swaps. With current degree bound \(v\), two-polynomial extended Euclid supplies a determinant-one transformation whose entries and inverse have degree at most \(v+1\). Track the same operations on the change of basis and its inverse. After all pairs their degrees are at most \((x+1)3^{2x^2+1}\). Each pair uses at most \(v+2\) divisions of degrees \(\le (2v+2)^2\) in extended Euclid and dense row operations of the same degree bound. Schoolbook arithmetic again takes less than \(E_{16}(x)\).
+\item For an expanded polynomial in \(z,F\) use the product of its coefficient denominators \(q\), coefficient absolute sum \(S\ge1\), and degrees \(p,s\) in \(z,F\). A common denominator bound is \(q(2^{40})^s\), and a growth bound is \(\lceil S\rceil 2^p 8^{s+1}\max(1,8s)\). Indeed the multinomial convolution for \(s\) factors is bounded by \(8^s(8s)^n\); multiplication by \(z^j\) contributes at most \(n^j\le2^{jn}\) in divided powers. For a family share \(q\) across all entries. On a fixed disk use the coefficient sum and the degree, or \(C3^{4C}\) for a growth bound \(C\). The displayed formulas for \(b,B_0,N,L_0^{-1}\) use \(a!\le\max(1,a)^a\) and fewer than twelve successive products, powers or reciprocals after their inputs are formed. For \(u\ge x_0\), a power of two numbers bounded by \(u\) is \(<E_2(u)\); these evaluations fit one \(E_{48}\) block. The threshold products on Appendix~\ref{app:endgame} obey the same estimate with the indicated three blocks.
+\end{itemize}
+
+
+\subsection{Passing from Pad\'e forms to all heights}\label{app:endgame}
+Write \(\lambda=r/e\), \(Q=128(e+1)\), \(\alpha=\lambda-1/Q\),
+\(f=1-1/\operatorname{den}(\alpha)\), and \(c'=ec_2+c_1\).
+In the explicit-threshold proposition of \cite{EffectiveCFR} the height and error slack exponents are at least \(3\delta/8\) and \(\delta/4=1/256\), respectively. With \(R=4d_B\), define \(G_H,G_E\) below and take the ceiling in the definition of \(M_*\)
+\begin{align*}
+ G_H&=d_\beta A_1 R C_0^Q,&
+ G_E&=d_\beta A_2 R C_0^Q(3C_1)^r,\\
+ M_*&=\max\left\{300,\frac{c_1+c_2-2}{\alpha-2},
+        \frac{8(c'-1+ef)}{\delta},G_H^{256},G_E^{256}\right\}.
+\end{align*}
+Here \(\alpha>2\) and all entries are rational. For every integer \(M\ge M_*\), put \(X_M=M^M\).
+The forms and parameter propositions of \cite{EffectiveCFR} give integer vectors spanning \(\Q^3\) with heights at most \(X_M^{1+\delta}\) and scalar products with \(\theta=(1,M_0(1),M_1(1))\) of absolute value at most \(X_M^{-(2-2\delta)}\). Their hypotheses use the maximal-slope module, its target fibre, and the constant bounds established above.
+
+Put \(a_0=1-3\delta=61/64\), \(b_0=2(1+\delta)=65/32\). Use the least \(M\ge M_*\) with \(X_M^{a_0}\ge8H\). Choose two of the spanning rows giving nonzero integral determinant with \(h\). Replace the first column by the scalar products with \(\theta\). Each normalized \(2\times2\) minor has absolute determinant at most 2. Expanding the three terms gives
+\[
+ 1\le 2|\Lambda|X_M^{b_0}+4H X_M^{-a_0},\qquad
+ |\Lambda|\ge 1/(4X_M^{b_0}).
+\]
+For \(M=M_*\) this gives a constant \(1/(4M_*^{\lceil b_0 M_*\rceil})\) even before multiplying by \(H^{-5/2}\).
+For \(M>M_*\), \(X_M\le X_{M-1}^{1+\eta}\): for \(M\ge 300\) the mean value bound for \(x\log x\) gives
+\[
+ \frac{M\log M}{(M-1)\log(M-1)}-1
+ \le\frac{1+\log M}{(M-1)\log(M-1)}\le\frac4{M-1}<\frac1{64}.
+\]
+Minimality at \(M-1\) gives
+\[
+ |\Lambda|>\frac1{4(8H)^\gamma},\qquad
+ \gamma=(1+\eta)b_0/a_0=4225/1952<5/2 .
+\]
+Thus \(2^{-10}\) is sufficient in this second case. In the first, let \(K_*=3+\lceil b_0M_*\rceil\lceil\log_2 M_*\rceil\); one may replace the logarithmic ceiling by \(M_*\) in the size budget. Appendix~\ref{app:budget} gives \(K_*<E_{48\cdot40}(x_0)<T_{1925}<T_{2000}\). Consequently both cases give Theorem~\ref{thm:elliptic-heights}. For \(H\ge T_{2000}\) we have \(X_{M_*}^{a_0}<2^{K_*}<T_{1926}<H\), so only the second case applies. Since \(\gamma<9/4\), \(H^{5/2-\gamma}>10>4\cdot8^\gamma(11901/10^6)\) for these heights. Thus the normalized form exceeds \(11901/10^6\) on this explicit tail. Any improvement on the height-one minimum must occur at \(10^{100}<H<T_{2000}\).
+
+\paragraph{Reproduction.} In the source deposit, run
+\texttt{verify\_elliptic.py}, \texttt{height\_windows.py} and \texttt{direct\_rank.py}
+in \texttt{anc/scripts/elliptic\_measures/} with Python~3 and SymPy.
+The lattice bases are bundled. Their verification uses rational and integer
+arithmetic. The tower estimate uses the proved size bounds above.
+
 \small
 \begin{thebibliography}{99}
 
+\bibitem{CFRsharp} G.~V. Chudnovsky, S.~Fischler and T.~Rivoal,
+\emph{A sharp measure of linear independence for values of $E$-functions
+with rational coefficients}, 2026, Theorem~2 and Corollary~6.
+\url{https://hexagonmath.org/2612.00136v1}.
+\bibitem{EffectiveCFR} C.~D. Long (contributor),
+\emph{An effective form of the Chudnovsky--Fischler--Rivoal theorem on values of $E$-functions},
+Hexagon submission 2612.00250v2 (2026).
+\href{https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2}{Exact submitted manuscript and source}.
+\bibitem{KollarSharp} J.~Koll\'ar, \emph{Sharp effective Nullstellensatz},
+J. Amer. Math. Soc. \textbf{1} (1988), 963--975.
+\href{https://doi.org/10.1090/S0894-0347-1988-0944576-7}{Publisher}.
 \bibitem{AdamczewskiFaverjonRelations} B.~Adamczewski and C.~Faverjon,
 \emph{Relations alg\'ebriques entre valeurs de $E$-fonctions ou de
 $M$-fonctions}, C. R. Math. \textbf{362} (2024), 1215--1241.
