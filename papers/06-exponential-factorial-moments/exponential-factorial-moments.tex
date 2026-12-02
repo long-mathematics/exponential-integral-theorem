@@ -139,7 +139,10 @@ parameter exceptions through dimension 103.
 A block-radial limit gives nonflat families with arbitrarily many active
 angular variables and arbitrary lower-degree cross-block couplings. For a
 coupled monomial in the angular variables, its limiting cube integral is
-transcendental at every nonzero algebraic scale. Algebraic
+transcendental at every nonzero algebraic scale. We determine its linear
+relations across algebraic scales. For the $q$th power of the product of
+$d$ simplex coordinates, Salikhov's theorem gives algebraic independence
+of the period and its derivatives through order $q(d-1)-1$. Algebraic
 specialization of any hypothetical infinite set of zero moments extends
 eventual nonvanishing to the indicated complex-parameter families, even
 when their limiting period vanishes. The threshold may depend on the
@@ -168,8 +171,8 @@ $\Lcal_n(f^m)=0$ for all integers $m\ge1$ forces $f=0$; see
 \cite{EssenWrightZhao,EdoEssen}. We say that a nonzero polynomial \emph{satisfies the FC
 conclusion} when at least one of these moments is nonzero. This paper proves
 that conclusion for structured families, not for all polynomials in any new
-dimension. It does not address the consecutive-moment assertion of the
-Strong Factorial Conjecture.
+dimension. Section~\ref{sec:block} also records a Taylor-coefficient consequence
+of a known consecutive-moment theorem.
 
 The principal distinction is between three statements:
 \[
@@ -196,30 +199,32 @@ with a parameter class uniform in dimension. Proposition~\ref{prop:finite}
 records the exact finite exception-free range. Theorem~\ref{thm:block-limit}
 and Corollary~\ref{cor:block-family} give nonflat analogues.
 Proposition~\ref{prop:cube-monomial} treats coupled angular monomials,
-extending the squarefree case in van Rijn's working note \cite{VanRijnCoupled}. Finally,
+extending the squarefree case in van Rijn's working note \cite{VanRijnCoupled}.
+Corollary~\ref{cor:simplex-powers} gives a family on a single simplex
+using Salikhov's hypergeometric independence theorem. Finally,
 Section~\ref{sec:complex} proves eventual nonvanishing for complex parameters
 without claiming nonzero limiting periods at every transcendental scale.
 
 \paragraph{Revision and related work.}
 The November 2026 revision adds the first radial correction, positive integer
 Gamma weights, and eventual nonvanishing at complex parameters to the
-October manuscript. The last strengthening uses specialization of an
-infinite subset of the moment equations, not only of all positive moments.
+October manuscript. Specialization uses the moment equations indexed by
+an infinite zero set. The December revision adds the cube and simplex
+period results of Section~\ref{sec:block} to the deposited first version.
 Long's separate two-variable paper \cite{LongFC2} treats arbitrary
 bivariate polynomials, with its stated dependence on Paper~I in the flat
 case; it is not an input here. Recent preprints of van Rijn \cite{VanRijn}
 and Barez \cite{Barez} address, respectively, the Strong Factorial Conjecture
 for univariate binomials and for the family
-$X_1\cdots X_m(\mu_1X_1+\cdots+\mu_mX_m)$. Their consecutive-moment
-conclusions concern different families and are not used in our proofs.
+$X_1\cdots X_m(\mu_1X_1+\cdots+\mu_mX_m)$. We use Barez's window bound for the final observation in
+Section~\ref{sec:block}.
 
 \paragraph{Dependency.}
 Our analytic limits and finite algebraic certificates are proved here.
-The arithmetic nonvanishing input is the linear comparison theorem and
-elliptic example of Paper V \cite{PaperV}, with the assumptions restated in
-Section~\ref{sec:input}. That manuscript is a working research draft;
-the present applications do not independently re-prove its geometric and
-transcendence arguments. Products of individually nonzero periods below do
+The planar and elliptic constructions use the linear comparison theorem
+and elliptic example of Paper V \cite{PaperV}, with the assumptions restated
+in Section~\ref{sec:input}. The coupled cube and simplex constructions in
+Section~\ref{sec:block} use Beukers and Salikhov directly. Products of individually nonzero periods below do
 not require multicolumn algebraic independence or Paper IV.
 
 Algebraic coefficients belong to $\Qbar$. Write
@@ -650,7 +655,7 @@ No uniform coprimality assertion for every $k$ is inferred from this test.
 The all-exponent theorem is instead the characteristic-five argument of
 Theorem~\ref{thm:modfive}.
 
-\section{Block-radial limits and nonflat families}
+\section{Block-radial limits and nonflat families}\label{sec:block}
 Partition the variables into nonempty blocks of sizes $n_j$, $1\le j\le r$,
 and let $S_j$ denote their sums. Fix integers $d_j\ge1$, and put
 \[
@@ -754,7 +759,12 @@ In this case the value on the left is zero.
 \end{proposition}
 
 \begin{proof}
-Van Rijn \cite{VanRijnCoupled} treats $a_1=\cdots=a_r=1$.
+Van Rijn \cite[Sections 2--3]{VanRijnCoupled} proves the squarefree
+case $a_1=\cdots=a_r=1$ and uses rational Taylor coefficients and
+partial fractions to decide values with polynomial markers in that case.
+For a fixed nonintegral rational $b$, Shidlovskii already proves algebraic
+independence of $e^\xi,H_{b,1}(\xi),\ldots,H_{b,m}(\xi)$ for all $m$
+\cite[Ch.~7, \S3]{Shidlovskii}, as stated in \cite[\S9]{Boyadzhiev}.
 For arbitrary powers the normalized Taylor coefficients are
 $k![z^k]\Phi_{\mathbf a}=\prod_i(a_i k+1)^{-1}$ by integration.
 Partial fractions in $k$ therefore express $\Phi_{\mathbf a}$ as a
@@ -799,6 +809,58 @@ the other entries. Conversely the zero rational function gives zero at
 every Taylor order. A single tuple has nonzero rational function.
 \end{proof}
 
+\begin{corollary}[Several scales and marked cube integrals]\label{cor:cube-scales}
+For rational $a_i\ge1$, Proposition~\ref{prop:cube-monomial} holds.
+For finitely many distinct scales $\lambda\in\Qbar^\times$ and algebraic
+coefficients $c_{\lambda,\mathbf a}$, the sum
+$\sum_{\lambda,\mathbf a}c_{\lambda,\mathbf a}\Phi_{\mathbf a}(\lambda)$
+is algebraic precisely when
+\[
+ \sum_{\mathbf a}c_{\lambda,\mathbf a}\prod_i(1+a_iT)^{-1}=0
+ \qquad\text{for each }\lambda .
+\]
+Its value is then zero.
+
+More generally, let the coordinates have independent probability densities
+$\rho_i u_i^{\rho_i-1}$ on $[0,1]$, with $\rho_i,a_i\in\Q_{>0}$.
+For any polynomial marker $M$ over $\Qbar$, the procedure below decides
+whether any finite algebraic linear combination of the marked periods
+$\mathbb E[M(U)\exp(\lambda\prod_i U_i^{a_i})]$ is algebraic and
+returns its value in that case.
+\end{corollary}
+\begin{proof}
+Form a common basis of the functions from the preceding proof evaluated
+at $\lambda z$, with a single constant $1$. To see functional independence,
+clear denominators as before. The large Taylor orders give
+$\sum_\lambda\lambda^k R_\lambda(k)=0$ with $R_\lambda$ rational.
+Clearing a common denominator gives polynomial coefficients $p_\lambda$.
+Write $E$ for forward shift in $k$. If all polynomial degrees are at most
+$h$, applying $\prod_{\mu\ne\lambda}(E-\mu)^{h+1}$ kills the other
+terms. On $\lambda^k p_\lambda(k)$ each factor $E-\mu$ preserves the
+degree and multiplies the leading coefficient by $\lambda-\mu$ after
+factoring out $\lambda^k$. Thus every $R_\lambda$ vanishes. Within each
+scale the pole argument of Proposition~\ref{prop:cube-monomial} applies
+unchanged. Beukers' theorem at $z=1$ now gives independence of the values.
+
+For a marker monomial $u^\nu$ the normalized coefficients before scaling
+are $\prod_i\rho_i/(\rho_i+\nu_i+a_i k)$. Take partial fractions for the
+sum of these rational functions with the marker coefficients. Each positive
+rational pole shift can be reduced into $(0,1]$ by
+\[
+ wH_{b+1,j}(w)=H_{b,j-1}(w)-bH_{b,j}(w),\qquad H_{b,0}(w)=e^w,
+\]
+which follows termwise. Eliminate $H_{1,1}$ as above and evaluate at
+$w=\lambda$. All resulting coefficients are algebraic. The combination
+is algebraic precisely when all nonconstant basis coefficients vanish,
+in which case its constant coefficient is the answer. For the unmarked
+uniform case with $a_i\ge1$, the shifts $1/a_i$ already lie in $(0,1]$,
+giving the stated rational identities at each scale.
+\end{proof}
+
+For example $\Phi_{(1,2)}=2\Phi_{(2)}-\Phi_{(1)}$ identically.
+Below the bound $a_i\ge1$ a nonzero algebraic unmarked value is possible:
+$\int_0^1\exp(\sqrt u)\,du=2\int_0^1 v e^v\,dv=2$.
+
 For a factorial application take disjoint pairs $(X_j,Y_j)$,
 $S_j=X_j+Y_j$, $d_1=a_1+1$, $d_j=a_j$ for $j>1$, and $D=\sum_jd_j$.
 For the polynomial
@@ -812,7 +874,86 @@ measure is uniform on $[0,1]$. Thus the limit is $\Phi_{\mathbf a}(\xi)$.
 For algebraic $\xi$ every sufficiently large factorial moment survives.
 Lemma~\ref{lem:specialization}, applied with the powers fixed and $\xi,R$
 as affine parameters, gives eventual nonvanishing for every complex
-$\xi,R$, even when the limiting value is unknown.
+$\xi,R$. The threshold may depend on the member. As van Rijn observes,
+$\Phi_{(1)}(2\pi i)=0$.
+
+\subsection{Products of barycentric coordinates on a single simplex}
+Let $T$ have the Dirichlet probability law with positive rational
+parameters $\beta_1,\ldots,\beta_d$, $d\ge2$. For positive integers
+$a_i$, write $A=\sum_i a_i$, $\beta=\sum_i\beta_i$,
+$c=\prod_i a_i^{a_i}/A^A$ and
+$\Psi(z)=\mathbb E\exp(z\prod_iT_i^{a_i})$.
+Construct two multisets, counting multiplicities,
+\[
+ U=\bigsqcup_{i=1}^d\{(\beta_i+h)/a_i:0\le h<a_i\},\qquad
+ V=\{1\}\sqcup\{(\beta+h)/A:0\le h<A\},
+\]
+where $h$ is integral. Cancel all identical pairs between $U$ and $V$
+and denote the residual multisets by $U',V'$. Put $m=|V'|=|U'|+1$.
+
+\begin{proposition}[Dirichlet monomials and Salikhov's criterion]\label{prop:dirichlet-product}
+If $v-u\notin\Z$ for every $u\in U'$ and $v\in V'$, then for
+every $\xi\in\Qbar^\times$ the $m$ numbers
+$\Psi(\xi),\Psi'(\xi),\ldots,\Psi^{(m-1)}(\xi)$ are algebraically
+independent over $\Qbar$.
+\end{proposition}
+\begin{proof}
+With $(x)_n=x(x+1)\cdots(x+n-1)$ and $(x)_0=1$, the Dirichlet moment
+formula and grouping factors by residue class give
+\[
+ [z^k]\Psi=\frac{\prod_i(\beta_i)_{a_i k}}{k!(\beta)_{Ak}}
+ =c^k\frac{\prod_{u\in U'}(u)_k}{\prod_{v\in V'}(v)_k}.
+\]
+This is $\varphi(cz)$ in Salikhov's equation~(1) \cite{Salikhov}, with
+$t=1$, $l=m-1$, upper parameters $\nu=u$ and shifts $\lambda=v-1$.
+All $u,v$ are positive rational numbers. The difference condition of
+his Theorem~1 is exactly the displayed hypothesis and $t=1$ has no
+divisor greater than one. Apply that theorem at $c\xi$. Rescaling each
+derivative by $c^j$ preserves algebraic independence, as does extending
+the base field from $\Q$ to $\Qbar$.
+\end{proof}
+
+\begin{corollary}[Powers of the barycentric product]\label{cor:simplex-powers}
+For $q\ge1$ integral let
+\[
+ B_{d,q}(z)=\int_{\Delta_{d-1}}\exp\!\left(z(t_1\cdots t_d)^q\right)\,dt .
+\]
+At every $\xi\in\Qbar^\times$, its derivatives of orders $0$ through
+$q(d-1)-1$ are algebraically independent over $\Qbar$.
+For every fixed $\xi\in\C$ and polynomial $R$ over $\C$ of degree
+at most $dq-1$, the polynomial
+\[
+ S^{dq+1}+(dq+1)\xi(x_1\cdots x_d)^q+R
+\]
+has only finitely many zero positive factorial moments.
+\end{corollary}
+\begin{proof}
+In Proposition~\ref{prop:dirichlet-product} put $\beta_i=1$ and $a_i=q$.
+Then $\Psi=(d-1)!\,B_{d,q}$ and $c=d^{-dq}$. Each $j/q$,
+$1\le j\le q$, occurs $d$ times in $U$ and once in the second part
+of $V$. Cancel those $q$ pairs and one further pair at $1$ for $k!$.
+The remaining $q(d-1)$ denominator parameters have the form
+$(d+h)/(dq)$ with $0\le h<dq$ and $d\nmid h$.
+None differs by an integer from any $j/q$. This gives the derivative
+claim, including $d=2,q=1$ when $U'$ is empty.
+Theorem~\ref{thm:radial} gives the limit $B_{d,q}(\xi)$ for the stated
+polynomial. At zero it is $1/(d-1)!$, and elsewhere on $\Qbar$ it is
+transcendental. Apply Lemma~\ref{lem:specialization} to the scale and
+all coefficients of $R$ for the assertion over $\C$.
+\end{proof}
+
+The $q=1$ example also occurs on restricting
+$F=(\prod_i x_i)\sum_i\mu_i x_i$ to the simplex with all $\mu_i=1$.
+For general coefficients with $s>0$ nonzero entries, Barez's
+Corollary~8.2 \cite{Barez} uses the bridge of Edo and van den Essen
+\cite[Theorem~2.25]{EdoEssen} to give a nonzero factorial moment of $F$
+in every $s$ consecutive positive degrees. For $P(z)=\int_{\Delta_{d-1}}
+e^{zF(t)}\,dt$, radial integration gives
+$P^{(k)}(0)=\Lcal_d(F^k)/\Gamma((d+1)k+d)$, so the same windows hold
+for its Taylor coefficients. For example, $\mu=(1,-1)$ kills every odd
+coefficient by symmetry and leaves every even coefficient positive.
+The symmetric value theorem above comes from Salikhov. The window
+theorem concerns the derivatives at zero.
 
 \section{Eventual nonvanishing at complex parameters}\label{sec:complex}
 \begin{lemma}[Algebraic specialization of moment equations]\label{lem:specialization}
@@ -962,10 +1103,18 @@ Hexagon preprint, 2026,
 \emph{Coupled angular products and Gamma block-radial limits}, November 2026.
 \href{https://github.com/royvanrijn/jacobian-research/blob/7a7cac7f729f8b9fab4c98101a037ace62bd0c66/research/factorial/image-rigidity/COUPLED_BLOCK_PERIODS.tex}{Pinned source}.
 
+\bibitem{Shidlovskii} A.~B.~Shidlovskii, \emph{Transcendental Numbers},
+de Gruyter Studies in Mathematics~12, 1989.
+
+\bibitem{Salikhov} V.~Kh.~Salikhov,
+\emph{A criterion for the algebraic independence of values of a class of
+hypergeometric $E$-functions}, Math. USSR-Sb. \textbf{69} (1991), 203--226.
+\href{https://doi.org/10.1070/SM1991v069n01ABEH002113}{DOI}.
+
 \bibitem{Boyadzhiev} K.~N.~Boyadzhiev, \emph{Polyexponentials},
 \href{https://arxiv.org/abs/0710.1332}{arXiv:0710.1332}.
 
-\bibitem{Barez} S.~Barez,
+\bibitem{Barez} Liqsweep (Hexagon contributor S.~Barez),
 \emph{Polynomial composition rigidity via critical values},
 Hexagon preprint, 2026,
 \href{https://hexagonmath.org/2611.01318v1}{hexagon:2611.01318v1}.
@@ -973,8 +1122,8 @@ Hexagon preprint, 2026,
 \bibitem{PaperV} C.~D.~Long and A.-A.~Le~Blanc,
 \emph{Relative Exponential Periods on Polynomial Chains:
 Algebraic Independence over Fixed Boundary Fields}, Paper~V,
-September 2026, revised November 2026, working manuscript.
-\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/main/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex}{Repository source}.
+Hexagon preprint, 2026,
+\href{https://hexagonmath.org/2612.00057v1}{hexagon:2612.00057v1}.
 
 \bibitem{SimplexCandidate} C.~D.~Long and A.-A.~Le~Blanc,
 \emph{Simplex Exponential Periods: Reductions and Open Comparison Problems},

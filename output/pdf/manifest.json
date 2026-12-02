@@ -59,10 +59,10 @@
     },
     {
       "source": "papers/06-exponential-factorial-moments/exponential-factorial-moments.tex",
-      "source_sha256": "88d8113188fd8571c560bc40bbedf4cab560569a17f143d99a56691879d864d1",
+      "source_sha256": "78b9217471e57f5fc190696c2c598921066f8aba9dadaadd78886b9b0a8da2ae",
       "pdf": "output/pdf/exponential-factorial-moments.pdf",
-      "pdf_sha256": "8ecaff285ca248c7a0680e788864d619bf7bd67124fdcca2cac2188835ef223e",
-      "pages": 14
+      "pdf_sha256": "1cfa58568bce0be385adcbb2e787c9c5570742ae4e3de581ad3adc67dd4e3800",
+      "pages": 15
     },
     {
       "source": "notes/eit-structural-companion.tex",

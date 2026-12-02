@@ -1,4 +1,5 @@
 """Independent finite checks of the new radial formulas, not analytic proofs."""
+from collections import Counter
 import itertools
 import math
 import unittest
@@ -64,6 +65,52 @@ class RadialRefinements(unittest.TestCase):
             expected = (sp.Rational(1, k + 1) - sp.Rational(2, 2 * k + 1)
                         + sp.Rational(2, (2 * k + 1) ** 2))
             self.assertEqual(coefficient, expected)
+
+    def test_simplex_hypergeometric_parameters(self):
+        # Compare the reduced hypergeometric series with raw Dirichlet moments.
+        cases = [
+            ((1, 2), (1, 1)),                 # Unequal powers, nonresonant.
+            ((1, 1, 2), (1, 1, 1)),          # Exact cancellation leaves resonance.
+            ((2, 1), (sp.Rational(1, 2), 2)),
+        ]
+        cases.extend(((q,) * d, (1,) * d) for d in range(2, 6) for q in range(1, 5))
+        for powers, shapes in cases:
+            total = sum(powers)
+            mass = sum(shapes)
+            upper = Counter(sp.Rational(b + h, a) for a, b in zip(powers, shapes)
+                            for h in range(a))
+            lower = Counter([sp.Integer(1)])
+            lower.update(sp.Rational(mass + h, total) for h in range(total))
+            reduced_upper, reduced_lower = upper - lower, lower - upper
+            scale = sp.Rational(math.prod(a ** a for a in powers), total ** total)
+            with self.subTest(powers=powers, shapes=shapes):
+                resonance = any((v - u).is_integer for u in reduced_upper for v in reduced_lower)
+                if len(set(powers)) == 1 and all(b == 1 for b in shapes):
+                    self.assertEqual(reduced_lower.total(), powers[0] * (len(powers) - 1))
+                    self.assertFalse(resonance)
+                if powers == (1, 1, 2):
+                    self.assertTrue(resonance)
+                if powers == (1, 2):
+                    self.assertFalse(resonance)
+                for k in range(7):
+                    coefficient = (scale ** k * sp.prod(sp.rf(u, k) for u in reduced_upper.elements())
+                                   / sp.prod(sp.rf(v, k) for v in reduced_lower.elements()))
+                    moment = (sp.prod(sp.rf(b, a * k) for a, b in zip(powers, shapes))
+                              / sp.rf(mass, total * k))
+                    self.assertEqual(coefficient * math.factorial(k), moment)
+
+    def test_cube_relations_and_shift_reduction(self):
+        # Compare the coefficient identities before evaluating any E-function.
+        k = sp.Symbol("k")
+        w1, w2 = 1 / (1 + k), 1 / (1 + 2 * k)
+        self.assertEqual(sp.cancel(w1 * w2 - 2 * w2 + w1), 0)
+        for b in (sp.Rational(1, 3), 1, sp.Rational(3, 2)):
+            for j in (1, 2, 3):
+                # w H_(b+1,j) has zero constant coefficient.
+                self.assertEqual(sp.cancel((k + b) ** (1 - j) - b / (k + b) ** j
+                                           - k / (k + b) ** j), 0)
+        v = sp.Symbol("v")
+        self.assertEqual(2 * sp.integrate(v * sp.exp(v), (v, 0, 1)), 2)
 
     def test_integer_gamma_replication(self):
         for alpha in range(1, 5):

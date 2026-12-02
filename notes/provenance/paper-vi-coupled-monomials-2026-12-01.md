@@ -33,7 +33,7 @@ $$
  P(k)g_k=d^{-d}k^{d-2}g_{k-1}\quad(k\ge1),\qquad
  \big[P(\theta)-d^{-d}z(\theta+1)^{d-2}\big]B_d=P(0)g_0 .
 $$
-Thus $1,B_d,\theta B_d,\ldots,\theta^{r-1}B_d$ form a first-order linear system over $\mathbb Q(z)$ with only possible finite pole zero. These are $E$-functions. For example the simplex substitution $t_i=u_i\prod_{j<i}(1-u_j)$, $1\le i<d$, writes $k!g_k$ as an integral of an integer polynomial on the unit cube with each variable of degree less than $d(k+1)$. A common denominator through order $N$ divides $\operatorname{lcm}(1,\ldots,d(N+1))^{d-1}$, and the integral coefficients $k!g_k$ are bounded by the volume of the simplex. Euler differentiation preserves the $E$-function estimates.
+Thus $1,B_d,\theta B_d,\ldots,\theta^{r-1}B_d$ form a first-order linear system over $\mathbb Q(z)$ with only possible finite pole zero. These are $E$-functions. For example the simplex substitution $t_i=u_i\prod_{j<i}(1-u_j)$, $1\le i<d$, writes $k!g_k$ as an integral of an integer polynomial on the unit cube with each variable of degree less than $d(k+1)$. A common denominator through order $N$ divides $\operatorname{lcm}(1,\ldots,d(N+1))^{d-1}$, and the normalized Taylor coefficients $k!g_k$ are bounded by the volume of the simplex. Euler differentiation preserves the $E$-function estimates.
 
 To check independence over $\mathbb C(z)$, a dependence after clearing denominators would give $\sum_{\ell=0}^L z^\ell A_\ell(\theta)B_d=C(z)$ with $A_\ell,C$ polynomials, $\deg A_\ell<r$, and some $A_\ell\ne0$. Divide by the smallest occurring power of $z$. This still leaves a polynomial on the right since the left Taylor series was divisible by that power, and now $A_0\ne0$. Equating coefficients at large integer $k$ and dividing by $g_k$ gives the rational identity
 $$
@@ -41,3 +41,5 @@ $$
  \prod_{i=0}^{\ell-1}\frac{P(k-i)}{(k-i)^{d-2}}=0 .
 $$
 At each of the $r$ distinct noninteger roots $-j/d$ of $P$, every summand with $\ell>0$ vanishes and its denominator is nonzero. Hence $P$ divides $A_0$, contradicting its degree. Beukers' Theorem 3.2 now gives independence at $\xi$. The triangular change from Euler to ordinary derivatives is invertible there. This is a value theorem for the symmetric member; Furter rigidity supplies the coefficient-window theorem for arbitrary $\mu$. [Beukers](https://arxiv.org/abs/math/0405549) · [Simplex candidate and its phase-dimension question](../candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex)
+
+The revised manuscript gives a stronger conclusion from Salikhov’s Theorem 1. For the phase $(t_1\cdots t_d)^q$ with integer $q\ge1$, the derivatives of orders $0$ through $q(d-1)-1$ are algebraically independent at each nonzero algebraic scale. The elementary recurrence above supplies the linear statement for $q=1$. [Salikhov, pp. 203–204](https://doi.org/10.1070/SM1991v069n01ABEH002113) · [Paper VI](../../papers/06-exponential-factorial-moments/exponential-factorial-moments.tex)
