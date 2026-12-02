@@ -741,7 +741,16 @@ Let $r\ge1$ and let $a_1,\ldots,a_r$ be positive integers. Then
  \Phi_{\mathbf a}(z)=\int_{[0,1]^r}
        \exp\!\left(z\prod_{i=1}^r u_i^{a_i}\right)du
 \]
-is transcendental at every $z\in\Qbar^\times$ and equals one at zero.
+equals one at zero and is transcendental at every $\xi\in\Qbar^\times$.
+More generally, for any finite list of exponent tuples (of possibly
+different lengths) and $c_{\mathbf a}\in\Qbar$,
+\[
+ \sum_{\mathbf a}c_{\mathbf a}\Phi_{\mathbf a}(\xi)\in\Qbar
+ \quad\Longleftrightarrow\quad
+ \sum_{\mathbf a}\frac{c_{\mathbf a}}{\prod_i(1+a_i T)}=0
+ \quad\text{in }\Qbar(T).
+\]
+In this case the value on the left is zero.
 \end{proposition}
 
 \begin{proof}
@@ -781,10 +790,13 @@ linear system for the list whose only possible finite pole is zero,
 also after substituting for $H_{1,1}$. Beukers' linear lifting theorem
 \cite[Theorem~3.2]{Beukers} gives linear independence of its values
 over $\Qbar$ at every $\xi\in\Qbar^\times$.
-If some $b<1$ or $m_1\ge2$ (with $m_1=0$ when $1$ is absent),
-a highest-pole term survives in $\Phi_{\mathbf a}(\xi)$ with nonzero
-rational coefficient. Its value is therefore transcendental. The
-remaining case is $(e^\xi-1)/\xi$, with the same conclusion.
+For a finite list take the union of the $b$'s and the largest
+multiplicity at each pole. The partial fractions of its combined
+rational function give the coefficients in this common basis. An
+algebraic value forces each coefficient to vanish, including that of
+$H_{1,1}(\xi)=(e^\xi-1)/\xi$ by independence of $e^\xi$ and $1$ with
+the other entries. Conversely the zero rational function gives zero at
+every Taylor order. A single tuple has nonzero rational function.
 \end{proof}
 
 For a factorial application take disjoint pairs $(X_j,Y_j)$,
