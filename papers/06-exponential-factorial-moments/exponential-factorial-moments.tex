@@ -942,6 +942,26 @@ transcendental. Apply Lemma~\ref{lem:specialization} to the scale and
 all coefficients of $R$ for the assertion over $\C$.
 \end{proof}
 
+\begin{corollary}[Dependence on the scale]\label{cor:moment-scales}
+In the two displayed factorial families of this section, the one with
+paired variables following Corollary~\ref{cor:cube-scales} and the one in
+Corollary~\ref{cor:simplex-powers}, fix $R$ and put
+$K=\Q(\text{coefficients of }R)$. If $\xi$ is transcendental over $K$,
+every positive factorial moment is nonzero. For $R=0$ and every odd
+$m\ge1$, there exists a negative real algebraic $\xi_m$ at which the
+$m$th factorial moment vanishes. Thus no eventual threshold can be
+uniform even over the negative real algebraic scales of either family.
+\end{corollary}
+\begin{proof}
+Write $f_\xi=F_0+\xi G+R$. For each $m\ge1$, $\Lcal(f_\xi^m)$ is a
+polynomial in $\xi$ over $K$ of degree exactly $m$. Its leading coefficient
+is $\Lcal(G^m)>0$ because $G$ is a monomial with positive integer
+coefficient. When $R=0$ the constant term $\Lcal(F_0^m)$ is also a
+positive integer. For odd $m$ the polynomial therefore changes sign
+between $-\infty$ and zero, and its coefficients are rational.
+For example $\Lcal_2((x+y)^2+2\xi x)=6+2\xi$ vanishes at $-3$.
+\end{proof}
+
 The $q=1$ example also occurs on restricting
 $F=(\prod_i x_i)\sum_i\mu_i x_i$ to the simplex with all $\mu_i=1$.
 For general coefficients with $s>0$ nonzero entries, Barez's

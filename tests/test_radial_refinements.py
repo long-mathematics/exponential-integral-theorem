@@ -112,6 +112,20 @@ class RadialRefinements(unittest.TestCase):
         v = sp.Symbol("v")
         self.assertEqual(2 * sp.integrate(v * sp.exp(v), (v, 0, 1)), 2)
 
+    def test_scale_polynomials_in_both_factorial_families(self):
+        x, y, scale = sp.symbols("x y scale")
+        for top, coupling, first_root in [((x + y) ** 2, 2 * x, -3),
+                                          ((x + y) ** 3, 3 * x * y, -8)]:
+            for m in (1, 3, 5):
+                terms = sp.Poly((top + scale * coupling) ** m, x, y).terms()
+                moment = sp.Poly(sum(c * math.factorial(i) * math.factorial(j)
+                                     for (i, j), c in terms), scale)
+                self.assertEqual(moment.degree(), m)
+                self.assertGreater(moment.LC(), 0)
+                self.assertGreater(moment.eval(0), 0)
+                if m == 1:
+                    self.assertEqual(moment.eval(first_root), 0)
+
     def test_integer_gamma_replication(self):
         for alpha in range(1, 5):
             xs = sp.symbols("x:" + str(alpha))
