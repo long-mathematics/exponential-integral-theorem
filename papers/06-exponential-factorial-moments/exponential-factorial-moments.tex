@@ -101,7 +101,7 @@
 
 \title{Exponential Periods and Factorial Moments}
 \author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier: \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}}}
-\date{November 2026}
+\date{December 2026}
 
 
 \newcommand{\Hq}{H_q^2}
@@ -137,7 +137,9 @@ uniformly in the dimension. Exact coprimality calculations remove its
 parameter exceptions through dimension 103.
 
 A block-radial limit gives nonflat families with arbitrarily many active
-angular variables and arbitrary lower-degree cross-block couplings. Algebraic
+angular variables and arbitrary lower-degree cross-block couplings. For a
+coupled monomial in the angular variables, its limiting cube integral is
+transcendental at every nonzero algebraic scale. Algebraic
 specialization of any hypothetical infinite set of zero moments extends
 eventual nonvanishing to the indicated complex-parameter families, even
 when their limiting period vanishes. The threshold may depend on the
@@ -192,7 +194,9 @@ algebraic scale, using an interior extremum and no critical-root separation.
 Theorems~\ref{thm:modfive} and~\ref{thm:elliptic-family} give a quartic family
 with a parameter class uniform in dimension. Proposition~\ref{prop:finite}
 records the exact finite exception-free range. Theorem~\ref{thm:block-limit}
-and Corollary~\ref{cor:block-family} give nonflat analogues. Finally,
+and Corollary~\ref{cor:block-family} give nonflat analogues.
+Proposition~\ref{prop:cube-monomial} treats coupled angular monomials,
+extending the squarefree case in van Rijn's working note \cite{VanRijnCoupled}. Finally,
 Section~\ref{sec:complex} proves eventual nonvanishing for complex parameters
 without claiming nonzero limiting periods at every transcendental scale.
 
@@ -727,12 +731,76 @@ At $x^{(j)}=d_jt^{(j)}$, the quotient $G/C_d$ is
 $\sum_j\xi_jQ_j(t^{(j)})$. The integral in \eqref{eq:block-limit} factors.
 \end{proof}
 
-The top $F_0$ is genuinely nonflat when there are at least two blocks.
-Lower-degree cross-block couplings in $R$ are unrestricted. The degree-$D-1$
-correction in this corollary is deliberately block-separable; arbitrary
-coupled angular phases at that degree would require a new nonvanishing
-argument. No several-phase comparison theorem is used to multiply the
-individual nonzero numbers.
+For $r\ge2$ the top $F_0$ is nonflat. The lower layers $R$ allow arbitrary
+cross-block couplings. A monomial coupling in the degree-$(D-1)$ layer
+gives a single cube integral.
+
+\begin{proposition}[A coupled monomial phase]\label{prop:cube-monomial}
+Let $r\ge1$ and let $a_1,\ldots,a_r$ be positive integers. Then
+\[
+ \Phi_{\mathbf a}(z)=\int_{[0,1]^r}
+       \exp\!\left(z\prod_{i=1}^r u_i^{a_i}\right)du
+\]
+is transcendental at every $z\in\Qbar^\times$ and equals one at zero.
+\end{proposition}
+
+\begin{proof}
+Van Rijn \cite{VanRijnCoupled} treats $a_1=\cdots=a_r=1$.
+For arbitrary powers the normalized Taylor coefficients are
+$k![z^k]\Phi_{\mathbf a}=\prod_i(a_i k+1)^{-1}$ by integration.
+Partial fractions in $k$ therefore express $\Phi_{\mathbf a}$ as a
+rational linear combination of the polyexponentials \cite{Boyadzhiev}
+\[
+ H_{b,j}(z)=\sum_{k\ge0}\frac{z^k}{k!(k+b)^j},
+ \qquad b\in\{1/a_i\},\quad 1\le j\le m_b,
+\]
+where $m_b$ is the multiplicity of $b$. Each highest pole has nonzero
+coefficient. Since $H_{1,1}=(e^z-1)/z$, omit that function and include
+$1,e^z$ in the list.
+
+The resulting list is linearly independent over $\C(z)$. In a putative
+relation clear denominators. For all sufficiently large $k$, the
+coefficient of $z^k/k!$ from a term $z^\ell H_{b,j}$ is
+\[
+ \frac{k(k-1)\cdots(k-\ell+1)}{(k-\ell+b)^j}.
+\]
+The relation is thus a rational identity in $k$, with a polynomial
+contribution from the multiples of $e^z$. Distinct pairs $(\ell,b)$
+give distinct possible poles $\ell-b$, since $0<b\le1$. At each pair
+with a nonzero coefficient, take the largest $j$. Its pole cannot cancel.
+For $b<1$ the numerator is nonzero there. For $b=1$ it has at most a
+simple zero, and the retained indices have $j\ge2$. Only $1,e^z$ remain,
+and these are independent.
+
+These functions are $E$-functions. For $b=v/w$ in lowest terms, common
+denominators of their normalized coefficients through $k=N$ divide
+$\operatorname{lcm}(1,\ldots,wN+v)^j$, which grows at most exponentially.
+The coefficients are rational and bounded for fixed $b,j$. The equations
+$(z\partial_z+b)H_{b,j}=H_{b,j-1}$, with $H_{b,0}=e^z$, give a
+linear system for the list whose only possible finite pole is zero,
+also after substituting for $H_{1,1}$. Beukers' linear lifting theorem
+\cite[Theorem~3.2]{Beukers} gives linear independence of its values
+over $\Qbar$ at every $\xi\in\Qbar^\times$.
+If some $b<1$ or $m_1\ge2$ (with $m_1=0$ when $1$ is absent),
+a highest-pole term survives in $\Phi_{\mathbf a}(\xi)$ with nonzero
+rational coefficient. Its value is therefore transcendental. The
+remaining case is $(e^\xi-1)/\xi$, with the same conclusion.
+\end{proof}
+
+For a factorial application take disjoint pairs $(X_j,Y_j)$,
+$S_j=X_j+Y_j$, $d_1=a_1+1$, $d_j=a_j$ for $j>1$, and $D=\sum_jd_j$.
+For the polynomial
+\[
+ f_\xi=\prod_j S_j^{d_j}
+       +d_1\xi\prod_j X_j^{a_j}+R,\qquad \deg R\le D-2,
+\]
+the exponent in \eqref{eq:block-limit} is $\xi\prod_j u_j^{a_j}$, with
+$u_j=X_j/S_j$ the angular coordinate in the $j$th pair. Each angular
+measure is uniform on $[0,1]$. Thus the limit is $\Phi_{\mathbf a}(\xi)$.
+For algebraic $\xi$ every sufficiently large factorial moment survives.
+Lemma~\ref{lem:specialization}, applied with the powers fixed and $\xi,R$
+as affine parameters, gives eventual nonvanishing for every complex
+$\xi,R$, even when the limiting value is unknown.
 
 \section{Eventual nonvanishing at complex parameters}\label{sec:complex}
 \begin{lemma}[Algebraic specialization of moment equations]\label{lem:specialization}
@@ -839,8 +907,8 @@ flat-top phases, or unrestricted simplex exponential nonvanishing. Neither
 does a zero leading radial limit disprove FC:
 Proposition~\ref{prop:first-correction} gives the next coefficient, and
 Theorem~\ref{thm:complex} gives a separate specialization argument.
-Uniform emptiness of every $E_k$ and nonvanishing for coupled
-angular phases remain separate targets. The companion simplex candidate
+Uniform emptiness of every $E_k$ and nonvanishing for general coupled
+angular phases remain open. The companion simplex candidate
 \cite{SimplexCandidate} records these distinctions and a counterexample to
 the overly broad positive-amplitude induction. The multicolumn project is
 separate from the product argument of Corollary~\ref{cor:block-family}.
@@ -877,6 +945,13 @@ Orthogonality}, Hexagon preprint, 2026,
 \emph{The Strong Factorial Conjecture for Univariate Binomials},
 Hexagon preprint, 2026,
 \href{https://hexagonmath.org/2611.01063v1}{hexagon:2611.01063v1}.
+
+\bibitem{VanRijnCoupled} R.~van Rijn (research repository),
+\emph{Coupled angular products and Gamma block-radial limits}, November 2026.
+\href{https://github.com/royvanrijn/jacobian-research/blob/7a7cac7f729f8b9fab4c98101a037ace62bd0c66/research/factorial/image-rigidity/COUPLED_BLOCK_PERIODS.tex}{Pinned source}.
+
+\bibitem{Boyadzhiev} K.~N.~Boyadzhiev, \emph{Polyexponentials},
+\href{https://arxiv.org/abs/0710.1332}{arXiv:0710.1332}.
 
 \bibitem{Barez} S.~Barez,
 \emph{Polynomial composition rigidity via critical values},

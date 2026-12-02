@@ -46,6 +46,25 @@ class RadialRefinements(unittest.TestCase):
             phase * (sp.pi ** 2 * t ** 2 - sp.pi * sp.I * t), (t, 0, 1))
         self.assertEqual(sp.simplify(correction), -sp.pi * sp.I / 2)
 
+    def test_coupled_monomial_with_repeated_powers(self):
+        # The first block carries the extra radial degree. Its scale cancels
+        # when the degree-next-to-top monomial is evaluated on the simplex.
+        powers = (1, 2, 2)
+        degrees = (2, 2, 2)
+        angles = sp.symbols("u:3")
+        scale = sp.Symbol("z")
+        normalized = (degrees[0] * scale
+                      * sp.prod((d * u) ** a for a, d, u in zip(powers, degrees, angles))
+                      / sp.prod(d ** d for d in degrees))
+        phase = angles[0] * angles[1] ** 2 * angles[2] ** 2
+        self.assertEqual(sp.expand(normalized - scale * phase), 0)
+        for k in range(6):
+            coefficient = sp.integrate(phase ** k, *((u, 0, 1) for u in angles))
+            # Includes the reducible b=1 term and both orders at b=1/2.
+            expected = (sp.Rational(1, k + 1) - sp.Rational(2, 2 * k + 1)
+                        + sp.Rational(2, (2 * k + 1) ** 2))
+            self.assertEqual(coefficient, expected)
+
     def test_integer_gamma_replication(self):
         for alpha in range(1, 5):
             xs = sp.symbols("x:" + str(alpha))
