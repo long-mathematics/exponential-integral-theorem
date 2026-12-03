@@ -6,16 +6,16 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 
 ## Read the papers
 
-| Paper | Manuscript | PDF | LaTeX |
-| --- | --- | --- | --- |
-| I | Algebraic Exponential Integrals: Transcendence and Linear Relations | [Read PDF](output/pdf/exponential-integral-theorem.pdf) | [Source](papers/01-exponential-integral-theorem/exponential-integral-theorem.tex) |
-| II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) |
-| III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) |
-| IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem · [Hexagon](https://hexagonmath.org/2612.00056v1) | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) |
-| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields · [Hexagon](https://hexagonmath.org/2612.00057v1) | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) |
-| VI | Exponential Periods and Factorial Moments · [Hexagon](https://hexagonmath.org/2612.00058v1) | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) |
+| Paper | Manuscript | PDF | LaTeX | Published on Hexagon |
+| --- | --- | --- | --- | --- |
+| I | Algebraic Exponential Integrals: Transcendence and Linear Relations | [Read PDF](output/pdf/exponential-integral-theorem.pdf) | [Source](papers/01-exponential-integral-theorem/exponential-integral-theorem.tex) | [2611.00736v1](https://hexagonmath.org/2611.00736v1) |
+| II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) | [2611.00737v1](https://hexagonmath.org/2611.00737v1) |
+| III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) | [2611.00738v1](https://hexagonmath.org/2611.00738v1) |
+| IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) | [2612.00056v1](https://hexagonmath.org/2612.00056v1) |
+| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) | [2612.00057v2](https://hexagonmath.org/2612.00057v2) |
+| VI | Exponential Periods and Factorial Moments | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) | [2612.00058v3](https://hexagonmath.org/2612.00058v3) |
 
-The PDFs are committed snapshots of the corresponding sources, not expiring build-artifact links. Access follows the repository's visibility.
+The PDF and LaTeX links point to repository snapshots. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions and the source comparison for each deposit.
 
 ## Paper guide
 
@@ -27,10 +27,10 @@ Papers I–III progress from transcendence of individual polynomial exponential 
 
 **Main results.** Algebraic-value rigidity:
 
-$$
+```math
 I_{q,\Delta}(1)\in\overline{\mathbb{Q}}
 \quad\Longleftrightarrow\quad I_{q,\Delta}\equiv0.
-$$
+```
 
 Every nonzero member of this family is a purely transcendental E-function: its value at every nonzero algebraic argument is transcendental. In particular, $\int_A^B e^{q(x)}\,dx$ is transcendental for distinct algebraic endpoints. For fixed $q$, all algebraic-coefficient linear relations among these values are characterized by inverse-branch densities on a finite tree. The rigidity statement is specific to $dx$ and does not extend unchanged to arbitrary polynomial amplitudes.
 
@@ -54,10 +54,10 @@ The algebraic realization is constructed through arithmetic mixed sheaves, with 
 
 **Main results.** The paper constructs the relative exponential Nori category and identifies algebraic horizontal sections of the Gauss–Manin connection with the maximal constant exponential submotive. For each finite tensor-generated subcategory of the generic relative Kontsevich–Zagier envelope, it proves the exact sequence
 
-$$
+```math
 1\longrightarrow G_{\mathrm{diff}}\longrightarrow G_{\mathrm{mot}}
 \longrightarrow G_{\mathrm{const}}\longrightarrow1.
-$$
+```
 
 Over the actual field of constant exponential periods, the comparison algebra is Picard–Vessiot and analytic evaluation is injective. This is a functional-period theorem after constant-period relations have been imposed, not a numerical specialization theorem or an elementary presentation of all categorical period relations.
 
@@ -83,6 +83,8 @@ The proof uses direct simple-spectrum formal diagonalization and stable-lattice 
 
 The November revision adds a quantitative specialization corollary by applying Adamczewski–Faverjon's E-function estimate to the actual combined boundary-and-moment system. The estimate is explicitly attributed; the new use here is its application to the concrete comparison theorem.
 
+In v2, Theorem 14.4 gives an explicit all-height lower bound for integer linear forms in $1,M_0(1),M_1(1)$ on the elliptic triangle. Through coefficient height $10^{100}$, the minimum after normalization by $H^{5/2}$ is $\lvert M_1(1)\rvert$, attained only at $\pm(0,0,1)$. Appendix A supplies the proof and finite certificates. [Paper V v2](https://hexagonmath.org/2612.00057v2)
+
 The [October 10 integration audit](notes/provenance/papers-v-vi-audit-2026-10-10.md) records the new proof interfaces and scope. The [pre-two-level source/PDF archive](notes/archives/2026-10-10-paper-v-before-two-level/README.md) preserves the preceding canonical V unchanged. The [October 6 candidate and audit](notes/candidates/2026-10-06-single-chain/README.md), [corrected successor](notes/candidates/2026-10-06-single-chain/successor/generic-single-chain-theorem-v2.tex), and [integration record](notes/provenance/paper-v-single-chain-integration-2026-10-06.md) retain their historical status. The [earlier archived manuscript](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.tex) and [its PDF](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.pdf) retain the separate geometric and multicolumn material, which is not used as an unproved input to the current comparison.
 
 ### Paper VI — Exponential periods and factorial moments
@@ -105,15 +107,13 @@ A block-radial theorem supplies nonflat families with arbitrarily many active an
 
 On a single simplex, for the phase $(t_1\cdots t_d)^q$, the period and its derivatives through order $q(d-1)-1$ are algebraically independent at any fixed nonzero algebraic scale. The same hypergeometric criterion applies to a class of Dirichlet monomials. In both the cube and simplex factorial families, each fixed complex scale and lower polynomial give only finitely many zero moments. Every positive moment survives at scales transcendental over the field generated by the lower coefficients. Even with the lower polynomial zero, every odd index has a negative algebraic scale at which that moment vanishes. The cube proof uses Beukers, the simplex proof uses Salikhov, and the planar and elliptic constructions use Paper V. [Salikhov’s Theorem 1](https://doi.org/10.1070/SM1991v069n01ABEH002113)
 
+In v3, Theorem 8.8 locates the real zeros in the paired and barycentric-product families. Every positive even moment is positive at every real scale. Each odd moment has one simple real zero. The paper computes its asymptotic slope, uniformly for bounded sets of real lower-term coefficients of fixed degree. [Paper VI v3](https://hexagonmath.org/2612.00058v3)
+
 **Complex scales and limits of the result.** Specializing the equations indexed by a hypothetical infinite zero set proves eventual nonvanishing at complex scales outside the specified finite algebraic exception sets. Thus the odd-degree family works at every complex scale, and so does the quartic family in dimensions 3 through 103. This strengthens the October conclusion of infinitely many nonzero moments. It does not establish a nonzero radial limit at every transcendental scale or an effective uniform threshold. Neither unrestricted FC(n), arbitrary algebraic polynomial-phase simplex nonvanishing, nor multicolumn independence is asserted.
 
 ## Status
 
-The [November 30 audit and revisions](notes/provenance/papers-iv-vi-submission-audit-2026-11-30.md) records the submission assessment for IV–VI, recent literature, and the strengthenings applied before deposit.
-
-These are working research drafts. Compilation and computational checks do not constitute independent peer review or formal verification.
-
-For the chronological development of the manuscripts, mathematical audit and repair records, and current review boundaries, see [Repository history and status](notes/repository-status.md).
+All six numbered manuscripts are public Hexagon preprints. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) gives their version histories and the decision to retain the two-chain result as an unnumbered research note. The [repository history](notes/repository-status.md) links the mathematical audits and their review boundaries.
 
 ## Supplements and notes
 
@@ -121,6 +121,7 @@ For the chronological development of the manuscripts, mathematical audit and rep
 | --- | --- | --- |
 | Linear KZ: alternate presentations and extensions | [Read PDF](output/pdf/linear-kz-supplement.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-supplement.tex) |
 | Polynomial KZ: quadratic normal forms, tensor-square residues, and entire exponential integrals | [Read PDF](output/pdf/polynomial-kz-supplement.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-supplement.tex) |
+| Paper IV historical repair note | [Read PDF](output/pdf/paper-iv-repair-note.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/repairs/paper-iv-repair-note.tex) |
 | EIT structural companion | [Read PDF](output/pdf/eit-structural-companion.pdf) | [Source](notes/eit-structural-companion.tex) |
 
 ## Candidate research drafts
@@ -130,10 +131,10 @@ These unnumbered drafts separate proved reductions and worked examples from rese
 | Candidate | Scope and status | PDF | LaTeX |
 | --- | --- | --- | --- |
 | Simplex Exponential Periods: Reductions and Open Comparison Problems | E-function and conjugate-real reductions, fixed-phase exceptional sets, a positive-amplitude obstruction, and the still-open unrestricted simplex/visibility program | [Read PDF](output/pdf/simplex-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex) |
-| Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Proved elementary orbit and local-contraction statements; actual multichain realization, determinant normalization, and numerical hypotheses remain to be verified | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
+| Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Orbit and local-contraction results. The December note below realizes the rank-two example. General geometric and numerical hypotheses remain open. | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
 | A Concrete Rank-Two, Two-Chain EIT Comparison | December 3 research candidate: four actual compact-chain moments over the union boundary field; exact endpoint presentation; [proof extensions, certificates, and review notes](notes/candidates/2026-12-03-two-chain-presentations/README.md) | [Read PDF](output/pdf/eit_two_chain_presentation.pdf) | [Source](notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex) |
 
-The December candidate supplies a worked realization of the October multicolumn target. Its weighted local criterion and further implications are recorded in accompanying research notes for review before canonical integration. The canonical Paper V and the historical candidate remain unchanged.
+The December example gives four independent moments over the combined boundary field of two prescribed triangles. The next proposed example has rank six. It requires a proof that detects both chains together after adjoining the boundary periods of both. [Research plan](notes/candidates/2026-12-03-two-chain-presentations/research_implications_review.md)
 
 ## Build and check
 
@@ -151,7 +152,7 @@ make check  # verify hashes, rebuild, compare PDF text, and check README links
 make test   # build regressions and exact comparison/factorial certificates
 ```
 
-Each managed LaTeX source is standalone and has an embedded bibliography. The build explicitly selects the three current candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
+Each managed manuscript has an embedded bibliography. The two-chain note also uses the figure stored alongside its source. The build explicitly selects the three current candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
 
 The [LaTeX workflow](.github/workflows/latex.yml) runs on pull requests and pushes to `main`. It checks committed snapshots without writing back to the repository and uploads fresh PDFs and logs for inspection.
 

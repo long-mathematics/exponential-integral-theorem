@@ -2,6 +2,10 @@
 
 This page is the single entry point for the repository's revision history, mathematical audit records, repair notes, and current review boundaries. The root [README](../README.md) describes the papers as they stand now; this page explains how that state was reached.
 
+## Hexagon publications
+
+All six numbered manuscripts are public. The [version and source register](provenance/hexagon-publications-2026-12-03.md) identifies each published version, its corresponding repository source, and the December 3 publication decision.
+
 ## December 3 two-chain research candidate
 
 The [dated preparation record](provenance/two-chain-presentations-2026-12-03.md)
@@ -28,9 +32,9 @@ The [dated audit](provenance/papers-iv-vi-submission-audit-2026-11-30.md) review
 | Paper II | Current linear Kontsevich–Zagier theorem retained. September audit/repair is integrated; October 5 prior-art framing and references are integrated. |
 | Paper III | Current polynomial Kontsevich–Zagier theorem and supplement retained. September audit/repair is integrated; October 5 prior-art framing and the normalized quadratic comparison are integrated. |
 | Paper IV | The canonical manuscript uses the arithmetic mixed-sheaf realization replacement, including its enhancement, tensor and absolute-comparison proofs. The separate October 5 lissity and geometric-origin repairs remain integrated; the realization-to-arithmetic-to-PV chain has the scoped follow-up audit linked below. |
-| Paper V | Two-level comparison: (W),(M) and actual detection give linear comparison and scalar transcendence without (Q)/(R) or (F). Full independence uses finite root separation (R) and intrinsic boundary disjointness, with spectral/rank certificates. The full weighted (M),(R) locus is nonempty Zariski open. Positive extrema, including critical value zero, and a directly proved noncoprime rank-three application are included; elliptic and rank-six examples are retained. |
-| Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; eventual nonvanishing at complex scales outside the stated algebraic exceptions, without claiming nonzero limiting periods there. |
-| Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. Neither unrestricted simplex nonvanishing nor actual multichain formal/numerical completeness is asserted. |
+| Paper V | Two-level comparison: (W),(M) and actual detection give linear comparison and scalar transcendence without (Q)/(R) or (F). Full independence uses finite root separation (R) and intrinsic boundary disjointness, with spectral/rank certificates. The full weighted (M),(R) locus is nonempty Zariski open. Positive extrema, including critical value zero, and a directly proved noncoprime rank-three application are included; elliptic and rank-six examples are retained. Version 2 adds an explicit all-height measure for the single-triangle elliptic pair at scale one. |
+| Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; eventual nonvanishing at complex scales outside the stated algebraic exceptions, without claiming nonzero limiting periods there. Version 2 adds coupled cube and simplex results. Version 3 determines uniqueness, simplicity, and the asymptotic location of the odd-order real zero for the two specified families. |
+| Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. The December note realizes the elliptic two-chain case. Unrestricted simplex nonvanishing and general multichain completeness remain open. |
 | Build | make test, make pdf, and make check are the repository validation entry points. The committed PDF manifest records current source/PDF hashes and page counts. |
 
 The current manuscripts are working research drafts. Successful compilation, finite computational checks, and scoped AI-assisted audits are not independent peer review or formal verification.
@@ -56,7 +60,7 @@ The current manuscripts are working research drafts. Successful compilation, fin
 - The Papers I–III prior-art pass does not establish absolute priority against unpublished work.
 - Paper V does not prove unrestricted two-variable or general multiblock formal completeness. Paper VI does not prove unrestricted FC(n) or arbitrary polynomial-phase simplex nonvanishing.
 
-### Useful pre-deposit follow-up
+### Scholarly follow-up
 
 - A concise note to Javier Fresán and Peter Jossen about the general polynomial marked-point theorems would be useful for checking possible unpublished overlap after the February 2025 talk. The current manuscripts already use bounded priority language, so this is a scholarly priority check rather than a logical dependency of the proofs.
 - Independent specialist review remains especially valuable for the full Paper IV realization-to-arithmetic-to-Picard–Vessiot chain.
@@ -83,6 +87,10 @@ The table gives the high-level flow. Detailed records are linked in the next sec
 | 2026-10-06 | Paper V density and front-matter closeout | Define polynomial-chain multiplicity and phase densities, clarify scalar-field transcendence bookkeeping, rename the current paper from polynomial flags to polynomial chains, and recheck the Sabbah and Milne pinpoints. |
 
 | 2026-10-10 (UTC) | V/VI integration | Add two-level V comparison, finite root separation and rank-three example; add VI, two explicitly unnumbered candidate drafts, exact scripts, compiled PDFs, and the pre-revision V archive. |
+| 2026-11-20 | First three Hexagon records | Papers I–III appeared as v1. |
+| 2026-12-01 | Remaining numbered manuscripts | Papers IV–VI appeared as v1. |
+| 2026-12-02 | Hexagon revisions | Paper V v2 and Paper VI v2 and v3 appeared under their original identifiers. |
+| 2026-12-03 | Research and publication reconciliation | Merged the deposited V and VI sources and the two-chain research candidate. See the [version register and publication decision](provenance/hexagon-publications-2026-12-03.md). |
 
 ## Detailed records by paper
 
@@ -165,4 +173,4 @@ The provenance directory is intentionally append-only in spirit: older reports a
 - The read-only GitHub Actions workflow runs these checks on pull requests and pushes to main.
 - Historical machine-readable verification files remain in notes/provenance/ and notes/repairs/.
 
-No release tag, archival deposit, or independent human certification is implied by this status page.
+Hexagon deposit details are recorded in the [publication register](provenance/hexagon-publications-2026-12-03.md).

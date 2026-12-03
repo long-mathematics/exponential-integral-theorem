@@ -39,9 +39,9 @@ There was also one literal notation error: the vector `b_0` was used in the
 restricted system although it had only been defined for endpoint values.
 That is now fixed by using a single set
 
-\[
+```math
   \Lambda=\{0\}\cup q(\operatorname{supp}\Delta)
-\]
+```
 
 and defining `b_lambda` by an empty-sum convention for every
 `lambda in Lambda`.
@@ -59,9 +59,9 @@ risk, not a currently identified contradiction.
 The main theorem is stated only at `z=1`.  For an algebraic
 `xi != 0`, one has
 
-\[
+```math
   I_{\xi q,\Delta}(z)=I_{q,\Delta}(\xi z),
-\]
+```
 
 so no separate theorem parameter is needed.  To preserve the strongest
 usable form without cluttering the proof, a corollary now records that every
@@ -77,10 +77,10 @@ The earlier statement that a common denominator divides
 The revised proof fixes one number field and an integer `d` clearing all
 input denominators, and uses the concrete common denominator
 
-\[
+```math
   \delta_m=d^{(n+1)m+j+2}
   \operatorname{lcm}(1,\ldots,nm+j+1).
-\]
+```
 
 For every `ell <= m`, the exact coefficient formula shows that
 `delta_m u_{j,ell}` is integral.  Together with a uniform archimedean bound
@@ -126,25 +126,25 @@ horizontal sections of its dual.
 
 For a critical point `tau` with multiplicity `m_tau`, the basis
 
-\[
+```math
   g_{\tau,k}=\frac{q'}{(x-\tau)^k},
   \qquad 1\le k\le m_\tau,
-\]
+```
 
 is the Chinese-remainder basis of `C[x]/(q')`.  Multiplication by `q` is
 scalar on each local factor because `q-q(tau)` vanishes to order
 `m_tau+1`.  The compression of `mathsf D` has diagonal
 
-\[
+```math
   -\frac{m_\tau}{m_\tau+1},\ldots,-\frac1{m_\tau+1}.
-\]
+```
 
 The no-cross-term assertion for distinct critical points over one critical
 value is explicitly justified by the order of vanishing of
 
-\[
+```math
   -\left(\frac{q-q(\tau)}{(x-\tau)^k}\right)'.
-\]
+```
 
 This handles both degenerate critical points and coincident critical values.
 
@@ -153,9 +153,9 @@ This handles both degenerate critical points and coincident critical values.
 The short draft concluded only `p_lambda in C[z]`.  Uniqueness of the
 expansion over `C(z)` and Galois descent strengthen this to
 
-\[
+```math
   p_\lambda\in\overline{\mathbb Q}[z].
-\]
+```
 
 This is a genuine strengthening at no conceptual cost.
 
@@ -165,11 +165,11 @@ The old draft used, but did not formally state, the fact that every edge
 density vanishes.  The revision separates a tree-representation lemma and a
 theorem proving
 
-\[
+```math
   I_{q,\Delta}\equiv0
   \quad\Longleftrightarrow\quad
   \psi_e\equiv0\quad\text{for every open edge }e.
-\]
+```
 
 The local jump calculation is written out using logarithms rather than
 citing Sokhotski--Plemelj as a black box.  This avoids hidden regularity
@@ -184,15 +184,15 @@ rigidity theorem, so it is now a corollary rather than an independent
 headline theorem.  A second corollary gives the exact relation space:
 for graph representatives on one common tree,
 
-\[
+```math
   a_0+\sum_j a_j I_j(1)=0
-\]
+```
 
 if and only if `a_0=0` and
 
-\[
+```math
   \sum_j a_j\psi_{j,e}\equiv0
-\]
+```
 
 on every open edge.  This is the clean geometric classification already
 latent in the proof.
@@ -201,11 +201,11 @@ latent in the proof.
 
 The proof now first records
 
-\[
+```math
   I_{q,\Delta}(z)=\frac1{az}
   \sum_\alpha d_\alpha e^{zq(\alpha)}
   \qquad(q(x)=ax+b),
-\]
+```
 
 then applies Lindemann--Weierstrass.  The possible collision with the
 adjoined `e^0` term is handled explicitly before using the degree-zero
@@ -246,9 +246,9 @@ which also validates the use of the spectrum of `ad D` at `z=0`.
 The integration-by-parts sign and transpose conventions were checked
 independently.  In the algebraic twisted module,
 
-\[
+```math
   [q x^j]=[r_j]-\frac1z[h_j'],
-\]
+```
 
 whereas the moment column is a horizontal section of the dual, hence the
 coefficient matrix is the transpose.
@@ -299,9 +299,9 @@ polynomial coefficients.
 
 The operator
 
-\[
+```math
   \prod_{\lambda\in\Lambda}(\partial_z-\lambda)^N
-\]
+```
 
 annihilates every `p_lambda(z)e^{lambda z}` when `N` exceeds all polynomial
 degrees, and differentiation under the integral replaces `partial_z` by
@@ -431,9 +431,9 @@ cited carefully.  Claude’s proposed alternative using a full-rank matrix in
 Hermite form is an interesting research direction, but it is not presently
 a proof.  The equation
 
-\[
+```math
   R'+R(C+D/z)=GR
-\]
+```
 
 contains an unknown gauge matrix `G`; the pole and degree comparison for a
 horizontal endomorphism does not automatically force the rational row space

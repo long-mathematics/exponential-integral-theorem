@@ -49,16 +49,16 @@ The discarded presentation is preserved in `paper_ii_alternate_presentations_and
 
 The uploaded Paper II cited an earlier normalized moment system
 
-\[
+```math
 q(x)=\frac{x^n}{n}+a_{n-2}x^{n-2}+\cdots+a_0
-\]
+```
 
 and carried the corresponding factor `1/(nz)` in the forcing term.  The current Paper I proves the moment package directly for arbitrary
-\(q\in\overline{\mathbb Q}[x]\), with forcing term
+$`q\in\overline{\mathbb Q}[x]`$, with forcing term
 
-\[
+```math
 \frac1z\sum_\lambda \mathbf b_\lambda e^{\lambda z}.
-\]
+```
 
 Paper II now imports precisely that unnormalized package.  The affine covariance lemma is not needed in the proof and has been moved to the supplementary notes.
 
@@ -77,19 +77,19 @@ The old date-specific sentence about a “connection-language version dated 4 Au
 
 ### Removed the field alias
 
-The uploaded draft began with `k=\overline{\mathbb Q}` and then used both `k` and explicit algebraic closures.  The revision uses \(\overline{\mathbb Q}\) throughout, matching Paper I and removing one layer of decoding.
+The uploaded draft began with $`k=\overline{\mathbb Q}`$ and then used both `k` and explicit algebraic closures.  The revision uses $`\overline{\mathbb Q}`$ throughout, matching Paper I and removing one layer of decoding.
 
 ### Absorbed algebraic evaluation parameters
 
 A separate nonzero algebraic evaluation parameter is not part of the main statements.  The identity
 
-\[
+```math
 I_{q,r,\Delta}(\xi z)=I_{\xi q,r,\Delta}(z)
-\]
+```
 
-absorbs it into the polynomial.  The old “more generally” clause with one \(\xi_j\) per polynomial has been replaced by a short remark.  For a general unreduced differential, the correct order of operations is made explicit: absorb \(\xi\) into \(q\), then perform twisted reduction for \(\xi q\).
+absorbs it into the polynomial.  The old “more generally” clause with one $`\xi_j`$ per polynomial has been replaced by a short remark.  For a general unreduced differential, the correct order of operations is made explicit: absorb $`\xi`$ into $`q`$, then perform twisted reduction for $`\xi q`$.
 
-The only remaining \(\xi\) in a theorem is the standard variable in the quoted Beukers lifting theorem.
+The only remaining $`\xi`$ in a theorem is the standard variable in the quoted Beukers lifting theorem.
 
 ### Removed normalization parameters
 
@@ -97,7 +97,7 @@ No translation or scaling of the variable is used in the proof.  This avoids tra
 
 ### Simplified exponential data
 
-The exponents \(\beta_\nu\) are assumed distinct at the outset.  This removes repeated instructions to “collect equal exponents” inside the central transfer theorem.
+The exponents $`\beta_\nu`$ are assumed distinct at the outset.  This removes repeated instructions to “collect equal exponents” inside the central transfer theorem.
 
 ## Standardized terminology
 
@@ -105,10 +105,10 @@ Paper I and Paper II now use the same language.
 
 | Uploaded draft | Audited terminology |
 |---|---|
-| polynomial phase | polynomial \(q\), or regular function in the curve setting |
-| phase value | value of \(q\) |
+| polynomial phase | polynomial $`q`$, or regular function in the curve setting |
+| phase value | value of $`q`$ |
 | multiphase relation | relation involving several polynomials |
-| phase moment | moment in \(q\) |
+| phase moment | moment in $`q`$ |
 | phase density | inverse-branch density |
 | common constellation | common tree representation |
 | zero-chain | finite degree-zero zero-cycle |
@@ -118,7 +118,7 @@ Paper I and Paper II now use the same language.
 
 The revised main source contains no occurrence of “phase,” “multiphase,” “zero-chain,” “polynomial-line,” “amplitude,” or “constellation.”  Those terms were not mathematically false, but they increased the entry cost and conflicted with the established vocabulary used in Paper I and the surrounding literature.
 
-The integration notation has also been standardized.  Definitions and proofs integrate over a one-chain \(\Gamma\) with \(\partial\Gamma=\Delta\), rather than writing the potentially misleading \(\int_\Delta\).
+The integration notation has also been standardized.  Definitions and proofs integrate over a one-chain $`\Gamma`$ with $`\partial\Gamma=\Delta`$, rather than writing the potentially misleading $`\int_\Delta`$.
 
 ## Proof-by-proof audit
 
@@ -126,13 +126,13 @@ The integration notation has also been standardized.  Definitions and proofs int
 
 The direct-limit relative homology
 
-\[
+```math
 H_1^{\mathrm{rel}}(Y)
  =\varinjlim_{S\subset Y(\overline{\mathbb Q})}
  H_1(Y(\mathbb C),S;\overline{\mathbb Q})
-\]
+```
 
-supports compact relative chains with algebraic boundary and functorial pushforward.  On the affine line, the relative class is uniquely determined by its degree-zero boundary because \(H_1(\mathbb C)=0\).  This justifies the shorthand \(\mathsf P(q,r,\Delta)\).
+supports compact relative chains with algebraic boundary and functorial pushforward.  On the affine line, the relative class is uniquely determined by its degree-zero boundary because $`H_1(\mathbb C)=0`$.  This justifies the shorthand $`\mathsf P(q,r,\Delta)`$.
 
 The period map respects all three defining relations.  No comparison theorem with a second formal quotient is now needed.
 
@@ -140,15 +140,15 @@ The period map respects all three defining relations.  No comparison theorem wit
 
 The degree-lowering algorithm and uniqueness proof are correct.  The linear-polynomial case uses the filtration-triangular automorphism
 
-\[
+```math
 R\longmapsto R'+aR.
-\]
+```
 
-The revision states clearly that reduction is performed at the numerical parameter \(z=1\): for the deformation variable,
+The revision states clearly that reduction is performed at the numerical parameter $`z=1`$: for the deformation variable,
 
-\[
+```math
 d(Re^{zq})=e^{zq}(R'+zq'R)\,dx.
-\]
+```
 
 This prevents a common but serious ambiguity between the numerical twisted de Rham quotient and the varying differential system.
 
@@ -157,8 +157,8 @@ This prevents a common but serious ambiguity between the numerical twisted de Rh
 The proof was rechecked at both singular directions.
 
 - At a finite nonzero pole, differentiation increases pole order and the commutator does not.
-- At zero, a pole of order \(m\) would make \(-m\) an eigenvalue of \(\operatorname{ad}D\).  Since all eigenvalues of \(D\) lie in \((-1,0)\), all differences lie in \((-1,1)\).
-- At infinity, the leading coefficient commutes with the semisimple matrix \(C\).  Compression to a \(C\)-eigenspace gives a positive-integer eigenvalue equation for the commutator with the compressed \(D\)-block.  Its spectrum again lies in \((-1,1)\), including when critical values from different polynomials coincide.
+- At zero, a pole of order $`m`$ would make $`-m`$ an eigenvalue of $`\operatorname{ad}D`$.  Since all eigenvalues of $`D`$ lie in $`(-1,0)`$, all differences lie in $`(-1,1)`$.
+- At infinity, the leading coefficient commutes with the semisimple matrix $`C`$.  Compression to a $`C`$-eigenspace gives a positive-integer eigenvalue equation for the commutator with the compressed $`D`$-block.  Its spectrum again lies in $`(-1,1)`$, including when critical values from different polynomials coincide.
 
 The conclusion correctly concerns every rational horizontal endomorphism, not only projectors.  Semisimplicity then supplies the horizontal projector needed to make every relation submodule constant.
 
@@ -166,53 +166,53 @@ The conclusion correctly concerns every rational horizontal endomorphism, not on
 
 The lifted relation module
 
-\[
+```math
 \mathcal R
  =\{\psi:\psi\mathbf U\in
  \operatorname{span}_{\mathbb C(z)}e^{\lambda z}\}
-\]
+```
 
 is a differential submodule because the inhomogeneous forcing is itself an exponential combination.  Constant splitting converts the polynomial row supplied by Beukers into the original constant row defining the numerical relation.
 
-The pole argument for the rational exponential coefficients is valid at every finite point.  The residue matrix on the invariant relation subspace has spectrum contained in the spectrum of \(D\), so it has no negative integral eigenvalue.
+The pole argument for the rational exponential coefficients is valid at every finite point.  The residue matrix on the invariant relation subspace has spectrum contained in the spectrum of $`D`$, so it has no negative integral eigenvalue.
 
 The conclusion has been strengthened from
-\(p_\lambda\in\mathbb C[z]\) to
-\(p_\lambda\in\overline{\mathbb Q}[z]\) by uniqueness and Galois descent.
+$`p_\lambda\in\mathbb C[z]`$ to
+$`p_\lambda\in\overline{\mathbb Q}[z]`$ by uniqueness and Galois descent.
 
 ### 5. Common tree and Cauchy transform
 
 The branch-tree connectivity lemma correctly uses transitivity of the monodromy of the connected covering
 
-\[
+```math
 \mathbb C\setminus q^{-1}(\Sigma)
  \longrightarrow \mathbb C\setminus\Sigma.
-\]
+```
 
 A common polygonal tree with algebraic vertices can therefore be chosen for any finite family.  The inverse-branch densities have only integrable algebraic endpoint singularities.
 
 The Cauchy transform is zero near infinity by the moment hypotheses and hence on the complement of the tree by connectedness.  The local jump calculation on an interior subarc isolates
-\(H(t)\Psi_e(t)\).  This proves edgewise vanishing without invoking an unproved global Plemelj formula at ramified vertices.
+$`H(t)\Psi_e(t)`$.  This proves edgewise vanishing without invoking an unproved global Plemelj formula at ramified vertices.
 
 A small edge case in the uploaded proof has been fixed: the annihilator exponent
 
-\[
+```math
 L=1+\max\deg p_\lambda
-\]
+```
 
-is introduced only after disposing of the case \(F\equiv0\), so the maximum is never taken over an empty family.
+is introduced only after disposing of the case $`F\equiv0`$, so the maximum is never taken over an empty family.
 
 ### 6. Simultaneous Galois cover and formalization
 
 For each polynomial extension
-\(\overline{\mathbb Q}(x_j)/\overline{\mathbb Q}(t)\), take a common finite Galois overfield and normalize \(\mathbb A^1_t\).  The elements \(x_j\) are integral over \(\overline{\mathbb Q}[t]\), so every embedding defines a global morphism to \(\mathbb A^1_x\).  Over the complement of the critical values, the cover is finite étale and these morphisms give all analytic inverse branches on a simply connected open set.
+$`\overline{\mathbb Q}(x_j)/\overline{\mathbb Q}(t)`$, take a common finite Galois overfield and normalize $`\mathbb A^1_t`$.  The elements $`x_j`$ are integral over $`\overline{\mathbb Q}[t]`$, so every embedding defines a global morphism to $`\mathbb A^1_x`$.  Over the complement of the critical values, the cover is finite étale and these morphisms give all analytic inverse branches on a simply connected open set.
 
 For each tree edge, the vanishing density becomes the vanishing on an analytic arc of a global regular differential
 
-\[
+```math
 \Omega_e
  =\sum_{j,i}a_jf_{j,e,i}\rho_{j,e,i}^*(s_j(x)\,dx).
-\]
+```
 
 A regular differential on a connected smooth curve that vanishes on a nonempty analytic arc is identically zero.  Functoriality and bilinearity then give the formal edge relation.  This direct argument is cleaner than passing through the discarded boundary quotient.
 
@@ -229,9 +229,9 @@ The revision retains:
 - the complete algebraic-value normal form for polynomial differentials;
 - a terminal-value criterion for functional and numerical independence;
 - the explicit independence of
-  \(1,\int_0^1e^{x^2}dx,\ldots,\int_0^1e^{mx^2}dx\).
+  $`1,\int_0^1e^{x^2}dx,\ldots,\int_0^1e^{mx^2}dx`$.
 
-The redundant corollary reproving the basic Paper I theorem with an explicit \(\xi\) has been removed.  Paper II instead explains in one sentence how the \(r=1\) case recovers Paper I.
+The redundant corollary reproving the basic Paper I theorem with an explicit $`\xi`$ has been removed.  Paper II instead explains in one sentence how the $`r=1`$ case recovers Paper I.
 
 ## Bibliographic audit
 
@@ -239,11 +239,11 @@ The revised bibliography is both broader and more selective.
 
 Added or newly integrated into the introduction:
 
-- Adamczewski–Rivoal on exceptional algebraic values of fixed \(E\)-functions;
+- Adamczewski–Rivoal on exceptional algebraic values of fixed $`E`$-functions;
 - Bostan–Rivoal–Salvy on minimization of differential equations and algebraic values;
 - Fischler–Rivoal on effective ideals of functional and value relations;
 - Delaygue on linear independence under singularity separation;
-- Fresán–Jossen for the terminology and non-hypergeometric \(E\)-function context.
+- Fresán–Jossen for the terminology and non-hypergeometric $`E`$-function context.
 
 Verified bibliographic corrections:
 
@@ -259,7 +259,7 @@ Every bibliography item in the audited source is cited, and every citation key i
 The accompanying script `paper_ii_symbolic_tests.py` performs three classes of checks.
 
 1. It verifies the unnormalized residue spectrum
-   \(\{-1/n,\ldots,-(n-1)/n\}\) for cubic, degenerate quartic, coincident-critical-value quartic, and unnormalized quartic examples.
+   $`\{-1/n,\ldots,-(n-1)/n\}`$ for cubic, degenerate quartic, coincident-critical-value quartic, and unnormalized quartic examples.
 2. It solves the bounded-degree horizontal-endomorphism equations for direct sums, including pairs sharing critical values.  Through polynomial degree two, the solution space has exactly the dimension of the constant simultaneous centralizer.
 3. It verifies exact twisted reduction for several high-degree examples.
 
@@ -273,11 +273,11 @@ All tests pass.  They are consistency checks, not substitutes for the proofs.
 
 ### “The compactness restriction is the strategic insight”
 
-**Partly agree, but the statement needs an important correction.**  Compactness alone does not exclude \(\pi\): for example, \(\pi=(2i)^{-1}\int_{|z|=1}dz/z\) is represented by a compact contour on \(\mathbb G_m\).  What makes the present arithmetic argument work is the **conjunction** of compact chains with the affine-line polynomial setting.  In that setting the Taylor coefficients are algebraic, so Beukers’ \(E\)-function specialization theorem applies.  The revised introduction and scope section now say this precisely.  I would also avoid broad priority claims such as “almost nobody has an unconditional KZ theorem”; the defined injectivity result is strong enough without sociological superlatives.
+**Partly agree, but the statement needs an important correction.**  Compactness alone does not exclude $`\pi`$: for example, $`\pi=(2i)^{-1}\int_{|z|=1}dz/z`$ is represented by a compact contour on $`\mathbb G_m`$.  What makes the present arithmetic argument work is the **conjunction** of compact chains with the affine-line polynomial setting.  In that setting the Taylor coefficients are algebraic, so Beukers’ $`E`$-function specialization theorem applies.  The revised introduction and scope section now say this precisely.  I would also avoid broad priority claims such as “almost nobody has an unconditional KZ theorem”; the defined injectivity result is strong enough without sociological superlatives.
 
 ### “The program bridges three communities”
 
-**Agree.**  The revised introduction now cites and distinguishes the \(E\)-function algorithms, exponential-period formalism, and polynomial moment/Cauchy-transform literature.  The bridge is indeed part of the contribution, but individual tools are credited to their established sources.
+**Agree.**  The revised introduction now cites and distinguishes the $`E`$-function algorithms, exponential-period formalism, and polynomial moment/Cauchy-transform literature.  The bridge is indeed part of the contribution, but individual tools are credited to their established sources.
 
 ### “The dominant risk is being unread and being detached from the tool owners”
 
@@ -296,9 +296,9 @@ All tests pass.  They are consistency checks, not substitutes for the proofs.
 **Neither agree nor disagree as a mathematical conclusion.**  Journal and impact forecasts are subjective and depend on priority, exposition, and external reception.  The audit can establish correctness, scope, and comparison with known results; it cannot certify eventual status.
 
 
-### Claims about Papers III–IV and the \(\pi\)/Ein result
+### Claims about Papers III–IV and the $`\pi`$/Ein result
 
-**Not audited here.**  Claude’s comparisons with later tensor-degree papers and the claimed algebraic independence of \(\pi\) and \(\operatorname{Ein}(1+i)\) may be strategically relevant, but they do not bear on the correctness of Paper II and were not verified in this pass.  They should not be used to position Paper II until those manuscripts receive their own source-level and literature audits.
+**Not audited here.**  Claude’s comparisons with later tensor-degree papers and the claimed algebraic independence of $`\pi`$ and $`\operatorname{Ein}(1+i)`$ may be strategically relevant, but they do not bear on the correctness of Paper II and were not verified in this pass.  They should not be used to position Paper II until those manuscripts receive their own source-level and literature audits.
 
 ### “The highest-leverage action is contacting Beukers, Fischler, Rivoal, or Delaygue”
 
@@ -308,7 +308,7 @@ All tests pass.  They are consistency checks, not substitutes for the proofs.
 
 1. Obtain an independent specialist audit of Paper I’s semisimplicity theorem, because Paper II depends on it.
 2. Ask an algebraic geometer to check the normalization/common-Galois-cover argument and the exact formal-period presentation.
-3. Ask an \(E\)-function specialist whether the novelty comparison in the introduction is complete.
+3. Ask an $`E`$-function specialist whether the novelty comparison in the introduction is complete.
 4. Do not advertise a closed compositional or second-Ritt classification: the theorem gives an exact finite inverse-branch-density criterion, not yet a canonical decomposition of all such identities.
 5. Keep the supplemental boundary presentation out of the main proof unless an algorithmic application makes it necessary.
 

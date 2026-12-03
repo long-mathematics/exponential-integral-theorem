@@ -76,10 +76,10 @@ not needed for this attribution repair or any proof.
 
 Write
 
-\[
+```math
 F_a(z)=\int_0^a e^{-zx^2}\,dx,
 \qquad H_\beta(z)=\int_0^1 e^{\beta z x^2}\,dx.
-\]
+```
 
 Then `F_0 = 0`, and substitution gives `F_a = a H_{-a^2}` for nonzero `a`.
 Thus `F_{-a} = -F_a`; normalized integrals `F_a/a` coincide when their nonzero
@@ -87,10 +87,10 @@ squares coincide. If `r` is the rational rank of the squares of the marked
 points and `m` is the number of distinct nonzero squares, the unchanged quadratic
 value-independence and Lindemann–Weierstrass theorems in the supplement give
 
-\[
+```math
 \operatorname{trdeg}_{\overline{\mathbb Q}}
 \overline{\mathbb Q}(e^{-a_i^2},F_{a_i}(1):i)=r+m.
-\]
+```
 
 The new unnumbered comparison paragraph records this consequence explicitly.
 There is no added assertion that adjoining `sqrt(pi)` increases this degree.

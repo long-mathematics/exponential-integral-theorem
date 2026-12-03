@@ -7,8 +7,7 @@ Research package dated **3 December 2026**, based on main commit
 The fixed example combines explicitly cited Paper V lemmas with a joint
 translation argument. The broader statements below have their own proofs and
 hypotheses. Computational checks and AI-assisted review do not constitute
-independent refereeing or formal verification. This package is separate from
-the canonical manuscripts and existing PRs #26, #27, and #28.
+independent refereeing or formal verification. The package was merged as an unnumbered note. The [December publication decision](../../provenance/hexagon-publications-2026-12-03.md) records its relationship to Paper V.
 
 ## What to read
 
@@ -27,11 +26,11 @@ the canonical manuscripts and existing PRs #26, #27, and #28.
 
 Let
 
-$$
+```math
 q(x,y)=y^2-x^3+3x,\qquad
 D_a=\operatorname{conv}\{(a-\tfrac12,-\tfrac12),
 (a+\tfrac12,0),(a-\tfrac12,\tfrac12)\},\quad a=\pm1.
-$$
+```
 
 The four moments of the amplitudes `1,x` on these two triangles are
 algebraically independent over the field of their specified **combined actual
@@ -46,9 +45,9 @@ determinant a boundary quantity.
 The four endpoint exponentials have character weights `(-7,-11,13,9)` with
 respect to `t=exp(z/8)`. Their polynomial presentation is already saturated:
 
-$$
+```math
 ad=bc,\qquad b^2cd=1,\qquad a^3c^3=d^2.
-$$
+```
 
 Eight quadratic equations with five auxiliary variables give an exactly
 isomorphic ring over every coefficient ring, with elimination Jacobian

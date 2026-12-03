@@ -25,55 +25,55 @@ The results below separate into three parts:
 
 Let `K` be a differential subfield of the field of complex meromorphic germs at a point `z_0`, with derivation `d/dz` and constant field $C=\mathbb C$. In particular, the actual field
 
-$$
+```math
 K_\partial=\mathbb C(z)(\text{the prescribed finite collection of actual boundary periods})
-$$
+```
 
 has this property at zero when its generators are entire. A quotient of entire germs is meromorphic, even when its displayed denominator vanishes at zero.
 
 Let `n >= 2`, and consider a homogeneous system
 
-$$
+```math
 Y'=A Y,\qquad A\in M_n(K).
-$$
+```
 
 Assume its differential Galois group over **this actual field `K`**, in its action on the solution space `V = C^n`, contains the standard `SL_n`. The standard action on each column matters: the columns below are copies of one specified homogeneous system, not unrelated representations assigned the same rank.
 
 Let
 
-$$
+```math
 U=(U_1,\ldots,U_r),\qquad U_j'=A U_j+b_j,\quad b_j\in K^n,
-$$
+```
 
 be prescribed actual columns, meromorphic at `z_0`. In compact-chain applications they are entire. No unspecified homogeneous solution may be added to a column during its normalization.
 
 Choose a joint Picard–Vessiot field for `Y` and the inhomogeneous columns. Its group acts by
 
-$$
+```math
 \sigma(Y)=Yg_\sigma,\qquad
 \sigma(U)=U+Yc_\sigma,
-$$
+```
 
 where `g_sigma` is in the homogeneous group `G` and `c_sigma` is a constant `n` by `r` matrix. The restriction to the homogeneous Picard–Vessiot field is surjective. Its kernel `T` is a closed subgroup of the additive matrix group. In characteristic zero it is a vector subspace, stable under the standard left action of `G`.
 
 Since `SL_n` is reductive and its standard representation is irreducible, there is a subspace `W` of `(C^r)^*` such that
 
-$$
+```math
 T=V\otimes W\subseteq\operatorname{Hom}(C^r,V).
-$$
+```
 
 Put `w = dim W` and
 
-$$
+```math
 L_T=\{\lambda\in C^r:c\lambda=0\text{ for every }c\in T\}=W^\perp.
-$$
+```
 
 These are the constant column combinations invisible to the translation kernel. Separately define the actual boundary-relation space
 
-$$
+```math
 L=\{\lambda\in C^r:U\lambda\in K^n\},
 \qquad s=r-\dim_C L.
-$$
+```
 
 Thus `s` is the dimension of the constant span of the actual column classes modulo `K^n`. It is not automatically the homogeneous rank `n`, nor is it automatically the number `r` of prescribed chains.
 
@@ -83,11 +83,11 @@ A group `G` between `SL_n` and `GL_n` has reductive identity component. Its regu
 
 Consequently, after choosing a basis of `L_T`, the translation-free projected columns admit a simultaneous expression
 
-$$
+```math
 U_{\mathrm{pass}}=a+YC,
 \qquad a\in M_{n,r-w}(K),\quad C\in M_{n,r-w}(C).
 \tag{2.1}
-$$
+```
 
 The entries of `a` belong to the actual `K`. This is essential for the local argument. It is insufficient that they belong to a larger boundary Picard–Vessiot field, whose additional homogeneous solutions may have fractional powers or logarithms at `z_0`.
 
@@ -95,36 +95,36 @@ The entries of `a` belong to the actual `K`. This is essential for the local arg
 
 **Theorem 3.1.** In the setup of Section 2, suppose the homogeneous system has no nonzero solution vector meromorphic at `z_0`. Then
 
-$$
+```math
 L=L_T,\qquad T=V\otimes L^\perp,\qquad \dim T=ns.
 \tag{3.1}
-$$
+```
 
 If `lambda^(1),...,lambda^(r-s)` is a basis of `L` and `a_j=U lambda^(j)`, the full relative polynomial relation ideal is
 
-$$
+```math
 I(U/K)=
 \bigl(\text{the entries of }X\lambda^{(j)}-a_j:
 1\le j\le r-s\bigr)
 \subseteq K[X_{ij}].
 \tag{3.2}
-$$
+```
 
 In particular,
 
-$$
+```math
 K[X_{ij}]/I(U/K)\cong K[Z_1,\ldots,Z_{ns}],
 \qquad \operatorname{trdeg}_K K(U)=ns.
 \tag{3.3}
-$$
+```
 
 **Proof.** A boundary-valued combination is fixed by every differential automorphism, and in particular by translations. Therefore `L` is contained in `L_T`.
 
 Conversely, for `lambda` in `L_T`, regular affine-cocycle splitting gives
 
-$$
+```math
 U\lambda=a+Yc,\qquad a\in K^n,\quad c\in C^n.
-$$
+```
 
 Both `U lambda` and `a` are meromorphic at `z_0`. Thus `Yc` is a meromorphic homogeneous solution, which must be zero. Hence `U lambda` belongs to `K^n`, proving `L_T=L`.
 
@@ -134,15 +134,15 @@ Choose constant column coordinates for which a basis of `L` occupies the last `r
 
 Suppose a chosen local frame has
 
-$$
+```math
 A(z)=\frac{R}{z-z_0}+C(z),
-$$
+```
 
 where `C(z)` is holomorphic at `z_0` and `R` has no integral eigenvalue. Then there is no nonzero meromorphic homogeneous solution. Indeed, its first Laurent term would have the form
 
-$$
+```math
 H(z)=(z-z_0)^m(v_0+O(z-z_0)),\quad m\in\mathbb Z,\quad v_0\ne0,
-$$
+```
 
 and substitution would give `(mI-R)v_0=0`, a contradiction.
 
@@ -156,12 +156,12 @@ Let `h` be the dimension over `C` of the space of homogeneous solution vectors m
 
 More precisely, in (2.1), set `k = rank C`. Then
 
-$$
+```math
 k\le h<n,\qquad s=w+k,
 \qquad \dim T=nw,
 \qquad \operatorname{trdeg}_K K(U)=n(w+k)=ns.
 \tag{4.1}
-$$
+```
 
 **Proof.** The columns of `YC=U_pass-a` are meromorphic homogeneous solutions, so `rank C <= h`. Constant column operations on the passive block reduce its constant dependencies, leaving `k` independent homogeneous columns and boundary-valued columns.
 
@@ -187,41 +187,41 @@ The following local calculation does not assume coprimality, Morse critical poin
 
 Fix integers `a,b>=2` and nonzero complex numbers `alpha,beta`. Put `D=ab` and consider
 
-$$
+```math
 q(x,y)=\alpha x^a+\beta y^b+
 \sum_{bu+av<D}c_{uv}x^u y^v.
 \tag{5.1}
-$$
+```
 
 The lower weighted part is a finite polynomial. Let
 
-$$
+```math
 \mu=(a-1)(b-1),\qquad
 \mathcal B=\{x^iy^j:0\le i<a-1,\ 0\le j<b-1\}.
-$$
+```
 
 Use the homogeneous twisted cohomology at exponential parameter `z`, with operators
 
-$$
+```math
 \partial_x+zq_x,\qquad\partial_y+zq_y.
-$$
+```
 
 The usual weighted reduction gives its basis `mathcal B` over `C(z)`. Let `A(z)` be the coefficient matrix defined by reducing multiplication by `q` in this basis, so homogeneous period columns satisfy `U'=A(z)U`.
 
 Set
 
-$$
+```math
 z=t^D,\qquad X=t^b x,\qquad Y=t^a y,
-$$
+```
 
 and define
 
-$$
+```math
 Q_t(X,Y)=t^D q(t^{-b}X,t^{-a}Y)
 =\alpha X^a+\beta Y^b+
 \sum_{bu+av<D}c_{uv}t^{D-bu-av}X^uY^v.
 \tag{5.2}
-$$
+```
 
 Every lower-term power of `t` is positive. The top weighted coefficients remain the fixed units `alpha,beta`.
 
@@ -229,18 +229,18 @@ Every lower-term power of `t` is positive. The top weighted coefficients remain 
 
 Over `R=C[[t]]`, the quotient
 
-$$
+```math
 H_t=
 R[X,Y]/\bigl((\partial_X+Q_{t,X})R[X,Y]+(\partial_Y+Q_{t,Y})R[X,Y]\bigr)
-$$
+```
 
 is free on
 
-$$
+```math
 \widehat m_{ij}=X^iY^j,
 \qquad0\le i<a-1,\quad0\le j<b-1.
 \tag{5.3}
-$$
+```
 
 Here the denominator is a sum of images of linear operators, not an ideal of the polynomial ring.
 
@@ -248,25 +248,25 @@ Here the denominator is a sum of images of linear operators, not an ideal of the
 
 For independence, suppose a combination of basis monomials is `L_XP+L_YQ`, where `L_X=partial_X+Q_{t,X}` and `L_Y=partial_Y+Q_{t,Y}`. Choose such a representation minimizing
 
-$$
+```math
 \max\{\operatorname{wt}P+D-b,\operatorname{wt}Q+D-a\}.
-$$
+```
 
 The leading terms from the operators lie in the monomial span of `(X^(a-1),Y^(b-1))`, disjoint from the normal basis. They therefore cancel. Since these two monomials form a regular sequence, their leading syzygy is
 
-$$
+```math
 (P_{\mathrm{top}},Q_{\mathrm{top}})
 =(b\beta Y^{b-1}H,-a\alpha X^{a-1}H).
-$$
+```
 
 Replace `(P,Q)` by `(P-L_YH,Q+L_XH)`. The operators commute, so their combined image is unchanged, while the maximal weight decreases. This contradicts minimality unless the normal combination is zero. Thus the displayed basis is free. □
 
 The operator `partial_t+partial_t Q_t` commutes with the spatial twisted operators and induces a connection on `H_t`. Reducing `(partial_t Q_t) widehat m_ij` in (5.3) gives a matrix
 
-$$
+```math
 B(t)\in M_\mu(\mathbb C[t]).
 \tag{5.4}
-$$
+```
 
 Polynomial, rather than only formal power-series, coefficients follow because the input is polynomial and each finite reduction divides only by the fixed leading units. In particular this new system is ordinary at `t=0`.
 
@@ -274,54 +274,54 @@ Polynomial, rather than only formal power-series, coefficients follow because th
 
 Put
 
-$$
+```math
 d_{ij}=b(i+1)+a(j+1),\qquad
 T(t)=\operatorname{diag}(t^{d_{ij}}).
 \tag{5.5}
-$$
+```
 
 If `U(z)` solves the original homogeneous system, then
 
-$$
+```math
 H(t)=T(t)U(t^D)
-$$
+```
 
 solves the ordinary system `H'=B(t)H`.
 
 **Proof.** Differentiating (5.2) gives the exact weighted Euler identity
 
-$$
+```math
 t\partial_tQ_t=DQ_t-bXQ_{t,X}-aYQ_{t,Y}.
-$$
+```
 
 For the basis monomial `m=X^iY^j`, the exact twisted derivatives `L_X(Xm)` and `L_Y(Ym)` give
 
-$$
+```math
 [XQ_{t,X}m]=-(i+1)[m],\qquad
 [YQ_{t,Y}m]=-(j+1)[m].
-$$
+```
 
 Hence
 
-$$
+```math
 t[(\partial_tQ_t)m]=D[Q_tm]+d_{ij}[m].
 \tag{5.6}
-$$
+```
 
 The spatial change of coordinates sends the old basis two-form to
 
-$$
+```math
 x^iy^j\,dx\wedge dy
 =t^{-d_{ij}}X^iY^j\,dX\wedge dY.
-$$
+```
 
 It follows, using multiplication by `q=t^(-D)Q_t`, that the multiplication matrix for `Q_t` is `t^D T(t) A(t^D) T(t)^(-1)`. Equation (5.6) is therefore the matrix identity
 
-$$
+```math
 B(t)=\frac{\operatorname{diag}(d_{ij})}{t}
 +D t^{D-1}T(t)A(t^D)T(t)^{-1}.
 \tag{5.7}
-$$
+```
 
 Differentiating `H=T U(t^D)` now gives `H'=B H`. Thus no unproved normalization of a homogeneous solution is needed. □
 
@@ -333,9 +333,9 @@ If `gcd(a,b)=1`, the original homogeneous system has no nonzero formal Laurent s
 
 Each component `H_ij=t^(d_ij) U_ij(t^D)` has powers congruent to `d_ij` modulo `D`. None of these congruence classes is zero when `a,b` are coprime. Indeed, `0<d_ij<2D`, so divisibility by `D` would require
 
-$$
+```math
 \frac{i+1}{a}+\frac{j+1}{b}=1.
-$$
+```
 
 Reduction of `b(i+1)+a(j+1)=ab` modulo `a` would then force `a` to divide `i+1`, although `1<=i+1<a`. Therefore each holomorphic component of `H` has zero constant term. Ordinary uniqueness gives `H=0`, a contradiction. □
 
@@ -347,30 +347,30 @@ The same calculation determines the local meromorphic homogeneous space without 
 
 **Theorem 6.1.** For (5.1), local monodromy at zero is diagonalizable, with eigenvalues
 
-$$
+```math
 \exp\left(-2\pi i\left(\frac{i+1}{a}+\frac{j+1}{b}\right)\right),
 \qquad0\le i<a-1,\quad0\le j<b-1.
 \tag{6.1}
-$$
+```
 
 The dimension of the meromorphic homogeneous solution space is
 
-$$
+```math
 h=\gcd(a,b)-1.
 \tag{6.2}
-$$
+```
 
 **Proof.** Choose a primitive `D`-th root of unity `zeta` and set `S=diag(zeta^(d_ij))`. Equation (5.7) gives
 
-$$
+```math
 B(\zeta t)=\zeta^{-1}S B(t)S^{-1}.
-$$
+```
 
 Thus the operator
 
-$$
+```math
 \mathcal D H(t)=S^{-1}H(\zeta t)
-$$
+```
 
 preserves the solution space of the ordinary system. Evaluation at zero identifies that space with `C^mu`, and under this identification `mathcal D` acts by the diagonal matrix `S^(-1)`. It is precisely the one-turn local continuation of `U=T^(-1)H` expressed on the ramified cover. This proves (6.1), including diagonalizability.
 
@@ -378,33 +378,33 @@ A solution descends to a meromorphic vector in `z` exactly when `mathcal D H=H`.
 
 Writing `g=gcd(a,b)`, the equation
 
-$$
+```math
 b(i+1)+a(j+1)=ab
-$$
+```
 
 has exactly the solutions
 
-$$
+```math
 i+1=\frac{a}{g}k,\qquad
 j+1=\frac{b}{g}(g-k),\qquad 1\le k\le g-1.
-$$
+```
 
 This gives (6.2). □
 
 The residue classes modulo integers are consequently
 
-$$
+```math
 -\frac{i+1}{a}-\frac{j+1}{b}\pmod{\mathbb Z}.
-$$
+```
 
 A rational meromorphic change of frame can shift residue representatives by integers. This note does not assert that every displayed monomial-basis matrix has these literal diagonal entries or only a simple pole. The ramified ordinary model above proves the invariant local statement directly.
 
 If `mu=(a-1)(b-1)>=2`, then
 
-$$
+```math
 \gcd(a,b)-1<\mu.
 \tag{6.3}
-$$
+```
 
 Indeed `gcd(a,b)-1<=min(a,b)-1`, and the product `(a-1)(b-1)` is strictly larger except for `a=b=2`, where `mu=1`. Therefore Theorem 4.1 applies to any rank-at-least-two weighted example for which the actual homogeneous group contains `SL_mu` over the chosen boundary field. For coprime weights, Theorem 3.1 gives the stronger full-translation conclusion.
 
@@ -422,9 +422,9 @@ Let `k=Qbar`, let `B=(B_1,...,B_m)` be a finite actual boundary vector, and supp
 
 Put
 
-$$
+```math
 K_0=k(z)(B),\qquad K_{\partial,\xi}=k(B(\xi)).
-$$
+```
 
 ### Relative transcendence degree
 
@@ -434,11 +434,11 @@ For completeness, the required constant-field descent of transcendence degree ca
 
 Write `d=trdeg_(k(z)) K_0`. The combined generic degree is `d+ns`. The ordinary-point Siegel–Shidlovskii theorem, in Beukers' formulation, applied separately to the boundary vector and to the combined vector gives value degrees `d` and `d+ns`. Hence
 
-$$
+```math
 \operatorname{trdeg}_{K_{\partial,\xi}}
 K_{\partial,\xi}(U(\xi))=ns.
 \tag{7.1}
-$$
+```
 
 This argument does not require knowing `d`, or knowing all algebraic relations among boundary periods.
 
@@ -446,24 +446,24 @@ This argument does not require knowing `d`, or knowing all algebraic relations a
 
 To specialize the explicit complex linear presentation coefficient by coefficient, provide a descent certificate: a basis of `L` in `k^r` and actual expressions
 
-$$
+```math
 a_j=U\lambda^{(j)}\in K_0^n.
 \tag{7.2}
-$$
+```
 
 An arbitrary complex change of column coordinates should not silently be treated as an algebraic one. Equation (7.1) follows from the E-function hypotheses above; the coefficientwise presentation additionally uses (7.2), or a separately proved equivalent arithmetic descent theorem.
 
 For compact entire columns, the actual functions `a_j` in (7.2) are entire. Their expressions in boundary coordinates may have removable `0/0` forms at `xi`. Let
 
-$$
+```math
 R_\xi=\{g\in K_0:g\text{ is regular at }\xi\}.
-$$
+```
 
 This is the order-of-vanishing valuation ring, a discrete valuation ring with uniformizer `z-xi`. Its residue field is exactly `K_(partial,xi)`. To check the nontrivial inclusion, write `g=P(z,B)/Q(z,B)` after clearing coefficient denominators and let `m=ord_xi Q`. Regularity gives `ord_xi P>=m`, and
 
-$$
+```math
 g(\xi)=\frac{P^{(m)}(\xi)}{Q^{(m)}(\xi)}.
-$$
+```
 
 Because the boundary system is ordinary at `xi`, its derivatives there have values in `K_(partial,xi)`, so the quotient belongs to that field. Conversely every rational expression in `B(xi)` with nonzero denominator lifts to a regular boundary expression.
 
