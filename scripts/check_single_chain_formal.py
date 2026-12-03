@@ -52,6 +52,65 @@ print("By the invertible Vandermonde matrix in the six distinct eigenvalues,")
 print("the diagonal of A1 in an eigenbasis of A0 is (-1,-1,-1,-1,-1,-1).")
 print("Thus all six formal powers lambda_i equal -1 exactly.")
 
+# At zero the residue in the actual monomial basis differs from the formal
+# exponents at infinity above. Its spectrum decides the meromorphic germ test.
+residue = sp.diag(*[-sp.Rational(k, 12) for k in (7, 10, 13, 11, 14, 17)])
+residue[5, 0] = sp.Rational(5, 144)
+require(a1 == residue, "Unexpected residue in the rank-six basis")
+
+rat = sp.Rational
+xmin, xmax = -rat(29, 50), -rat(11, 20)
+ymin, ymax = rat(71, 100), rat(37, 50)
+lo, hi = rat(722, 1000), rat(723, 1000)
+critical = sp.Poly(4*(1 - 3*m.y**2)**3 + m.y, m.y)
+require(critical.count_roots(lo, hi) == 1, "Minimum not isolated")
+require(ymin < lo < hi < ymax and xmin < 1-3*hi**2 < 1-3*lo**2 < xmax,
+        "Critical point outside the rectangle")
+require(72*xmax**2*ymin - 1 > 0, "Hessian bound")
+require(xmin**4 + ymax**3 + xmax*ymin - ymin < -rat(1, 2),
+        "Rectangle phase separation")
+require(6**3 < 4**4, "Triangle minimum lower bound")
+print("PASS: nonintegral residue and rank-six minimum on the second polygon.")
+
+# Straight-edge degrees and the leading Stokes forcing on both actual domains.
+s, u, v = sp.symbols("s u v")
+triangle = [(0, -1), (1, -1), (rat(1, 2), 0)]
+rectangle = [(xmin, ymin), (xmax, ymin), (xmax, ymax), (xmin, ymax)]
+for vertices, degrees in ((triangle, [4, 4, 4]), (rectangle, [4, 3, 4, 3])):
+    edges = list(zip(vertices, vertices[1:] + vertices[:1]))
+    for (start, end), degree in zip(edges, degrees):
+        dx, dy = end[0]-start[0], end[1]-start[1]
+        edge = {m.x: start[0]+s*dx, m.y: start[1]+s*dy}
+        require(sp.Poly(m.q.subs(edge), s).degree() == degree, "Edge degree")
+
+    if vertices == triangle:
+        chart = {m.x: (1-v)*u+v/2, m.y: v-1}
+        jacobian = 1-v
+    else:
+        chart = {m.x: xmin+(xmax-xmin)*u, m.y: ymin+(ymax-ymin)*v}
+        jacobian = (xmax-xmin)*(ymax-ymin)
+
+    def unit_integral(expr, *variables):
+        poly = sp.Poly(expr, *variables)
+        return sum(coeff / sp.prod(i+1 for i in powers)
+                   for powers, coeff in poly.terms())
+
+    initial = sp.Matrix([unit_integral(sp.sympify(b).subs(chart)*jacobian, u, v)
+                         for b in basis])
+    forcing = []
+    for amplitude in basis:
+        _, p, q = m.normal_form(m.q*amplitude)
+        row = 0
+        for start, end in edges:
+            dx, dy = end[0]-start[0], end[1]-start[1]
+            edge = {m.x: start[0]+s*dx, m.y: start[1]+s*dy}
+            residue_form = sp.expand(m.z*(p*dy-q*dx)).subs(m.z, 0)
+            row += unit_integral(residue_form.subs(edge), s)
+        forcing.append(row)
+    require(a1*initial + sp.Matrix(forcing) == sp.zeros(6, 1),
+            "Oriented Stokes forcing fails at order z^(-1)")
+print("PASS: seven edge degrees and twelve oriented Stokes initial identities.")
+
 # Rational simple-spectrum instance with several nonzero higher A_j.
 n, order = 3, 8
 c = sp.diag(-2, 1, 4)

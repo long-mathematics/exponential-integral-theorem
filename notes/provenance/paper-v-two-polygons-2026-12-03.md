@@ -1,0 +1,16 @@
+# Paper V, two polygons and twelve moments
+
+The December 3 revision answers the [rank-six two-chain question](../candidates/2026-12-03-two-chain-presentations/research_implications_review.md#5-next-target-rank-six-and-two-chains). For the original rank-six phase and triangle, a second rational polygon gives twelve independent moment functions over their common boundary field. Independence also holds for their values at each nonzero algebraic scale. The manuscript gives a general lemma about several forced columns with a common homogeneous system. [Paper V source](../../papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex)
+
+## Proof checks
+
+- The rectangle contains the second real critical point. Strict convexity, the rational bounds on its phase, and a lower bound on the triangle separate its minimum from all seven edges. The zeroth moment of the rectangle detects every combination with a nonzero rectangle coefficient by its exponential growth along the negative real axis.
+- For a combination supported on the triangle, the original saddle is regular for all seven faces. Its critical value has degree six. On a rational straight edge the critical values have degree at most three. The face-rank exclusion and the saddle-density lemma both apply to the union of the boundary data.
+- In the actual monomial basis the residue at zero has six nonintegral eigenvalues. Any meromorphic homogeneous solution would have an integral leading Laurent exponent among them. Combined with the surviving special linear group, this gives the full twelve-dimensional translation kernel.
+- Oriented polynomial Stokes reduction supplies one closed rational system for the union. Ordinary-point specialization for the boundary subsystem and the full system gives the same twelve-dimensional increment for values. The numerical constants from the single-triangle elliptic bound apply only to the pair used in that bound.
+
+The extended [exact checker](../../scripts/check_single_chain_formal.py) reconstructs the residue, isolates the critical point, checks the seven face degrees and compares the twelve oriented boundary forcing residues with independently integrated initial moments. The proofs of joint detection, differential Galois group survival and specialization use the indicated manuscript lemmas.
+
+## Relation to Cohen–Lenstra
+
+Carlo Pagano's December preprints study ideal class groups of quadratic fields. The first uses relation lattices and their presentations to compute the mean size of imaginary quadratic 5-torsion. The second bounds the second moment of quadratic 3-torsion. The presentation question had already prompted the [elliptic two-chain calculation](../candidates/2026-12-03-two-chain-presentations/README.md). Revisiting its rank-six target led to the rectangle above. The EIT proof uses compact-chain integrals, their shared boundary system, and the local residue. Neither class-group estimate enters the proof. [Pagano on 5-torsion](https://github.com/google-deepmind/superhuman/blob/cec5818b73529a492d37c2cdc09e45d21dd368a0/cohen_lenstra/average_5_torsion.pdf) · [Pagano on the second moment of 3-torsion](https://github.com/google-deepmind/superhuman/blob/cec5818b73529a492d37c2cdc09e45d21dd368a0/cohen_lenstra/second_moment_3_torsion.pdf)
