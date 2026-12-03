@@ -148,8 +148,9 @@ The proof uses Picard--Lefschetz geometry, Fourier irreducibility, a
 separated-root differential-Galois argument, and stable lattices. We retain
 the elliptic and rank-six triangles and add a directly proved noncoprime
 rank-three example with phase $x^4+y^2+x$. All boundary fields use only the
-specified faces. Unrestricted simplex nonvanishing, several-chain comparison,
-and general formal completeness are not asserted.
+specified faces. For the rank-six phase, a triangle and a rational rectangle
+give twelve moments algebraically independent over their combined boundary
+field, also at every nonzero algebraic scale.
 For selected rational moments we give effective linear and polynomial
 measures with the exponents of Chudnovsky, Fischler and Rivoal. For the
 elliptic triangle at one we give an explicit all-height constant at exponent
@@ -1612,6 +1613,134 @@ Thus the six powers in Lemma~\ref{lem:formal} are exactly $-1$.
 The exact checks are run by \texttt{make test}. No numerical quadrature
 or asymptotic fitting is used to certify the hypotheses.
 
+\subsection{Twelve moments on two actual polygons}\label{sec:two-polygons}
+
+Keep the phase $q$, the ordered basis $B$, and the positively oriented
+triangle $D$ of \cref{ex:intro}. Add the positively oriented rectangle
+\[
+ R=[-29/50,-11/20]\times[71/100,37/50].
+\]
+For $S=D,R$ let $U_S$ be the six integrals of $m e^{zq}\,dx\,dy$ on
+$S$, in basis order $m\in B$. Parametrize each of the seven oriented
+edges by $\gamma_e(s)=v_e+s(v'_e-v_e)$ for $0\le s\le1$.
+Write $p_e=q\circ\gamma_e$ and $d_e=\deg p_e$. Let $B_\partial$ consist of
+the vertex exponentials $e^{zq(v)}$ and
+\[
+ J_{e,j}(z)=\int_0^1s^j e^{zp_e(s)}\,ds,\qquad 0\le j\le d_e-2 .
+\]
+Repeated coordinates may be retained. Set $K=\C(z)(B_\partial)$ and
+$K_\xi=\Qbar(B_\partial(\xi))$.
+
+\begin{theorem}[Two polygons for the rank-six phase]\label{thm:two-polygons}
+The twelve entries of $(U_D,U_R)$ are algebraically independent over $K$.
+At each nonzero algebraic $\xi$, the twelve values are algebraically
+independent over $K_\xi$.
+\end{theorem}
+
+We first give the joint-column argument used in the proof. This abstracts
+the local argument in the authors' worked rank-two example
+\cite{TwoChainNote}.
+\begin{lemma}[Several forced columns]\label{lem:several-forced}
+Let $K$ be a differential field of meromorphic germs at zero with constants
+$\C$. Suppose the homogeneous system $Y'=AY$ over $K$ has group
+containing $\SL_n$ in its standard action, $n\ge2$, and has no nonzero
+meromorphic solution vector at zero. Let $U$ have $r$ prescribed meromorphic
+columns with $U'-AU$ over $K$. If $U\lambda\notin K^n$ for every
+$0\ne\lambda\in\C^r$, all $nr$ entries of $U$ are algebraically
+independent over $K$.
+\end{lemma}
+\begin{proof}
+In the joint Picard--Vessiot field, an automorphism sends a fundamental
+matrix $Y$ to $Yg$ and sends $U$ to $U+YC$. Restricting to the
+homogeneous field gives a translation kernel $T$, an additive vector
+subspace of $\Hom(\C^r,\C^n)$ stable under the left action of the
+homogeneous group. Complete reducibility and the scalar endomorphisms
+of the standard $\SL_n$-module give $T=\C^n\otimes W$ with
+$W\subseteq(\C^r)^*$. If $W$ is proper, choose a nonzero $\lambda$
+annihilated by $W$. The cocycle $g\mapsto C\lambda$ then descends to
+the homogeneous group, whose identity component is reductive since
+it lies between $\SL_n$ and $\mathrm{GL}_n$. By \cref{lem:affine-cocycle}
+one can subtract $Yc$, $c\in\C^n$, from $U\lambda$ to obtain an invariant
+$a\in K^n$. Thus $Yc=U\lambda-a$ is meromorphic, so $c=0$. This
+contradicts the hypothesis on $\lambda$. Full translations send $U$ to
+$U+YC$ for every constant matrix $C$. Their images are Zariski dense
+in matrix space over the joint field because $Y$ is invertible and $\C$
+is infinite. A polynomial relation over $K$ must therefore vanish identically.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:two-polygons}]
+Both polygons have the same homogeneous matrix $A_0+A_1/z$ computed
+above. To obtain the forcing in row $i$ on either polygon, take the
+Stokes primitive $\beta_i=P_i\,dy-Q_i\,dx$ from the reduction of $q m_i$.
+Sum the integrals on its oriented edges with polynomial amplitude
+$P_i(\gamma_e)(v'_{e,y}-v_{e,y})-Q_i(\gamma_e)(v'_{e,x}-v_{e,x})$.
+One-variable Stokes reduces each amplitude to the displayed edge moments
+and endpoint exponentials over $\Q[z,z^{-1}]$. This follows by integrating
+$(s^j e^{zp_e})'$ and dividing by $z$ times the leading coefficient of $p'_e$.
+The same reduction for $p_e(s)s^j$ gives the closed boundary system.
+The upper system for the twelve moments and the boundary subsystem
+therefore have no finite pole outside zero. Polygon parametrizations
+over $\Q$ (or a triangulation followed by polynomial square
+parametrizations) give actual $E$-functions as in \cref{thm:boundary-system}.
+
+The previously verified homogeneous group contains $\SL_6$. On every
+edge of either polygon $d_e\le4$, so each face block has rank at most
+three after removal of its endpoint extensions. The single-face reduction
+in \cref{prop:faces,cor:boundary-tests} excludes the interior adjoint from
+the tensor category generated by the entire boundary vector. The group
+over $K$ still contains $\SL_6$ by the restriction argument in
+\cref{thm:criterion}. Write $\Ncal$ for the $\C(z)$-span of $1$ and
+$B_\partial$.
+
+We show that the first coordinate of every nonzero complex combination
+$\lambda_D U_D+\lambda_R U_R$ lies outside $\Ncal$. The positive root
+$y_*$ of the critical-point equation lies in $(722/1000,723/1000)$,
+and $x_*=1-3y_*^2$ puts $(x_*,y_*)$ strictly inside $R$.
+The Hessian has leading entry $12x^2>0$ and determinant
+$72x^2y-1>0$ throughout $R$. Strict convexity makes this critical
+point the unique minimum on $R$, with value $m_*$ strictly below all its
+boundary values. On $R$ we also have
+\[
+ q\le (29/50)^4+(37/50)^3-(11/20)(71/100)-71/100<-1/2.
+\]
+On $D$, $0\le x\le1$ and $-1\le y\le0$, so $q\ge x^4-x
+\ge-3/4^{4/3}>-1/2$. All seven edges have minimum strictly above $m_*$.
+If $\lambda_R\ne0$, the rectangle integral at $z=-t$, $t\to+\infty$,
+has leading term
+\[
+ \frac{2\pi}{t\sqrt{\det\operatorname{Hess}q(x_*,y_*)}}e^{-tm_*}.
+\]
+The triangle, all edge and vertex coordinates, and the constant $1$
+are exponentially smaller, even with rational prefactors. This proves
+detection for every such combination. If $\lambda_R=0$, use the
+interior saddle of $D$ in \cref{sec:example}. Its value has degree six.
+The vertex values are rational, and each face critical value has degree
+at most three, including on the four new edges. The proof of
+\cref{lem:saddle} therefore detects this saddle against the full $\Ncal$.
+In both cases the forcing is in $\Ncal^6$. The differential-module
+quotient argument in \cref{thm:criterion} now gives
+$\lambda_D U_D+\lambda_R U_R\notin K^6$.
+
+In basis order $1,x,x^2,y,xy,x^2y$ the residue $A_1$ is lower triangular
+with diagonal $-(7,10,13,11,14,17)/12$. For any meromorphic homogeneous
+solution with leading term $z^k v$, $v\ne0$, comparison at order
+$z^{k-1}$ gives $A_1v=kv$ with $k\in\Z$. The listed eigenvalues
+exclude this. The actual boundary field consists of meromorphic germs
+and both actual columns are entire. Lemma~\ref{lem:several-forced} gives
+functional independence. Over $\Qbar(z)$ the combined vector consequently
+has transcendence degree twelve higher than the boundary vector. Apply
+the ordinary-point Siegel--Shidlovskii theorem to the two closed
+$E$-systems at the same $\xi$, exactly as in \cref{thm:main}(iii).
+Subtracting the two value transcendence degrees proves the assertion.
+\end{proof}
+
+For nonzero rational $\xi$, the proof of \cref{cor:selected-measures}
+also applies to these rational polygon data. For integer polynomials of
+degree at most $d$ in the twelve values, their monomials have rational
+rank $\binom{12+d}{d}$. The exponent in the lower bound is therefore
+$\binom{12+d}{d}-1+\varepsilon$. The numerical constants computed below
+for the single elliptic triangle belong to that different tuple.
+
 \section{The elliptic triangle and the continuation alternative}\label{sec:elliptic-example}
 Fix the counterclockwise triangle
 \[
@@ -2010,9 +2139,9 @@ uses a separate direct irreducibility proof. Its scope is not a universal
 noncoprime theorem.
 All boundary fields are attached to the finitely many fixed faces and
 endpoints of the chain. Replacing them by the field of all compact
-polynomial-line periods is not an asserted extension. Only one phase and
-one actual column are considered. No several-chain or multiblock formal
-completeness is inferred. Numerical independence is a statement after
+polynomial-line periods is not an asserted extension. The two polygons in \cref{thm:two-polygons} share a phase and a boundary
+field generated by all seven edges. General multichain or multiblock formal
+completeness remains open. Numerical independence is a statement after
 specializing the parameter; it is not injectivity of evaluation on the
 unspecialized algebra containing $z-\xi$.
 
@@ -2050,6 +2179,8 @@ not independent specialist refereeing or formal verification.
 Theorem~\ref{thm:elliptic-heights} add effective selected-value measures and
 an explicit elliptic application. OpenAI Codex assisted with the proofs,
 second proof audit, and executable certificates for these additions.
+OpenAI Codex also developed the rank-six two-polygon proof and its
+exact geometry and residue checks in this revision.
 \paragraph{AI assistance and responsibility.}
 OpenAI ChatGPT and Anthropic Claude were used for proof exploration,
 drafting, symbolic checks, and adversarial review. They are not authors.
@@ -2368,6 +2499,12 @@ for general finiteness.
  \href{https://arxiv.org/abs/0712.4124}{arXiv:0712.4124v2}, 2008.
  We use ordinary Picard--Vessiot theory and Theorem~1.5.2, not the
  general formal-normal-form theorem of \S1.4.
+
+\bibitem{TwoChainNote}
+C.~D.~Long and A.-A.~Le~Blanc,
+\emph{A Concrete Rank-Two, Two-Chain EIT Comparison},
+research note, December 2026.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/tree/5867e573cf414f8a2eb9fdcb5478ac50442683d2/notes/candidates/2026-12-03-two-chain-presentations}{Worked example and joint-translation argument}.
 
 \end{thebibliography}
 \end{document}
