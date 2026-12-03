@@ -125,12 +125,15 @@ For the chronological development of the manuscripts, mathematical audit and rep
 
 ## Candidate research drafts
 
-These two unnumbered drafts separate proved reductions from research targets. They are **not Papers VII and VIII**, and their inclusion does not promote their open comparison problems to theorems.
+These unnumbered drafts separate proved reductions and worked examples from research targets. They are not additional numbered papers, and their inclusion does not promote their open comparison problems to theorems.
 
 | Candidate | Scope and status | PDF | LaTeX |
 | --- | --- | --- | --- |
 | Simplex Exponential Periods: Reductions and Open Comparison Problems | E-function and conjugate-real reductions, fixed-phase exceptional sets, a positive-amplitude obstruction, and the still-open unrestricted simplex/visibility program | [Read PDF](output/pdf/simplex-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex) |
 | Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Proved elementary orbit and local-contraction statements; actual multichain realization, determinant normalization, and numerical hypotheses remain to be verified | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
+| A Concrete Rank-Two, Two-Chain EIT Comparison | December 3 research candidate: four actual compact-chain moments over the union boundary field; exact endpoint presentation; [proof extensions, certificates, and review notes](notes/candidates/2026-12-03-two-chain-presentations/README.md) | [Read PDF](output/pdf/eit_two_chain_presentation.pdf) | [Source](notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex) |
+
+The December candidate supplies a worked realization of the October multicolumn target. Its weighted local criterion and further implications are recorded in accompanying research notes for review before canonical integration. The canonical Paper V and the historical candidate remain unchanged.
 
 ## Build and check
 
@@ -143,12 +146,12 @@ sudo apt-get install latexmk texlive-latex-extra texlive-fonts-recommended texli
 From the repository root:
 
 ```sh
-make pdf    # compile all 12 managed documents; refresh PDFs and manifest
+make pdf    # compile all 13 managed documents; refresh PDFs and manifest
 make check  # verify hashes, rebuild, compare PDF text, and check README links
 make test   # build regressions and exact comparison/factorial certificates
 ```
 
-Each managed LaTeX source is standalone and has an embedded bibliography. The build explicitly selects the two new candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
+Each managed LaTeX source is standalone and has an embedded bibliography. The build explicitly selects the three current candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
 
 The [LaTeX workflow](.github/workflows/latex.yml) runs on pull requests and pushes to `main`. It checks committed snapshots without writing back to the repository and uploads fresh PDFs and logs for inspection.
 
