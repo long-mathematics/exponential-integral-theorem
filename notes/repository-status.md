@@ -14,11 +14,10 @@ record an actual rank-two, two-chain comparison, its endpoint character
 presentation, a weighted local calculation, and conditional general
 multichain consequences. The fixed example has four independent interior
 coordinates over the specified union boundary field, including numerical
-specialization at every nonzero algebraic scale. These are candidate proofs
-for review before canonical integration. The existing manuscripts and the
-historical audit verdicts retain their stated scope; general chain detection,
-boundary-group survival, and arithmetic descent questions are distinguished
-in the new notes.
+specialization at every nonzero algebraic scale. The rank-two calculation remains an unnumbered research note. Paper V now
+uses the joint-column argument for the [rank-six triangle and rectangle](provenance/paper-v-two-polygons-2026-12-03.md).
+For general families, the notes identify the remaining chain-detection,
+boundary-group, and arithmetic descent questions.
 
 ## November 30 submission revision
 
@@ -35,7 +34,7 @@ The [dated audit](provenance/papers-iv-vi-submission-audit-2026-11-30.md) review
 | Paper V | Two-level comparison: (W),(M) and actual detection give linear comparison and scalar transcendence without (Q)/(R) or (F). Full independence uses finite root separation (R) and intrinsic boundary disjointness, with spectral/rank certificates. The full weighted (M),(R) locus is nonempty Zariski open. Positive extrema, including critical value zero, and a directly proved noncoprime rank-three application are included; elliptic and rank-six examples are retained. Version 2 adds an explicit all-height measure for the single-triangle elliptic pair at scale one. The December 3 revision proves joint independence for the twelve moments on two rank-six polygons. |
 | Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; eventual nonvanishing at complex scales outside the stated algebraic exceptions, without claiming nonzero limiting periods there. Version 2 adds coupled cube and simplex results. Version 3 determines uniqueness, simplicity, and the asymptotic location of the odd-order real zero for the two specified families. |
 | Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. The December note realizes the elliptic two-chain case. Unrestricted simplex nonvanishing and general multichain completeness remain open. |
-| Build | make test, make pdf, and make check are the repository validation entry points. The committed PDF manifest records current source/PDF hashes and page counts. |
+| Build | `make test`, `make pdf`, and `make check` are the repository validation entry points. The committed PDF manifest records current source/PDF hashes and page counts. |
 
 The current manuscripts are working research drafts. Successful compilation, finite computational checks, and scoped AI-assisted audits are not independent peer review or formal verification.
 

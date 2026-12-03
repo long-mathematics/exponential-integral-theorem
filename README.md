@@ -115,7 +115,7 @@ In v3, Theorem 8.8 locates the real zeros in the paired and barycentric-product 
 
 ## Status
 
-All six numbered manuscripts are public Hexagon preprints. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) gives their version histories and the decision to retain the two-chain result as an unnumbered research note. The [repository history](notes/repository-status.md) links the mathematical audits and their review boundaries.
+All six numbered manuscripts are public Hexagon preprints. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) records their version histories, the rank-six revision to Paper V, and the decision to retain the rank-two example as an unnumbered research note. The [repository history](notes/repository-status.md) links the mathematical audits and their review boundaries.
 
 ## Supplements and notes
 
