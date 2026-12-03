@@ -24,9 +24,10 @@ Paper V v2 incorporated the all-height elliptic measure. The rank-two two-chain 
 
 ## Paper V revision of December 3
 
-Hexagon received the 39-page revision at 18:48 UTC on December 3, 2026, using the new-version action on work 2612.00057. The revised source passed Hexagon’s private compilation. At receipt, v2 was the latest public version and the new package was queued for processing and moderation. The public work page carries the version history as publication proceeds. [Public work and history](https://hexagonmath.org/2612.00057) · [Theorem 13.1 and proof checks](paper-v-two-polygons-2026-12-03.md) · [Submitted source in PR #30](https://github.com/long-mathematics/exponential-integral-theorem/blob/705742274e1cba0c390b9a6fa0f7d18b8ce04364/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex)
+Hexagon received the 39-page revision at 18:48 UTC on December 3, 2026, using the new-version action on work 2612.00057. Hexagon compiled the submitted PDF successfully and marked v3 ready for moderator review. At that check, v2 was the latest public version. The public work page carries the version history as publication proceeds. [Public work and history](https://hexagonmath.org/2612.00057) · [Theorem 13.1 and proof checks](paper-v-two-polygons-2026-12-03.md) · [Submitted source in PR #30](https://github.com/long-mathematics/exponential-integral-theorem/blob/705742274e1cba0c390b9a6fa0f7d18b8ce04364/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex)
 
 | Fingerprint | SHA-256 |
 | --- | --- |
+| Submitted main TeX file | `4534491418ffc9c0400772c9d6fbbf6f512da53b0dfab346f00bdd96128bf187` |
 | Uploaded source ZIP | `8facdca8d6699f613d012a394185b3d75ef3fe1dd34b964df15556670e6c8194` |
 | Source package on the Hexagon receipt | `71455c1b2cd19714f1dc8ed03a1a81d5dcceb87e628561b6dadac5ae93bf30e8` |
