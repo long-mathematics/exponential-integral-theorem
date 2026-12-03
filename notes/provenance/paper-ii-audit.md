@@ -157,7 +157,7 @@ This prevents a common but serious ambiguity between the numerical twisted de Rh
 The proof was rechecked at both singular directions.
 
 - At a finite nonzero pole, differentiation increases pole order and the commutator does not.
-- At zero, a pole of order $`m`$ would make $`-m`$ an eigenvalue of $`\operatorname{ad}D`$.  Since all eigenvalues of $`D`$ lie in $`(-1,0)`$, all differences lie in $`(-1,1)`$.
+- At zero, a pole of order $`m`$ would make $`-m`$ an eigenvalue of $`\mathrm{ad}D`$.  Since all eigenvalues of $`D`$ lie in $`(-1,0)`$, all differences lie in $`(-1,1)`$.
 - At infinity, the leading coefficient commutes with the semisimple matrix $`C`$.  Compression to a $`C`$-eigenspace gives a positive-integer eigenvalue equation for the commutator with the compressed $`D`$-block.  Its spectrum again lies in $`(-1,1)`$, including when critical values from different polynomials coincide.
 
 The conclusion correctly concerns every rational horizontal endomorphism, not only projectors.  Semisimplicity then supplies the horizontal projector needed to make every relation submodule constant.
@@ -169,7 +169,7 @@ The lifted relation module
 ```math
 \mathcal R
  =\{\psi:\psi\mathbf U\in
- \operatorname{span}_{\mathbb C(z)}e^{\lambda z}\}
+ \mathrm{span}_{\mathbb C(z)}e^{\lambda z}\}
 ```
 
 is a differential submodule because the inhomogeneous forcing is itself an exponential combination.  Constant splitting converts the polynomial row supplied by Beukers into the original constant row defining the numerical relation.
@@ -298,7 +298,7 @@ All tests pass.  They are consistency checks, not substitutes for the proofs.
 
 ### Claims about Papers III–IV and the $`\pi`$/Ein result
 
-**Not audited here.**  Claude’s comparisons with later tensor-degree papers and the claimed algebraic independence of $`\pi`$ and $`\operatorname{Ein}(1+i)`$ may be strategically relevant, but they do not bear on the correctness of Paper II and were not verified in this pass.  They should not be used to position Paper II until those manuscripts receive their own source-level and literature audits.
+**Not audited here.**  Claude’s comparisons with later tensor-degree papers and the claimed algebraic independence of $`\pi`$ and $`\mathrm{Ein}(1+i)`$ may be strategically relevant, but they do not bear on the correctness of Paper II and were not verified in this pass.  They should not be used to position Paper II until those manuscripts receive their own source-level and literature audits.
 
 ### “The highest-leverage action is contacting Beukers, Fischler, Rivoal, or Delaygue”
 

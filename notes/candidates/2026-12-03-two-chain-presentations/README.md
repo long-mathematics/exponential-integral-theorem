@@ -28,7 +28,7 @@ Let
 
 ```math
 q(x,y)=y^2-x^3+3x,\qquad
-D_a=\operatorname{conv}\{(a-\tfrac12,-\tfrac12),
+D_a=\mathrm{conv}\{(a-\tfrac12,-\tfrac12),
 (a+\tfrac12,0),(a-\tfrac12,\tfrac12)\},\quad a=\pm1.
 ```
 
@@ -96,10 +96,7 @@ checked for each new family. The noncoprime refinement does not assert full
 translations, and its numerical relation generators need arithmetic descent
 and regularity checks.
 
-The immediate next geometric target is the existing rank-six phase
-`x^4+y^3+xy-y` with two actual chains. Twelve-moment independence for that
-example has not been proved here. No unrestricted endpoint-completeness,
-numerical exponential-period conjecture, or factorial conjecture is claimed.
+Paper V has since resolved the proposed rank-six example. A triangle and a rectangle give twelve independent moments over the combined boundary field. Detection for three or more chains in a common system remains a research target. [Rank-six proof and checks](../../provenance/paper-v-two-polygons-2026-12-03.md)
 
 The recent Cohen–Lenstra discussion motivated the choice of presentation;
 no class-group theorem is a mathematical input to these EIT arguments.

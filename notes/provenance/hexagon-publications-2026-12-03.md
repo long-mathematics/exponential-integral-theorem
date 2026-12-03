@@ -1,6 +1,6 @@
 # Hexagon publication record, December 3, 2026
 
-The six numbered papers have six Hexagon identifiers. The links below open the public records for the versions compared. All nine main TeX files downloaded from those records matched the indicated GitHub sources byte for byte.
+The six numbered papers have six Hexagon identifiers. The links below open the public records for the versions compared. The main TeX files downloaded for all nine published versions matched the indicated GitHub sources byte for byte.
 
 | Paper | Public version | Version date (UTC) | Matching GitHub source |
 | --- | --- | --- | --- |
@@ -21,3 +21,12 @@ Papers I–IV retain their current versions. Effective estimates for selected va
 Paper VI v2 incorporated the coupled cube and simplex results. Version 3 added the location and uniqueness of the exceptional real scale. Both revisions used the original identifier. [Coupled-monomial PR](https://github.com/long-mathematics/exponential-integral-theorem/pull/26) · [Exceptional-scales PR](https://github.com/long-mathematics/exponential-integral-theorem/pull/28)
 
 Paper V v2 incorporated the all-height elliptic measure. The rank-two two-chain calculation entered the repository as a worked research note. The subsequent rank-six calculation gives a substantial extension of Paper V and belongs in its revision history. The general simplex nonvanishing and unrestricted multichain completeness questions remain open. [Elliptic-measure PR](https://github.com/long-mathematics/exponential-integral-theorem/pull/27) · [Two-chain research PR](https://github.com/long-mathematics/exponential-integral-theorem/pull/29)
+
+## Paper V revision of December 3
+
+Hexagon received the 39-page revision at 18:48 UTC on December 3, 2026, using the new-version action on work 2612.00057. The revised source passed Hexagon’s private compilation. At receipt, v2 was the latest public version and the new package was queued for processing and moderation. The public work page carries the version history as publication proceeds. [Public work and history](https://hexagonmath.org/2612.00057) · [Theorem 13.1 and proof checks](paper-v-two-polygons-2026-12-03.md) · [Submitted source in PR #30](https://github.com/long-mathematics/exponential-integral-theorem/blob/705742274e1cba0c390b9a6fa0f7d18b8ce04364/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex)
+
+| Fingerprint | SHA-256 |
+| --- | --- |
+| Uploaded source ZIP | `8facdca8d6699f613d012a394185b3d75ef3fe1dd34b964df15556670e6c8194` |
+| Source package on the Hexagon receipt | `71455c1b2cd19714f1dc8ed03a1a81d5dcceb87e628561b6dadac5ae93bf30e8` |

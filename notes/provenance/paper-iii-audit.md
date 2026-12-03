@@ -208,7 +208,7 @@ P=YEY^{-1}\in M_N(K_\Gamma).
 The horizontal-endomorphism theorem places `P` in the Laurent ring `M_N(A_Gamma)`. Its image and kernel are finitely generated projective modules. Swan's theorem makes them free, allowing a gauge
 
 ```math
-S\in\operatorname{GL}_N(A_\Gamma)
+S\in\mathrm{GL}_N(A_\Gamma)
 ```
 
 that transforms `P` to a standard diagonal projector.

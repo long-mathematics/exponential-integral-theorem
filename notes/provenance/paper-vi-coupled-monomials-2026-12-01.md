@@ -10,7 +10,7 @@ For a Dirichlet vector with positive integer shapes of total weight $N$, van Rij
 
 ## What Furter rigidity gives for a radial period
 
-Let $F(x)=(\prod_{i=1}^d x_i)\sum_{i=1}^d\mu_i x_i$, with $s>0$ nonzero $\mu_i$, and let $P(z)=\int_{\Delta_{d-1}}e^{zF(t)}\,dt$. This is precisely the leading radial period in Paper VI for $S^{d+2}+(d+2)zF(x)$. By homogeneity and radial integration,
+Let $F(x)=(\prod_{i=1}^d x_i)\sum_{i=1}^d\mu_i x_i$, with $s>0$ nonzero $\mu_i$, and let $`P(z)=\int_{\Delta_{d-1}}e^{zF(t)}\,dt`$. This is precisely the leading radial period in Paper VI for $S^{d+2}+(d+2)zF(x)$. By homogeneity and radial integration,
 ```math
   P^{(k)}(0)=\frac{\mathcal L_d(F^k)}{\Gamma((d+1)k+d)} .
 ```
@@ -28,14 +28,14 @@ For each nonzero algebraic $\xi$, the $d$ numbers
 ```
 are linearly independent over $\overline{\mathbb Q}$. In particular this phase gives a transcendental simplex period in every positive dimension, including purely imaginary algebraic scales. It uses all $d-1$ affine coordinates. Indeed a tangent translation vector $v$ preserving the phase would have $\sum_i v_i\prod_{j\ne i}t_j=0$ on the simplex. Restriction to the relative interior of each facet forces its corresponding $v_i=0$.
 
-Here the value statement comes from the coefficient recurrence and linear lifting. Write $g_k=[z^k]B_d=(k!)^{d-1}/(dk+d-1)!$ by the Dirichlet integral. With $r=d-1$, $P(x)=\prod_{j=1}^{r}(x+j/d)$, and $\theta=z\,d/dz$, the exact coefficient ratio gives
+Here the value statement comes from the coefficient recurrence and linear lifting. Write $g_k=[z^k]B_d=(k!)^{d-1}/(dk+d-1)!$ by the Dirichlet integral. With $r=d-1$, $P(x)=\prod_{j=1}^{r}(x+j/d)$, and $`\theta=z\,d/dz`$, the exact coefficient ratio gives
 ```math
  P(k)g_k=d^{-d}k^{d-2}g_{k-1}\quad(k\ge1),\qquad
  \big[P(\theta)-d^{-d}z(\theta+1)^{d-2}\big]B_d=P(0)g_0 .
 ```
-Thus $1,B_d,\theta B_d,\ldots,\theta^{r-1}B_d$ form a first-order linear system over $\mathbb Q(z)$ with only possible finite pole zero. These are $E$-functions. For example the simplex substitution $t_i=u_i\prod_{j<i}(1-u_j)$, $1\le i<d$, writes $k!g_k$ as an integral of an integer polynomial on the unit cube with each variable of degree less than $d(k+1)$. A common denominator through order $N$ divides $\operatorname{lcm}(1,\ldots,d(N+1))^{d-1}$, and the normalized Taylor coefficients $k!g_k$ are bounded by the volume of the simplex. Euler differentiation preserves the $E$-function estimates.
+Thus $1,B_d,\theta B_d,\ldots,\theta^{r-1}B_d$ form a first-order linear system over $\mathbb Q(z)$ with only possible finite pole zero. These are $E$-functions. For example the simplex substitution $`t_i=u_i\prod_{j\lt i}(1-u_j)`$, $`1\le i\lt d`$, writes $k!g_k$ as an integral of an integer polynomial on the unit cube with each variable of degree less than $d(k+1)$. A common denominator through order $N$ divides $`\mathrm{lcm}(1,\ldots,d(N+1))^{d-1}`$, and the normalized Taylor coefficients $k!g_k$ are bounded by the volume of the simplex. Euler differentiation preserves the $E$-function estimates.
 
-To check independence over $\mathbb C(z)$, a dependence after clearing denominators would give $\sum_{\ell=0}^L z^\ell A_\ell(\theta)B_d=C(z)$ with $A_\ell,C$ polynomials, $\deg A_\ell<r$, and some $A_\ell\ne0$. Divide by the smallest occurring power of $z$. This still leaves a polynomial on the right since the left Taylor series was divisible by that power, and now $A_0\ne0$. Equating coefficients at large integer $k$ and dividing by $g_k$ gives the rational identity
+To check independence over $\mathbb C(z)$, a dependence after clearing denominators would give $\sum_{\ell=0}^L z^\ell A_\ell(\theta)B_d=C(z)$ with $A_\ell,C$ polynomials, $`\deg A_\ell\lt r`$, and some $A_\ell\ne0$. Divide by the smallest occurring power of $z$. This still leaves a polynomial on the right since the left Taylor series was divisible by that power, and now $A_0\ne0$. Equating coefficients at large integer $k$ and dividing by $g_k$ gives the rational identity
 ```math
  A_0(k)+\sum_{\ell=1}^L A_\ell(k-\ell)\,d^{d\ell}
  \prod_{i=0}^{\ell-1}\frac{P(k-i)}{(k-i)^{d-2}}=0 .

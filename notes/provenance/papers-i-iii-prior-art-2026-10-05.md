@@ -88,7 +88,7 @@ points and `m` is the number of distinct nonzero squares, the unchanged quadrati
 value-independence and Lindemann–Weierstrass theorems in the supplement give
 
 ```math
-\operatorname{trdeg}_{\overline{\mathbb Q}}
+\mathrm{trdeg}_{\overline{\mathbb Q}}
 \overline{\mathbb Q}(e^{-a_i^2},F_{a_i}(1):i)=r+m.
 ```
 

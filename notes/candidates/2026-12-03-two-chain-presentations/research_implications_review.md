@@ -19,7 +19,7 @@ q(x,y)=y^2-x^3+3x
 and the two positively oriented compact triangles
 
 ```math
-D_a=\operatorname{conv}\{(a-\tfrac12,-\tfrac12),
+D_a=\mathrm{conv}\{(a-\tfrac12,-\tfrac12),
                          (a+\tfrac12,0),
                          (a-\tfrac12,\tfrac12)\},
 \qquad a\in\{-1,1\}.
@@ -29,7 +29,7 @@ For each triangle take the actual column
 
 ```math
 U_a(z)=\begin{pmatrix}
-\int_{D_a}e^{zq}\,dx\,dy\\
+\int_{D_a}e^{zq}\,dx\,dy\\[0pt]
 \int_{D_a}x e^{zq}\,dx\,dy
 \end{pmatrix}.
 ```
@@ -132,7 +132,9 @@ The endpoint presentation can simplify one part of the boundary computation. Det
 
 ## 5. Next target: rank six and two chains
 
-A suitable next test already has a certified single-chain interior module in Paper V:
+The target proposed in this section was resolved in Theorem 13.1 of the December 3 Paper V revision. Its proof uses the triangle below and a rectangle about the minimum. [Proof checks](../../provenance/paper-v-two-polygons-2026-12-03.md)
+
+The original single-chain input was
 
 ```math
 q_6(x,y)=x^4+y^3+xy-y,\qquad
@@ -142,12 +144,12 @@ B_6=\{1,x,x^2,y,xy,x^2y\}.
 The existing triangle is
 
 ```math
-D=\operatorname{conv}\{(0,-1),(1,-1),(\tfrac12,0)\}.
+D=\mathrm{conv}\{(0,-1),(1,-1),(\tfrac12,0)\}.
 ```
 
-The source checks a real saddle near $(0.471644,-0.419665)$ inside this triangle, an irreducible degree-six critical-value polynomial, separated critical-value differences, and the actual rank-six connection. A second real critical point lies on the branch with $y\in(0.722,0.723)$, $x=1-3y^2$; the Hessian is positive definite there. These are useful starting data, not an already established two-chain theorem. See [Paper V, the rank-six example](https://github.com/long-mathematics/exponential-integral-theorem/blob/ba5d54550a98a86608dbab59e312dbf864620abd/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex).
+The source checks a real saddle near $(0.471644,-0.419665)$ inside this triangle, an irreducible degree-six critical-value polynomial, separated critical-value differences, and the actual rank-six connection. A second real critical point lies on the branch with $y\in(0.722,0.723)$, $x=1-3y^2$; the Hessian is positive definite there. These were the starting data for the two-chain construction. See [Paper V, the rank-six example](https://github.com/long-mathematics/exponential-integral-theorem/blob/ba5d54550a98a86608dbab59e312dbf864620abd/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex).
 
-The next concrete tasks are:
+The construction called for the following checks.
 
 1. Choose a second rational polygon around the real minimum, isolate its critical point exactly, and certify the interior-versus-boundary extremum inequality.
 2. Recheck the original saddle detector against the **union** of the two boundary systems. A theorem over each separate boundary field is insufficient.
@@ -156,7 +158,7 @@ The next concrete tasks are:
 5. Apply the companion weighted local theorem with `(a,b)=(4,3)`. Coprimality proves that there is no nonzero meromorphic homogeneous solution at zero; a separate Fuchsian gauge or residue computation is unnecessary for this local step. The group-survival and joint-detection checks above remain necessary.
 6. Determine the joint translation multiplicity and verify the arithmetic specialization on the actual combined $E$-system.
 
-If these steps establish full translation multiplicity two, the target is independence of twelve actual moments over the common boundary field. This remains a target. The available rank-six certificates do not by themselves establish it.
+The completed proof obtains full translation multiplicity two and the twelve-moment conclusion. It verifies the local condition directly from the residue matrix at zero.
 
 ## 6. Existing pull requests and dependency snapshot
 

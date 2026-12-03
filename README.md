@@ -6,13 +6,13 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 
 ## Read the papers
 
-| Paper | Manuscript | PDF | LaTeX | Published on Hexagon |
+| Paper | Manuscript | PDF | LaTeX | Hexagon record |
 | --- | --- | --- | --- | --- |
 | I | Algebraic Exponential Integrals: Transcendence and Linear Relations | [Read PDF](output/pdf/exponential-integral-theorem.pdf) | [Source](papers/01-exponential-integral-theorem/exponential-integral-theorem.tex) | [2611.00736v1](https://hexagonmath.org/2611.00736v1) |
 | II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) | [2611.00737v1](https://hexagonmath.org/2611.00737v1) |
 | III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) | [2611.00738v1](https://hexagonmath.org/2611.00738v1) |
 | IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) | [2612.00056v1](https://hexagonmath.org/2612.00056v1) |
-| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) | [2612.00057v2](https://hexagonmath.org/2612.00057v2) |
+| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) | [v2 published](https://hexagonmath.org/2612.00057v2) · [v3 submitted](notes/provenance/hexagon-publications-2026-12-03.md#paper-v-revision-of-december-3) |
 | VI | Exponential Periods and Factorial Moments | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) | [2612.00058v3](https://hexagonmath.org/2612.00058v3) |
 
 The PDF and LaTeX links point to repository snapshots. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions and the source comparison for each deposit.
@@ -23,7 +23,7 @@ Papers I–III progress from transcendence of individual polynomial exponential 
 
 ### Paper I — Algebraic exponential integrals
 
-**Scope.** A nonconstant polynomial $q\in\overline{\mathbb{Q}}[x]$ and a compact chain $\Gamma$ whose boundary $\Delta$ is a finite degree-zero zero-cycle supported at algebraic points, with algebraic coefficients. Write $I_{q,\Delta}(z)=\int_\Gamma e^{zq(x)}\,dx$.
+**Scope.** A nonconstant polynomial $q\in\overline{\mathbb{Q}}[x]$ and a compact chain $\Gamma$ whose boundary $\Delta$ is a finite degree-zero zero-cycle supported at algebraic points, with algebraic coefficients. Write $`I_{q,\Delta}(z)=\int_\Gamma e^{zq(x)}\,dx`$.
 
 **Main results.** Algebraic-value rigidity:
 
@@ -32,11 +32,11 @@ I_{q,\Delta}(1)\in\overline{\mathbb{Q}}
 \quad\Longleftrightarrow\quad I_{q,\Delta}\equiv0.
 ```
 
-Every nonzero member of this family is a purely transcendental E-function: its value at every nonzero algebraic argument is transcendental. In particular, $\int_A^B e^{q(x)}\,dx$ is transcendental for distinct algebraic endpoints. For fixed $q$, all algebraic-coefficient linear relations among these values are characterized by inverse-branch densities on a finite tree. The rigidity statement is specific to $dx$ and does not extend unchanged to arbitrary polynomial amplitudes.
+Every nonzero member of this family is a purely transcendental E-function: its value at every nonzero algebraic argument is transcendental. In particular, $`\int_A^B e^{q(x)}\,dx`$ is transcendental for distinct algebraic endpoints. For fixed $q$, all algebraic-coefficient linear relations among these values are characterized by inverse-branch densities on a finite tree. The rigidity statement is specific to $dx$ and does not extend unchanged to arbitrary polynomial amplitudes.
 
 ### Paper II — Linear Kontsevich–Zagier completeness
 
-**Scope.** Compact integrals $\int_\Gamma r(x)e^{q(x)}\,dx$ with arbitrary $q,r\in\overline{\mathbb{Q}}[x]$ and the same algebraic boundary data, together with zero-dimensional exponential periods $e^\beta$ for algebraic $\beta$. Different phases may occur in one relation.
+**Scope.** Compact integrals $`\int_\Gamma r(x)e^{q(x)}\,dx`$ with arbitrary $q,r\in\overline{\mathbb{Q}}[x]$ and the same algebraic boundary data, together with zero-dimensional exponential periods $e^\beta$ for algebraic $\beta$. Different phases may occur in one relation.
 
 **Main results.** The period map on their formal linear span is injective: every algebraic-coefficient numerical linear relation follows from bilinearity, functoriality through smooth affine curves, and twisted Stokes. Polynomial-amplitude reduction and a uniform transfer theorem reduce numerical relations to functional identities; a common-tree criterion and simultaneous algebraic cover realize those identities formally. This extends Paper I to amplitudes, mixed phases, and formal linear completeness, but does not assert completeness for arbitrary curves or noncompact rapid-decay periods.
 
@@ -61,15 +61,15 @@ The algebraic realization is constructed through arithmetic mixed sheaves, with 
 
 Over the actual field of constant exponential periods, the comparison algebra is Picard–Vessiot and analytic evaluation is injective. This is a functional-period theorem after constant-period relations have been imposed, not a numerical specialization theorem or an elementary presentation of all categorical period relations.
 
-### Paper V — Two levels of single-chain comparison
+### Paper V — Polynomial chains and their boundary fields
 
 **Scope.** The polynomial boundary-system construction covers compact polynomial two-chains with algebraic parametrizations. The weighted phase class is
 
 ```math
-q=\alpha x^a+\beta y^b+q_<,\qquad \gcd(a,b)=1,
+q=\alpha x^a+\beta y^b+q_{\lt},\qquad \gcd(a,b)=1,
 ```
 
-with real algebraic coefficients and lower weighted degree for $q_<$. The moments use the basis $x^iy^j$, $0\le i\le a-2$, $0\le j\le b-2$, of rank $\mu=(a-1)(b-1)$.
+with real algebraic coefficients and lower weighted degree for $`q_{\lt}`$. The moments use the basis $x^iy^j$, $0\le i\le a-2$, $0\le j\le b-2$, of rank $\mu=(a-1)(b-1)$.
 
 **Linear comparison and scalar transcendence.** Distinct Morse critical values and actual-chain detection suffice: detection can be an interior saddle, the stated density-continuation alternative, or a strict interior extremum on a positive domain. The basic moments are linearly independent modulo the **linear span** of the specified boundary coordinates, functionally and at every nonzero algebraic parameter. A polynomial amplitude has its value in that boundary span exactly when its specialized polynomial twisted class is zero. A nonzero remainder gives absolute transcendence and nonvanishing. Neither critical-difference separation nor boundary-field disjointness is needed for this linear theorem. The extremum test includes critical value zero but is not asserted for arbitrary signed chains.
 
@@ -79,11 +79,13 @@ The Morse and separated-difference conditions hold on a **nonempty Zariski-open 
 
 **Examples.** The original elliptic triangle for $y^2-x^3+3x$ and the rank-six triangle for $x^4+y^3+xy-y$ are retained. A new noncoprime example $x^4+y^2+x$, on the triangle with vertices $(-1,-1),(0,-1/2),(-1/2,1)$, has a directly proved rank-three $\mathrm{SL}_3$ module and a full fixed-boundary comparison. Its literal Stokes and boundary-spectrum certificates are exact. This is not a theorem for all noncoprime phases.
 
-The proof uses direct simple-spectrum formal diagonalization and stable-lattice boundary obstruction. The fields use **only the specified faces**, not all compact line periods. Multiple chains/phases and unrestricted formal completeness are not claimed. The actual comparison does not depend on Paper IV or on companion formal-comparison theorems.
+The proof uses direct simple-spectrum formal diagonalization and stable-lattice boundary obstruction. The fields use **only the specified faces**, not all compact line periods. The two-polygon result below uses one common phase. General multichain completeness remains open. The actual comparison does not depend on Paper IV or on companion formal-comparison theorems.
 
 The November revision adds a quantitative specialization corollary by applying Adamczewski–Faverjon's E-function estimate to the actual combined boundary-and-moment system. The estimate is explicitly attributed; the new use here is its application to the concrete comparison theorem.
 
 In v2, Theorem 14.4 gives an explicit all-height lower bound for integer linear forms in $1,M_0(1),M_1(1)$ on the elliptic triangle. Through coefficient height $10^{100}$, the minimum after normalization by $H^{5/2}$ is $\lvert M_1(1)\rvert$, attained only at $\pm(0,0,1)$. Appendix A supplies the proof and finite certificates. [Paper V v2](https://hexagonmath.org/2612.00057v2)
+
+**Two polygons, twelve moments.** For $q=x^4+y^3+xy-y$, Theorem 13.1 uses the original triangle and a rational rectangle containing the other real critical point. Their twelve basic moment functions are jointly algebraically independent over the periods of all seven edges and the vertex exponentials. The same holds for their values at each nonzero algebraic scale. [Proof checks and exact verifier](notes/provenance/paper-v-two-polygons-2026-12-03.md)
 
 The [October 10 integration audit](notes/provenance/papers-v-vi-audit-2026-10-10.md) records the new proof interfaces and scope. The [pre-two-level source/PDF archive](notes/archives/2026-10-10-paper-v-before-two-level/README.md) preserves the preceding canonical V unchanged. The [October 6 candidate and audit](notes/candidates/2026-10-06-single-chain/README.md), [corrected successor](notes/candidates/2026-10-06-single-chain/successor/generic-single-chain-theorem-v2.tex), and [integration record](notes/provenance/paper-v-single-chain-integration-2026-10-06.md) retain their historical status. The [earlier archived manuscript](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.tex) and [its PDF](notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.pdf) retain the separate geometric and multicolumn material, which is not used as an unproved input to the current comparison.
 
@@ -134,7 +136,7 @@ These unnumbered drafts separate proved reductions and worked examples from rese
 | Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Orbit and local-contraction results. The December note below realizes the rank-two example. General geometric and numerical hypotheses remain open. | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
 | A Concrete Rank-Two, Two-Chain EIT Comparison | December 3 research candidate: four actual compact-chain moments over the union boundary field; exact endpoint presentation; [proof extensions, certificates, and review notes](notes/candidates/2026-12-03-two-chain-presentations/README.md) | [Read PDF](output/pdf/eit_two_chain_presentation.pdf) | [Source](notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex) |
 
-The December example gives four independent moments over the combined boundary field of two prescribed triangles. The next proposed example has rank six. It requires a proof that detects both chains together after adjoining the boundary periods of both. [Research plan](notes/candidates/2026-12-03-two-chain-presentations/research_implications_review.md)
+The December example gives four independent moments over the combined boundary field of two prescribed triangles. Paper V develops the joint-translation argument and resolves the proposed rank-six example. [Two-polygon proof checks](notes/provenance/paper-v-two-polygons-2026-12-03.md)
 
 ## Build and check
 

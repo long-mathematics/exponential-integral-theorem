@@ -40,7 +40,7 @@ restricted system although it had only been defined for endpoint values.
 That is now fixed by using a single set
 
 ```math
-  \Lambda=\{0\}\cup q(\operatorname{supp}\Delta)
+  \Lambda=\{0\}\cup q(\mathrm{supp}\Delta)
 ```
 
 and defining `b_lambda` by an empty-sum convention for every
@@ -79,7 +79,7 @@ input denominators, and uses the concrete common denominator
 
 ```math
   \delta_m=d^{(n+1)m+j+2}
-  \operatorname{lcm}(1,\ldots,nm+j+1).
+  \mathrm{lcm}(1,\ldots,nm+j+1).
 ```
 
 For every `ell <= m`, the exact coefficient formula shows that

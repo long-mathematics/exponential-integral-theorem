@@ -59,7 +59,7 @@ where `g_sigma` is in the homogeneous group `G` and `c_sigma` is a constant `n` 
 Since `SL_n` is reductive and its standard representation is irreducible, there is a subspace `W` of `(C^r)^*` such that
 
 ```math
-T=V\otimes W\subseteq\operatorname{Hom}(C^r,V).
+T=V\otimes W\subseteq\mathrm{Hom}(C^r,V).
 ```
 
 Put `w = dim W` and
@@ -114,7 +114,7 @@ In particular,
 
 ```math
 K[X_{ij}]/I(U/K)\cong K[Z_1,\ldots,Z_{ns}],
-\qquad \operatorname{trdeg}_K K(U)=ns.
+\qquad \mathrm{trdeg}_K K(U)=ns.
 \tag{3.3}
 ```
 
@@ -157,9 +157,9 @@ Let `h` be the dimension over `C` of the space of homogeneous solution vectors m
 More precisely, in (2.1), set `k = rank C`. Then
 
 ```math
-k\le h<n,\qquad s=w+k,
+k\le h\lt n,\qquad s=w+k,
 \qquad \dim T=nw,
-\qquad \operatorname{trdeg}_K K(U)=n(w+k)=ns.
+\qquad \mathrm{trdeg}_K K(U)=n(w+k)=ns.
 \tag{4.1}
 ```
 
@@ -189,7 +189,7 @@ Fix integers `a,b>=2` and nonzero complex numbers `alpha,beta`. Put `D=ab` and c
 
 ```math
 q(x,y)=\alpha x^a+\beta y^b+
-\sum_{bu+av<D}c_{uv}x^u y^v.
+\sum_{bu+av\lt D}c_{uv}x^u y^v.
 \tag{5.1}
 ```
 
@@ -197,7 +197,7 @@ The lower weighted part is a finite polynomial. Let
 
 ```math
 \mu=(a-1)(b-1),\qquad
-\mathcal B=\{x^iy^j:0\le i<a-1,\ 0\le j<b-1\}.
+\mathcal B=\{x^iy^j:0\le i\lt a-1,\ 0\le j\lt b-1\}.
 ```
 
 Use the homogeneous twisted cohomology at exponential parameter `z`, with operators
@@ -219,7 +219,7 @@ and define
 ```math
 Q_t(X,Y)=t^D q(t^{-b}X,t^{-a}Y)
 =\alpha X^a+\beta Y^b+
-\sum_{bu+av<D}c_{uv}t^{D-bu-av}X^uY^v.
+\sum_{bu+av\lt D}c_{uv}t^{D-bu-av}X^uY^v.
 \tag{5.2}
 ```
 
@@ -238,7 +238,7 @@ is free on
 
 ```math
 \widehat m_{ij}=X^iY^j,
-\qquad0\le i<a-1,\quad0\le j<b-1.
+\qquad0\le i\lt a-1,\quad0\le j\lt b-1.
 \tag{5.3}
 ```
 
@@ -249,7 +249,7 @@ Here the denominator is a sum of images of linear operators, not an ideal of the
 For independence, suppose a combination of basis monomials is `L_XP+L_YQ`, where `L_X=partial_X+Q_{t,X}` and `L_Y=partial_Y+Q_{t,Y}`. Choose such a representation minimizing
 
 ```math
-\max\{\operatorname{wt}P+D-b,\operatorname{wt}Q+D-a\}.
+\max\{\mathrm{wt}P+D-b,\mathrm{wt}Q+D-a\}.
 ```
 
 The leading terms from the operators lie in the monomial span of `(X^(a-1),Y^(b-1))`, disjoint from the normal basis. They therefore cancel. Since these two monomials form a regular sequence, their leading syzygy is
@@ -276,7 +276,7 @@ Put
 
 ```math
 d_{ij}=b(i+1)+a(j+1),\qquad
-T(t)=\operatorname{diag}(t^{d_{ij}}).
+T(t)=\mathrm{diag}(t^{d_{ij}}).
 \tag{5.5}
 ```
 
@@ -318,7 +318,7 @@ x^iy^j\,dx\wedge dy
 It follows, using multiplication by `q=t^(-D)Q_t`, that the multiplication matrix for `Q_t` is `t^D T(t) A(t^D) T(t)^(-1)`. Equation (5.6) is therefore the matrix identity
 
 ```math
-B(t)=\frac{\operatorname{diag}(d_{ij})}{t}
+B(t)=\frac{\mathrm{diag}(d_{ij})}{t}
 +D t^{D-1}T(t)A(t^D)T(t)^{-1}.
 \tag{5.7}
 ```
@@ -349,7 +349,7 @@ The same calculation determines the local meromorphic homogeneous space without 
 
 ```math
 \exp\left(-2\pi i\left(\frac{i+1}{a}+\frac{j+1}{b}\right)\right),
-\qquad0\le i<a-1,\quad0\le j<b-1.
+\qquad0\le i\lt a-1,\quad0\le j\lt b-1.
 \tag{6.1}
 ```
 
@@ -402,7 +402,7 @@ A rational meromorphic change of frame can shift residue representatives by inte
 If `mu=(a-1)(b-1)>=2`, then
 
 ```math
-\gcd(a,b)-1<\mu.
+\gcd(a,b)-1\lt \mu.
 \tag{6.3}
 ```
 
@@ -435,7 +435,7 @@ For completeness, the required constant-field descent of transcendence degree ca
 Write `d=trdeg_(k(z)) K_0`. The combined generic degree is `d+ns`. The ordinary-point Siegel–Shidlovskii theorem, in Beukers' formulation, applied separately to the boundary vector and to the combined vector gives value degrees `d` and `d+ns`. Hence
 
 ```math
-\operatorname{trdeg}_{K_{\partial,\xi}}
+\mathrm{trdeg}_{K_{\partial,\xi}}
 K_{\partial,\xi}(U(\xi))=ns.
 \tag{7.1}
 ```

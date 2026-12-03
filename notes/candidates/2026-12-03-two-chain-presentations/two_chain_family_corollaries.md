@@ -15,7 +15,7 @@ q(x,y)=y^2-x^3+3x.
 For `a = -1, +1` and `0 < h <= 1/2`, set
 
 ```math
-D_{a,h}=\operatorname{conv}\{(a-h,-h),(a+h,0),(a-h,h)\},
+D_{a,h}=\mathrm{conv}\{(a-h,-h),(a+h,0),(a-h,h)\},
 \qquad
 M_{a,j,h}(z)=\int_{D_{a,h}}x^j e^{zq(x,y)}\,dx\,dy,
 \quad j=0,1.
@@ -25,10 +25,10 @@ Give the triangles counterclockwise orientation and positive area measure, and w
 
 ```math
 \begin{aligned}
-p_{a,h}(x)&=-x^3+3x+\frac{(a+h-x)^2}{4},\\
-c_{a,h}&=-(a-h)^3+3(a-h),\\
+p_{a,h}(x)&=-x^3+3x+\frac{(a+h-x)^2}{4},\\[0pt]
+c_{a,h}&=-(a-h)^3+3(a-h),\\[0pt]
 P_{a,j,h}(z)&=\int_{a-h}^{a+h}x^j e^{zp_{a,h}(x)}\,dx,
-\quad j=0,1,\\
+\quad j=0,1,\\[0pt]
 Q_{a,h}(z)&=\int_{-h}^{h}e^{z(y^2+c_{a,h})}\,dy.
 \end{aligned}
 ```
@@ -37,7 +37,7 @@ The four endpoint exponents, ordered as the left and right endpoints of the nega
 
 ```math
 \begin{aligned}
-\lambda_a&=-2+4h^2+h^3,&\lambda_b&=-2+3h^2-h^3,\\
+\lambda_a&=-2+4h^2+h^3,&\lambda_b&=-2+3h^2-h^3,\\[0pt]
 \lambda_c&=2-2h^2+h^3,&\lambda_d&=2-3h^2-h^3.
 \end{aligned}
 ```
@@ -124,7 +124,7 @@ Its squared critical-value gap is `16 B_{a,h}^3/27`. On `0 < h <= 1/2`,
 ```math
 B_{-,h}>3,
 \qquad
-0<B_{+,h}<3.
+0\lt B_{+,h}\lt 3.
 ```
 
 Neither face gap is therefore the interior gap `4` between the critical values `-2` and `2`. Each vertical quadratic has rank one and a single critical value. Paper V's single-face spectral exclusion, applied to **every face in the combined boundary**, excludes the interior adjoint from that boundary tensor category. Paper V's homogeneous-group result then shows that the interior `SL_2` survives over (1). The determinant character is already trivial because `tr A=-2/z`.
@@ -133,9 +133,9 @@ The resultants at the saddle value `2` are
 
 ```math
 \begin{aligned}
-\operatorname{Res}_x(p_{-,h}-2,p_{-,h}')
-&=\frac{(h-2)^2(469+h-27h^2)}{16},\\
-\operatorname{Res}_x(p_{+,h}-2,p_{+,h}')
+\mathrm{Res}_x(p_{-,h}-2,p_{-,h}')
+&=\frac{(h-2)^2(469+h-27h^2)}{16},\\[0pt]
+\mathrm{Res}_x(p_{+,h}-2,p_{+,h}')
 &=\frac{h^2(363-107h-27h^2)}{16}.
 \end{aligned}
 \tag{6}
@@ -153,9 +153,9 @@ For completeness, the corresponding resultants at the other interior critical va
 
 ```math
 \begin{aligned}
-\operatorname{Res}_x(p_{-,h}+2,p_{-,h}')
-&=-\frac{h^2(27h^2-109h+507)}{16},\\
-\operatorname{Res}_x(p_{+,h}+2,p_{+,h}')
+\mathrm{Res}_x(p_{-,h}+2,p_{-,h}')
+&=-\frac{h^2(27h^2-109h+507)}{16},\\[0pt]
+\mathrm{Res}_x(p_{+,h}+2,p_{+,h}')
 &=-\frac{(h+2)^2(27h^2-h+397)}{16}.
 \end{aligned}
 \tag{7}
@@ -172,9 +172,9 @@ c_{+,h}=2-3h^2+h^3.
 Their resultants at `2` are `4(c_{a,h}-2)`, both nonzero. At `-2` the resultants are `4(c_{a,h}+2)`, also nonzero for `0<h<=1/2`. The negative triangle has every phase value at most `-7/8`; the positive triangle's endpoint phases satisfy
 
 ```math
-\lambda_c=2-h^2(2-h)<2,
+\lambda_c=2-h^2(2-h)\lt 2,
 \qquad
-\lambda_d=2-h^2(3+h)<2.
+\lambda_d=2-h^2(3+h)\lt 2.
 ```
 
 Thus the saddle value `2` is neither a critical value of any face nor a vertex value of either triangle.
@@ -255,8 +255,8 @@ The complete endpoint lattice is
 Its rank can change arithmetically with `h`. The endpoint exponent span equals
 
 ```math
-\operatorname{span}_{\mathbb Q}\{\lambda_a,\lambda_b,\lambda_c,\lambda_d\}
-=\operatorname{span}_{\mathbb Q}\{1,h^2,h^3\}.
+\mathrm{span}_{\mathbb Q}\{\lambda_a,\lambda_b,\lambda_c,\lambda_d\}
+=\mathrm{span}_{\mathbb Q}\{1,h^2,h^3\}.
 \tag{11}
 ```
 
@@ -298,8 +298,8 @@ J_{a,r,h}(\xi)=\int_{D_{a,h}}r e^{\xi q}
 Choose finitely many amplitudes on each chain, and form `A_-` and `A_+` with rows `(alpha_r(xi),beta_r(xi))` for the amplitudes assigned to that chain. Then
 
 ```math
-\operatorname{trdeg}_{K}K(\text{all selected amplitude periods})
-=\operatorname{rank}A_-+\operatorname{rank}A_+.
+\mathrm{trdeg}_{K}K(\text{all selected amplitude periods})
+=\mathrm{rank}A_-+\mathrm{rank}A_+.
 \tag{13}
 ```
 
