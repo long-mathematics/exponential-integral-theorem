@@ -72,19 +72,19 @@ The revised sources contain no occurrences of the provisional terms
 
 The main theorem and its value-transfer theorem are stated at `z=1`. A common nonzero algebraic parameter `xi` is absorbed by
 
-\[
+```math
 q\longmapsto \xi q,
 \qquad
 \lambda\longmapsto \xi\lambda.
-\]
+```
 
 No strength is lost. The parameter `z` remains because it is the deformation variable required for the moment system, functional relations, and Beukers lifting.
 
 The same simplification was applied to the retained results:
 
-\[
+```math
 H_\beta(\xi)=H_{\xi\beta}(1),
-\]
+```
 
 and a value `Ein(alpha xi)` is simply an `Ein`-value at another nonzero algebraic argument. The headline theorems are therefore stated directly for the values at algebraic arguments, rather than with two redundant parameters.
 
@@ -92,10 +92,10 @@ and a value `Ein(alpha xi)` is simply an `Ein`-value at another nonzero algebrai
 
 The quadratic and `Ein` results are now stated over
 
-\[
+```math
 \mathbb E=\overline{\mathbb Q}
    (e^\lambda:\lambda\in\overline{\mathbb Q}).
-\]
+```
 
 Every algebraic relation uses only finitely many coefficients, so the proof still reduces internally to a finitely generated additive subgroup. This keeps the theorem statements intrinsic while retaining the finite torus argument in the proof.
 
@@ -103,11 +103,11 @@ Every algebraic relation uses only finitely many coefficients, so the proof stil
 
 The original Paper III imported the older normalized formula with a factor `1/(nz)` and repeatedly discussed affine normalization of `q`. The revised paper uses the audited Paper I package directly:
 
-\[
+```math
 \mathbf U'
  =\left(C+\frac Dz\right)\mathbf U
   +\frac1z\sum_\lambda \mathbf b_\lambda e^{\lambda z}.
-\]
+```
 
 Degree-dependent constants are absorbed into the forcing vectors. No translation, source scaling, or leading-coefficient normalization is introduced.
 
@@ -115,11 +115,11 @@ Degree-dependent constants are absorbed into the forcing vectors. No translation
 
 The original source separately defined a degree-at-most-two boundary algebra and an unrestricted boundary algebra, while also relying on Paper II's linear presentation. The revised main paper starts with Paper II's already-audited affine-line formal vector space and takes its symmetric algebra modulo only the genuinely new multiplicative identities:
 
-\[
+```math
 E(0)=1,
 \qquad E(\lambda)E(\mu)=E(\lambda+\mu),
 \qquad E(\lambda)P(q,r,\Delta)=P(q+\lambda,r,\Delta).
-\]
+```
 
 The degree-two presentation is preserved in the supplementary file because it gives an additional explicit normal form, not because it is needed to define the general algebra.
 
@@ -145,37 +145,37 @@ The Commelin--Habegger--Huber citation is updated to arXiv:2007.08280v4, revised
 
 Let
 
-\[
+```math
 K_\Gamma=\mathbb C(z,e^{\omega_1z},\ldots,e^{\omega_rz})
-\]
+```
 
 for a basis of a finitely generated additive subgroup. The torus acts by independently rescaling the exponential generators. The solution space of
 
-\[
+```math
 P'=[C+D/z,P]
-\]
+```
 
 inside `M_N(K_Gamma)` is finite-dimensional over the constants and torus-stable. Hence every solution has a finite weight expansion
 
-\[
+```math
 P=\sum_\mu e^{\mu z}R_\mu(z),
 \qquad R_\mu\in M_N(\mathbb C(z)).
-\]
+```
 
 Pole comparison excludes finite poles away from zero. At zero, a pole of order `m` would force `-m` into the spectrum of `ad D`; all residue differences lie in `(-1,1)`. Thus `R_mu` is polynomial.
 
 At infinity, the leading block maps a `C`-eigenspace of eigenvalue `alpha` to one of eigenvalue `beta`, with `beta-alpha=mu`. The next coefficient equation is
 
-\[
+```math
 dR=\overline D_\beta R-R\overline D_\alpha.
-\]
+```
 
 Every eigenvalue of the operator on the right is a difference of numbers in `(-1,0)`, hence lies in `(-1,1)` and cannot be the positive integer `d`. Therefore each `R_mu` is constant and
 
-\[
+```math
 [C,R_\mu]=\mu R_\mu,
 \qquad [D,R_\mu]=0.
-\]
+```
 
 This proves the required Laurent-polynomial normal form for horizontal projectors. The constant-shift example `U_{q+c}=e^{cz}U_q` confirms that ordinary constant-projector rigidity would be false after exponential base change.
 
@@ -189,9 +189,9 @@ This argument is standard Picard--Vessiot theory, but the precise intersection/b
 
 For `u'=Au+f`, the augmented Picard--Vessiot group fits into
 
-\[
+```math
 1\to W\to\widetilde H\to H\to1,
-\]
+```
 
 where `W` is an `H`-stable vector subgroup of the homogeneous solution space. Surjectivity of restriction is proved by fixed fields. After choosing an `H`-stable complement, the complementary translation term is a regular algebraic `1`-cocycle. Because a reductive group over `C` is linearly reductive, this cocycle is a coboundary.
 
@@ -201,23 +201,23 @@ No tensor construction is needed here. This is the key conceptual improvement ov
 
 An `H`-equivariant projector onto `W` produces the horizontal matrix
 
-\[
+```math
 P=YEY^{-1}\in M_N(K_\Gamma).
-\]
+```
 
 The horizontal-endomorphism theorem places `P` in the Laurent ring `M_N(A_Gamma)`. Its image and kernel are finitely generated projective modules. Swan's theorem makes them free, allowing a gauge
 
-\[
-S\in\operatorname{GL}_N(A_\Gamma)
-\]
+```math
+S\in\mathrm{GL}_N(A_\Gamma)
+```
 
 that transforms `P` to a standard diagonal projector.
 
 The revised proof now explains the simultaneous block diagonalization of the homogeneous fundamental matrix. After a constant change of solution basis, `E` is the same standard projector; with `B=SY`, the identity
 
-\[
+```math
 BEB^{-1}=E
-\]
+```
 
 forces `B` to be block diagonal.
 
@@ -229,15 +229,15 @@ The complementary affine cocycle is a coboundary, so the constrained block diffe
 
 The horizontal complementary projector `Q` then gives
 
-\[
+```math
 \mathscr L(Q\mathbf U)=Q\mathbf f.
-\]
+```
 
 The right side has finitely many torus weights, while `mathscr L` is injective and torus-equivariant. Therefore `Q U` has a finite weight expansion. Pole comparison shows that every rational coefficient is polynomial, proving
 
-\[
+```math
 Q\mathbf U\in R_\Gamma^N.
-\]
+```
 
 This ring-level conclusion is essential: it prevents a hidden localization from appearing in the functional ideal.
 
@@ -245,9 +245,9 @@ This ring-level conclusion is essential: it prevents a hidden localization from 
 
 The pure translation group acts on the free block by
 
-\[
+```math
 \mathbf V_W\mapsto \mathbf V_W+B_Wc.
-\]
+```
 
 A polynomial relation over the base field would remain valid under every translation. Since `B_W` is invertible, this gives a polynomial vanishing under an invertible affine change for every `c`, hence the zero polynomial. Thus the free coordinates are algebraically independent and the functional ideal is exactly the ideal of the affine-linear constrained coordinates.
 
@@ -255,9 +255,9 @@ A polynomial relation over the base field would remain valid under every transla
 
 All Taylor coefficients lie in `k=Qbar`. The map
 
-\[
+```math
 \mathbb C\otimes_k k[[z]]\to\mathbb C[[z]]
-\]
+```
 
 is injective: for a finite tensor sum, choose the complex coefficients linearly independent over `k` and compare every Taylor coefficient. Flatness identifies the complex kernel with scalar extension of the algebraic kernel. Faithful flatness then descends the equality between the full ideal and the ideal generated by its affine-linear part. Noetherianity supplies finitely many generators.
 
@@ -267,9 +267,9 @@ A polynomial value relation involves finitely many moments and exponential indic
 
 At `z=1`, a term
 
-\[
+```math
 e^\mu U_{q,s,\Delta}(1)
-\]
+```
 
 is exactly the affine-line period with polynomial `q+mu`. Therefore each specialized affine-linear generator is a linear numerical relation in the category of Paper II and is formal there. Polynomial multiples vanish in the symmetric-algebra quotient. This completes the injectivity proof.
 
@@ -279,31 +279,31 @@ is exactly the affine-line period with polynomial `q+mu`. Therefore each special
 
 The identity
 
-\[
+```math
 2zH_\beta'(z)+H_\beta(z)=e^{\beta z}
-\]
+```
 
 and the substitution
 
-\[
+```math
 Y_\beta(w)=wH_\beta(w^2)
           =\int_0^w e^{\beta u^2}\,du
-\]
+```
 
 reduce algebraic dependence to the Kolchin--Ostrowski antiderivative criterion. Torus-character extraction isolates one equation
 
-\[
+```math
 r'+2\beta wr=c,
-\]
+```
 
 which has no rational solution. The functional and value-independence arguments are coherent, and the algebraic evaluation parameter was removed from the theorem statement.
 
 The explicit degree-two formal normal form follows from twisted reduction, completing the square, and the substitution from a general endpoint to `[0,1]`. It yields
 
-\[
+```math
 \overline{\mathbb Q}[(\overline{\mathbb Q},+)]
  [T_\beta:\beta\ne0].
-\]
+```
 
 This result is strong and quotable, but it is not needed for the all-degree theorem because the latter uses affine Picard--Vessiot linearity rather than explicit generators.
 
@@ -319,15 +319,15 @@ This section is a structural refinement, not part of the proof of the polynomial
 
 For `E_alpha(z)=Ein(alpha z)`, the equation
 
-\[
+```math
 zE_\alpha'(z)=1-e^{-\alpha z}
-\]
+```
 
 and Kolchin--Ostrowski reduce a proposed dependence to
 
-\[
+```math
 r'-\alpha r=c/z,
-\]
+```
 
 which has no rational solution. Beukers specialization gives algebraic independence of distinct nonzero algebraic `Ein`-values over the field generated by all algebraic exponential values.
 
