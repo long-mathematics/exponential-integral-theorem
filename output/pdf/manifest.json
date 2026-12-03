@@ -52,10 +52,10 @@
     },
     {
       "source": "papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex",
-      "source_sha256": "c56adf069f4539403e64915c726ec6fb913878082af26f210b9db4943beadaa7",
+      "source_sha256": "ae765b41b4afb29213004d46e2f03c24b43c258de66fc417d82e430b91abd7b9",
       "pdf": "output/pdf/polynomial-flag-exponential-periods.pdf",
-      "pdf_sha256": "bb88e42dccdcaa8b1ec7f141928996a3eac06391657a488399110d2fbdd3f716",
-      "pages": 29
+      "pdf_sha256": "e1ff131deceac7ad07cebe47c4edf0b657245d09221fb33d996f9ae359726d44",
+      "pages": 37
     },
     {
       "source": "papers/06-exponential-factorial-moments/exponential-factorial-moments.tex",
