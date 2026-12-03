@@ -84,6 +84,13 @@
       "pdf": "output/pdf/multicolumn-exponential-periods.pdf",
       "pdf_sha256": "fa6d08be9f67d73acadbf28799ea4c0c853e7ce9b48b5901be26fe2cf117ab48",
       "pages": 4
+    },
+    {
+      "source": "notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex",
+      "source_sha256": "7c5ba6a47309a48931b03bf5bb25628c91204c19e15431da77705f9e4b392da6",
+      "pdf": "output/pdf/eit_two_chain_presentation.pdf",
+      "pdf_sha256": "1a872dcffdd3589f2dc1917aded98fcb94a901ca444e7e2532969599f9732a04",
+      "pages": 10
     }
   ]
 }

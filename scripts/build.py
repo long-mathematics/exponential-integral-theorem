@@ -75,6 +75,7 @@ def sources():
     result.extend(ROOT / p for p in (
         "notes/candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex",
         "notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex",
+        "notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex",
     ))
     names = [p.stem for p in result]
     if len(names) != len(set(names)):

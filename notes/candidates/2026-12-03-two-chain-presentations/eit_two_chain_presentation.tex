@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{enumitem}
+\hypersetup{
+  pdftitle={A Concrete Rank-Two, Two-Chain EIT Comparison},
+  pdfauthor={Christopher D. Long; Antoine-Auguste Le Blanc},
+  pdfsubject={Candidate research note: actual compact chains and character presentations},
+  pdfkeywords={exponential periods, multichain comparison, research draft}
+}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\Kp}{K_\partial}
+\newcommand{\dd}{\,d}
+\numberwithin{equation}{section}
+\title{A Concrete Rank-Two, Two-Chain EIT Comparison}
+\author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier: \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\texttt{galizur@gmail.com}
+\end{center}
+\begin{abstract}
+For the established elliptic phase \(q=y^2-x^3+3x\), we give two explicit
+rational triangles whose four interior moments are algebraically independent
+over their combined actual boundary field. The same conclusion holds at every
+nonzero algebraic scale. The proof uses the homogeneous-group, boundary-exclusion,
+and actual-density lemmas of EIT Paper V, checks their hypotheses for the union
+of the two boundary systems, and proves full joint translation by a local
+Laurent-series argument. In this example no nonzero homogeneous determinant
+relation survives. The actual endpoint rank-one blocks have a saturated
+rank-three character lattice, with equations of degrees \(2,4,6\); an exact
+eight-equation quadratic presentation has Jacobian \(t^{22}\), a unit at
+every actual exponential specialization. All computations and normalizations
+refer to prescribed compact-chain integrals.
+\end{abstract}
+
+\paragraph{Scope.}
+This note is a new worked consequence of the cited EIT lemmas, with explicit
+geometric, algebraic, and arithmetic checks. It is not an independent
+reproof of the full Paper V framework or a claim of global novelty. The
+quadratic presentation below describes the endpoint character subtorus;
+it does not purport to classify all algebraic relations among face periods.
+This dated candidate records work of December 3, 2026, for mathematical
+review before integration into a canonical manuscript. The accompanying
+Markdown notes develop the weighted local criterion, a family of triangle
+pairs, and further research implications. Their more general statements
+are not silently incorporated into the theorem proved in this note.
+
+\section{The actual example and the result}
+Put
+\[
+ q(x,y)=y^2-x^3+3x,\qquad
+ D_a=\operatorname{conv}\{(a-\tfrac12,-\tfrac12),
+ (a+\tfrac12,0),(a-\tfrac12,\tfrac12)\},\quad a\in\{-1,1\}.
+\]
+Both triangles carry counterclockwise orientation and ordinary positive
+area measure. Define
+\[
+ M_{a,j}(z)=\int_{D_a}x^j e^{zq(x,y)}\dd x\dd y,\quad j=0,1,
+ \qquad U_a=(M_{a,0},M_{a,1})^{\mathsf T}.
+\]
+These are two different geometric chains, each supplying a rank-two column.
+In particular, the four coordinates are not merely four amplitudes on the
+same triangle.
+
+Write \(\ell_a=a-\tfrac12\), \(r_a=a+\tfrac12\). The vertical face has
+phase \(y^2+c_a\), where
+\[
+ c_-=-\frac98,\qquad c_+=\frac{11}8.
+\]
+The two sloping faces of \(D_a\) have the same phase
+\[
+ p_a(x)=-x^3+3x+\frac{(r_a-x)^2}{4}.
+\]
+Define the actual face periods
+\[
+ P_{a,j}(z)=\int_{\ell_a}^{r_a}x^j e^{zp_a(x)}\dd x\quad(j=0,1),
+ \qquad Q_a(z)=\int_{-1/2}^{1/2}e^{z(y^2+c_a)}\dd y,
+\]
+and the actual endpoint exponentials
+\[
+ E_1=e^{-7z/8},\quad E_2=e^{-11z/8},\quad
+ E_3=e^{13z/8},\quad E_4=e^{9z/8}.
+\]
+The common boundary field is specified, without abstract replacement, by
+\begin{equation}\label{eq:K}
+ \Kp=\C(z)(P_{-,0},P_{-,1},P_{+,0},P_{+,1},
+ Q_-,Q_+,E_1,E_2,E_3,E_4).
+\end{equation}
+Redundant generators are retained to make the geometry and the closed
+differential system transparent. For example,
+\begin{equation}\label{eq:vertical-relation}
+ Q_+E_1=Q_-E_3
+\end{equation}
+follows directly by factoring the common integral
+\(\int_{-1/2}^{1/2}e^{zy^2}\dd y\).
+
+\begin{theorem}[Two actual compact columns]\label{thm:main}
+The four functions
+\[
+ M_{-,0},\ M_{-,1},\ M_{+,0},\ M_{+,1}
+\]
+are algebraically independent over \(\Kp\).
+For each \(\xi\in\Qb^\times\), let
+\[
+ K_{\partial,\xi}
+ =\Qb\bigl(P_{a,j}(\xi),Q_a(\xi),E_i(\xi):
+ a=\pm1,\ j=0,1,\ i=1,\ldots,4\bigr).
+\]
+Their four values at \(\xi\) are algebraically independent over
+\(K_{\partial,\xi}\). Equivalently, the relative transcendence-degree
+increment is four, functionally and at every such algebraic scale.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{two_chain_geometry.pdf}
+\caption{The negative triangle detects its interior minimum; the positive
+triangle detects its interior saddle. Their combined fixed faces are the
+boundary system used throughout.}
+\end{figure}
+
+\section{Rank, Stokes certificates, and normalization}
+The twisted differential operators are
+\[
+ L_x=\partial_x+3z(1-x^2),\qquad L_y=\partial_y+2zy.
+\]
+Their polynomial quotients have bases \(1,x\) and \(1\), respectively.
+The operators are injective on polynomials, and tensoring the two
+one-variable complexes gives a degree-two twisted cohomology space of
+rank exactly two, with basis \(dx\wedge dy,x\,dx\wedge dy\).
+The reduction recurrences are
+\[
+ [x^iy^j]=-\frac{j-1}{2z}[x^iy^{j-2}],\qquad
+ [x^{m+2}]=[x^m]+\frac{m}{3z}[x^{m-1}],
+\]
+for \(j\ge1\) and \(m\ge0\), respectively, with zero-coefficient terms
+omitted. They are literal polynomial
+Stokes reductions over \(\Qb[z,z^{-1}]\).
+
+For a one-form \(\beta=P\,dy-Q\,dx\), write
+\(d_z\beta=(L_xP+L_yQ)\,dx\wedge dy\). The actual certificates are
+\[
+ \beta_0=\frac{x}{3z}\,dy-\frac{y}{2z}\,dx,\qquad
+ \beta_1=\frac{x^2-2}{3z}\,dy-\frac{xy}{2z}\,dx.
+\]
+Direct differentiation gives
+\begin{align*}
+ q\,dx\wedge dy&=-\frac5{6z}\,dx\wedge dy
+                  +2x\,dx\wedge dy+d_z\beta_0,\\
+ qx\,dx\wedge dy&=2\,dx\wedge dy
+                  -\frac7{6z}x\,dx\wedge dy+d_z\beta_1.
+\end{align*}
+Consequently both prescribed compact columns satisfy
+\begin{equation}\label{eq:system}
+ U_a'=\mathsf A U_a+f_a,\qquad
+ \mathsf A=
+ \begin{pmatrix}-5/(6z)&2\\2&-7/(6z)\end{pmatrix},
+ \qquad
+ f_a=\binom{\int_{\partial D_a}e^{zq}\beta_0}
+                 {\int_{\partial D_a}e^{zq}\beta_1}.
+\end{equation}
+Nothing in this construction permits adding an unspecified homogeneous
+solution to an actual integral.
+
+For fully explicit boundary forcing, put
+\[
+ B_{x,j}^{(a)}=\int_{\partial D_a}x^j e^{zq}\,dy,\qquad
+ B_{y,j}^{(a)}=-\int_{\partial D_a}x^j y e^{zq}\,dx.
+\]
+Parametrizing the three oriented edges gives
+\begin{align}
+ B_{x,j}^{(a)}&=P_{a,j}-\ell_a^jQ_a,\label{eq:faces}\\
+ B_{y,j}^{(a)}&=r_aP_{a,j}-P_{a,j+1},\nonumber\\
+ f_a&=\frac1z
+ \binom{B_{y,0}^{(a)}/2+B_{x,1}^{(a)}/3}
+ {B_{y,1}^{(a)}/2+B_{x,2}^{(a)}/3-2B_{x,0}^{(a)}/3}.\nonumber
+\end{align}
+The appearance of \(P_{a,2}\) is removed by one-variable Stokes. If
+\(p_a=-x^3+\alpha x^2+\beta x+\gamma\), then
+\begin{equation}\label{eq:prec}
+ P_{a,m+2}=\frac{m}{3z}P_{a,m-1}
+ +\frac{2\alpha}{3}P_{a,m+1}+\frac{\beta}{3}P_{a,m}
+ -\frac{r_a^m e^{zp_a(r_a)}-\ell_a^m e^{zp_a(\ell_a)}}{3z}.
+\end{equation}
+The first term is omitted when \(m=0\). Reducing \(p_a\) and \(xp_a\)
+therefore closes \(P_{a,0},P_{a,1}\) with their endpoint exponentials.
+The quadratic faces obey
+\[
+ Q_a'=\left(c_a-\frac1{2z}\right)Q_a
+       +\frac{e^{z(c_a+1/4)}}{2z}.
+\]
+Thus the ten displayed boundary functions and the four interior functions
+form a closed rational differential system whose only finite pole is
+\(z=0\). In this fourteen-coordinate basis its pole order at zero is
+two; the homogeneous interior block retains the displayed simple pole.
+
+The rational parametrization
+\[
+ x=\ell_a+u,\qquad y=(1-u)(v-\tfrac12),\qquad
+ (u,v)\in[0,1]^2
+\]
+has Jacobian \(1-u\). In particular,
+\begin{equation}\label{eq:init}
+ U_-(0)=\binom{1/2}{-7/12},\qquad
+ U_+(0)=\binom{1/2}{5/12},\qquad
+ \det(U_-(0),U_+(0))=\frac12.
+\end{equation}
+The residue eigenvalues of the interior system are \(-5/6,-7/6\).
+Because neither is a nonnegative integer, the actual forcing and
+holomorphy at zero determine the actual column uniquely: the coefficient
+of order \(m\) is solved with
+\(mI-\operatorname{diag}(-5/6,-7/6)\).
+
+\section{The combined boundary does not absorb the interior group}
+The two sloping-face cubics are
+\[
+ p_-=-x^3+\frac14x^2+\frac{13}4x+\frac1{16},\qquad
+ p_+=-x^3+\frac14x^2+\frac94x+\frac9{16}.
+\]
+After \(x=s+1/12\) they have form \(-s^3+B_as+C_a\), with
+\[
+ B_-=\frac{157}{48},\qquad B_+=\frac{109}{48}.
+\]
+For a depressed cubic \(-s^3+Bs+C\), the squared difference of its two
+critical values is \(16B^3/27\). Here these squared differences are
+\begin{equation}\label{eq:gaps}
+ \frac{3869893}{186624},\qquad
+ \frac{1295029}{186624}.
+\end{equation}
+Neither is \(16\), the squared difference of the interior critical
+values \(-2,2\). Each vertical quadratic has only one critical value.
+
+The phase \(q\) is the established coprime-weight \((3,2)\) example of
+Paper V. Its homogeneous group contains \(\SL_2\). Applying Paper V's
+single-face spectral exclusion to \emph{every} face in the union, using
+\eqref{eq:gaps}, shows that its adjoint module is absent from the tensor
+category of the combined boundary system. Therefore the homogeneous
+group still contains \(\SL_2\) after extension to the actual field
+\(\Kp\). Also
+\[
+ \operatorname{tr}\mathsf A=-2/z,\qquad \det Y=\text{constant}\cdot z^{-2}.
+\]
+The determinant character is already trivial over \(\C(z)\).
+Hence the surviving homogeneous group is exactly \(\SL_2\).
+
+This check uses the union boundary system. Independence proved over a
+smaller, single-triangle boundary field would not justify enlarging that
+field without this verification.
+
+\section{Every nonzero constant combination detects the interior}
+Let \(\Ncal\) be the \(\C(z)\)-linear span of \(1\) and the ten actual
+boundary generators in \eqref{eq:K}. It is a finite-dimensional
+differential subspace. For \(\lambda=(\lambda_-,\lambda_+)\in\C^2\), set
+\[
+ W_\lambda=\lambda_-U_-+\lambda_+U_+.
+\]
+
+\begin{lemma}\label{lem:detect}
+If \(\lambda\ne0\), the zeroth-moment coordinate of \(W_\lambda\)
+does not belong to \(\Ncal\).
+\end{lemma}
+\begin{proof}
+On \(D_-\), put \(u=x+1\). Then
+\[
+ q=-2+3u^2-u^3+y^2.
+\]
+Since \(|u|,|y|\le1/2\), the phase has unique minimum \(-2\) at
+the interior point \((-1,0)\), and \(q\le-7/8<0\) throughout the
+triangle. All points of its boundary have phase strictly greater than
+\(-2\).
+On \(D_+\), put \(u=x-1\); then
+\[
+ q=2-3u^2-u^3+y^2\ge9/8>0.
+\]
+Thus every boundary point in the union has phase greater than \(-2\).
+
+If \(\lambda_-\ne0\), Laplace's local minimum estimate gives
+\[
+ M_{-,0}(-T)\sim\frac{\pi}{\sqrt3\,T}e^{2T}
+ \qquad(T\longrightarrow+\infty).
+\]
+Every genuine boundary integral has exponentially smaller growth, even
+after multiplication by a rational function of \(T\); the adjoined
+constant also has smaller growth. The positive triangle contributes at
+most \(\tfrac12e^{-9T/8}\) in absolute value. The uniquely dominant
+term multiplied by the nonzero complex number \(\lambda_-\) cannot
+cancel. Therefore this combination is not in \(\Ncal\).
+
+If \(\lambda_-=0\), use the saddle \((1,0)\) of \(D_+\), whose value is
+\(2\). It lies strictly inside this triangle and has nonzero Morse
+saddle contribution. The value \(2\) is not a vertex or vertical-face
+critical value, and the exact resultants are
+\[
+ \Res_x(p_--2,p_-')=\frac{16659}{256},\qquad
+ \Res_x(p_+-2,p_+')=\frac{1211}{256}.
+\]
+Thus it is not a critical value of any sloping face either.
+Paper V's actual saddle-density lemma applies to the positive triangle
+with the whole union boundary span and proves
+\(M_{+,0}\notin\Ncal\).
+
+Precisely, the saddle gives a nonzero logarithmic monodromy variation
+equal to a vanishing-cycle period. Paper V's lemma handles rational
+coefficients in \(z\) by clearing denominators, Fourier--Laplace
+injectivity, and the irreducible elliptic monodromy. A bare observation
+that a density has a logarithm would not alone justify that stronger
+rational-span conclusion.
+\end{proof}
+
+Every \(W_\lambda\) solves the same rank-two system with forcing in
+\(\Ncal^2\). The boundary exclusion of the previous section, together
+with Lemma~\ref{lem:detect}, meets all hypotheses of Paper V's actual
+one-column criterion. In particular,
+\begin{equation}\label{eq:noKcomb}
+ \lambda\ne0\quad\Longrightarrow\quad W_\lambda\notin\Kp^2.
+\end{equation}
+One may use just the criterion's preliminary differentially-finite
+argument here: if \(W_\lambda\) lay in the boundary Picard--Vessiot
+field, its nonzero irreducible quotient modulo \(\Ncal\), and hence
+its adjoint, would belong to the boundary tensor category, contradicting
+the verified exclusion.
+
+\section{The new joint-translation step}
+The following lemma isolates the reason this compact example has free
+columns.
+
+\begin{lemma}[No meromorphic homogeneous remainder]\label{lem:local}
+Let \(K\) be a differential field of meromorphic germs at zero, with
+constants \(\C\). Suppose a rank-\(n\) regular-singular system
+\[
+ Y'=(R/z+C(z))Y
+\]
+has \(C(z)\) holomorphic at zero and homogeneous differential Galois
+group containing \(\SL_n\), and \(R\) has no integral eigenvalue.
+Let \(U\) be a matrix of \(r\)
+meromorphic actual inhomogeneous columns with forcing in \(K\).
+If no nonzero constant column combination of \(U\) lies in \(K^n\),
+the joint translation kernel is all \(\Ga^{nr}\).
+\end{lemma}
+\begin{proof}
+Write \(V=\C^n\). The translation kernel \(T\) is an invariant vector
+subspace of \(V\otimes\C^r\), hence
+\(T=V\otimes W\) for a constant subspace \(W\subseteq\C^r\).
+If \(W\) were proper, choose a nonzero column functional \(\lambda\)
+annihilating \(W\). The projected affine group for \(U\lambda\) has
+zero translation kernel. Its homogeneous group is reductive: a group
+between \(\SL_n\) and \(\GL_n\) in characteristic zero has reductive
+identity component. The regular affine cocycle therefore splits:
+\[
+ U\lambda=a+Yc,\qquad a\in K^n,\quad c\in\C^n.
+\]
+Both terms on the left of \(Yc=U\lambda-a\) are meromorphic at zero.
+If this homogeneous solution were nonzero, write
+\[
+ Yc=z^m(v_0+O(z)),\qquad m\in\Z,\quad v_0\ne0.
+\]
+The lowest Laurent coefficient in the differential equation forces
+\((mI-R)v_0=0\), contradicting the residue hypothesis.
+Thus \(c=0\), and \(U\lambda\in K^n\), contrary to the assumption.
+\end{proof}
+
+\begin{remark}[Which field is meromorphic]
+The lemma is applied to the actual boundary field \(\Kp\), generated by
+entire actual periods. Its elements are meromorphic germs at zero.
+It must not be applied indiscriminately to a larger boundary
+Picard--Vessiot field: additional homogeneous solutions in that field
+can have fractional local powers.
+\end{remark}
+
+For \eqref{eq:system}, the residue eigenvalues are \(-5/6,-7/6\), and
+the actual columns are entire. Equation~\eqref{eq:noKcomb} and
+Lemma~\ref{lem:local} give
+\[
+ T=\Ga^4,\qquad G_{\rm affine}=\Ga^4\rtimes\SL_2.
+\]
+Translations make the orbit of the four actual coordinates dense in
+affine four-space over \(\Kp\). This proves the functional assertion
+of Theorem~\ref{thm:main}.
+
+\begin{corollary}[Form of possible compact multicolumn relations]
+For this elliptic connection, assume its \(\SL_2\) group survives
+over an actual meromorphic boundary field. For any finite collection
+of compact entire columns, after constant column operations every
+translation-free column is boundary-valued. Thus the actual relative
+orbit ideal is generated by boundary-affine linear column relations.
+There is no additional nonzero homogeneous square block carrying a
+determinant-only relation.
+\end{corollary}
+\begin{proof}
+Apply the splitting and Laurent argument in Lemma~\ref{lem:local}
+to all functionals annihilating \(W\). The resulting affine linear
+constraints define exactly a translate of \(V\otimes W\), and
+translations fill that affine subspace.
+\end{proof}
+
+\section{The determinant question has a definite answer}
+For a homogeneous fundamental matrix, \(z^2\det Y\) is constant.
+The actual compact columns solve inhomogeneous equations. If
+\(\Delta=\det(U_-,U_+)\), their correct identity is
+\[
+ \frac d{dz}(z^2\Delta)
+ =z^2\{\det(f_-,U_+)+\det(U_-,f_+)\}.
+\]
+Equation~\eqref{eq:init} gives \(\Delta(0)=1/2\); consequently
+\(z^2\Delta\) has a zero of order two at zero and is not constant.
+The full translation result says more: \(\Delta\) is transcendental
+over \(\Kp\), and at every nonzero algebraic scale its value is
+transcendental over the stated boundary-value field.
+Indeed a nonconstant determinant polynomial in four algebraically
+independent variables is transcendental over the base.
+
+Thus the first target of the multicolumn candidate is realized on its
+free-column side. A homogeneous determinant normalization does not
+produce a boundary quantity for these two prescribed compact chains.
+
+\section{The actual character lattice and its short presentation}
+The four endpoint exponentials are rank-one homogeneous blocks, and
+their determinant characters are simply their characters. Put
+\[
+ t=e^{z/8},\qquad
+ (E_1,E_2,E_3,E_4)=(t^{-7},t^{-11},t^{13},t^9).
+\]
+Their joint character lattice is
+\begin{equation}\label{eq:lattice}
+ \Lambda=\{(m_1,m_2,m_3,m_4)\in\Z^4:
+       -7m_1-11m_2+13m_3+9m_4=0\}.
+\end{equation}
+An integral basis is
+\[
+ (1,-1,-1,1),\qquad (0,2,1,1),\qquad (3,0,3,-2).
+\]
+The signed maximal minors of this basis matrix are
+\((7,11,-13,-9)\), the negative weight row. Since that row is
+primitive, this is the full saturated lattice, not a finite-index
+sublattice.
+
+Use formal endpoint coordinates \(a,b,c,d\). Their equations are
+\begin{equation}\label{eq:ordinary}
+ ad-bc=0,\qquad b^2cd-1=0,\qquad a^3c^3-d^2=0.
+\end{equation}
+Here all constants on the character equations are exactly one,
+because the actual endpoint exponentials are normalized to one at
+zero. There is no unspecified period-normalization constant.
+
+\begin{proposition}[No hidden saturation defect]
+For every commutative coefficient ring \(R\), the algebra defined by
+\eqref{eq:ordinary} is \(R[t,t^{-1}]\), with the displayed endpoint
+weights. Its inverse coordinate maps are
+\[
+ t=a^3cd,\qquad t^{-1}=a^2c.
+\]
+\end{proposition}
+\begin{proof}
+The equation \(b^2cd=1\) makes \(b,c,d\) units, and \(ad=bc\)
+then makes \(a\) a unit. Consequently the polynomial quotient is
+already a Laurent quotient. The full lattice basis defines the
+group algebra of \(\Z^4/\Lambda\cong\Z\), giving the stated
+isomorphism. The inverse formulas follow from their weights and
+can also be verified directly from the three equations.
+\end{proof}
+
+The natural defining equations have degrees \(2,4,6\). Introduce
+auxiliary coordinates \(t,s,u,v,w\) and instead impose
+\begin{equation}\label{eq:quadratic}
+ \begin{aligned}
+ ts&=1,&u&=t^2,&v&=u^2,&w&=v^2,\\
+ aw&=t,&d&=tw,&c&=dv,&bc&=u.
+ \end{aligned}
+\end{equation}
+All eight equations have total degree at most two.
+Successive elimination gives
+\[
+ s=t^{-1},\quad u=t^2,\quad v=t^4,\quad w=t^8,\quad
+ a=t^{-7},\quad d=t^9,\quad c=t^{13},\quad b=t^{-11}.
+\]
+Thus the new presentation is \emph{isomorphic}, not merely birational,
+to the original endpoint ring.
+
+The Jacobian with respect to the eight eliminated variables
+\[
+ (s,u,v,w,a,d,c,b)
+\]
+is triangular, with diagonal product
+\begin{equation}\label{eq:jac}
+ t\,w\,c=t^{22}.
+\end{equation}
+It is a unit. At every actual parameter,
+\(t(\xi)=e^{\xi/8}\ne0\), so the auxiliary-coordinate elimination is
+nonsingular and preserves the local ring. The equation \(ts=1\)
+explicitly excludes the unwanted zero-coordinate boundary.
+The presentation is defined over \(\Z\); its Jacobian introduces
+no extra integer prime factors.
+
+\paragraph{Scope of this lattice.}
+Equation~\eqref{eq:lattice} is the full lattice for the four actual
+endpoint blocks. It is not the entire boundary Picard--Vessiot
+character group: the homogeneous cubic face determinants have
+exponential rates \(289/432\) and \(649/432\), and the quadratic
+face homogeneous solutions carry \(z^{-1/2}\). Nor is it a
+determinant relation between the two interior columns; their full
+translation kernel forbids such a relation.
+The exact endpoint isomorphism can be base-changed along the actual
+endpoint-coordinate map to any actual boundary algebra, preserving all additional relations among face
+periods, including \eqref{eq:vertical-relation}. The four interior
+coordinates then form a polynomial extension over that boundary
+algebra.
+
+\section{Arithmetic specialization and the local coefficient ring}
+Every function in the finite boundary-and-interior system is an
+\(E\)-function. Here this can be checked directly. Under the rational
+parametrization above, \(8q\) is an integral polynomial in \(u,v\),
+and the coefficient in the exponential generating series is a rational
+integral of a polynomial over \([0,1]^2\). For \(j=0,1\), common
+denominators through order \(N\) divide
+\[
+ 2\cdot8^N
+ \operatorname{lcm}(1,\ldots,3N+j+2)
+ \operatorname{lcm}(1,\ldots,2N+1).
+\]
+This grows exponentially in \(N\); boundedness on the compact domain
+gives the exponential size bound. The rational closed system proved
+above supplies differential finiteness. The same argument applies
+to face periods and endpoint exponentials.
+
+Let \(K_{\partial,0}\) denote \eqref{eq:K} with \(\C\) replaced by
+\(\Qb\), and put
+\(d=\trdeg_{\Qb(z)}K_{\partial,0}\).
+The functional result gives total transcendence degree \(d+4\) for
+the combined boundary and interior vector. At any \(\xi\in\Qb^\times\),
+the differential system is ordinary. Apply the
+Siegel--Shidlovskii theorem in Beukers' formulation first to the
+boundary vector and then to the combined vector \cite[Theorem 1.1]{Beukers}.
+Their value fields have transcendence degrees \(d\) and \(d+4\)
+over \(\Qb\). Subtracting gives the relative increment four, proving
+the numerical assertion of Theorem~\ref{thm:main}.
+No knowledge of the actual integer \(d\) is required.
+
+For an explicit local model, let
+\[
+ R_\xi=\{g\in K_{\partial,0}:g\text{ is regular at }\xi\}.
+\]
+This is the valuation ring of the order-of-vanishing valuation, with
+uniformizer \(z-\xi\). Its residue field is \(K_{\partial,\xi}\).
+To see the latter assertion, after clearing coefficient denominators
+write \(g=P(z,B)/Q(z,B)\) in the finite boundary coordinates, with
+polynomial numerator and denominator. If numerator and denominator vanish, differentiate
+to the first nonzero denominator derivative. Because the boundary system
+is ordinary at \(\xi\), all these derivatives have values in
+\(K_{\partial,\xi}\); the finite-order quotient limit lies in that
+field. The reverse inclusion is obtained from boundary expressions
+with nonvanishing denominator.
+
+The relative functional period algebra is the flat polynomial algebra
+\[
+ R_\xi[X_{-,0},X_{-,1},X_{+,0},X_{+,1}].
+\]
+The endpoint quadratic presentation is an exact isomorphism after
+base change to \(R_\xi\), with all its designated units nonvanishing
+at specialization. Beukers' lifting theorem
+\cite[Theorem 1.3]{Beukers} also applies to the combined closed
+\(E\)-system, after adjoining \(1\) when necessary. Thus the actual
+ordinary-point lifting required in the candidate's local contraction
+criterion is available. The transcendence-degree argument already
+proves that no new interior relation appears.
+
+At \(z=0\), the actual moments in \eqref{eq:init} are rational. This is
+the singular point of the displayed system and is deliberately excluded
+from the numerical independence assertion.
+
+\section{Exact verification, numerical illustration, and repository status}
+The accompanying script verifies the polynomial Stokes certificates,
+face restrictions, exact critical gaps and resultants, initial
+moments, full lattice minors, inverse toric coordinates, and the
+Jacobian in \eqref{eq:jac}. It constructs the closed rational
+boundary-and-interior system and compares initial Taylor coefficients
+against direct rational polynomial integration. These are exact
+algebraic checks; they do not substitute for the analytic and
+differential-Galois lemmas used in the proof.
+
+For orientation only, quadrature at \(z=1\) gives
+\[
+ \begin{array}{c|rr}
+  &M_{a,0}(1)&M_{a,1}(1)\\ \hline
+  a=-1&0.09684770295628619&-0.11795985966175920\\
+  a=+1&3.12501670943356380&2.66301602415645185
+ \end{array}
+\]
+and
+\(\det(U_-(1),U_+(1))\approx0.62653351736077003\).
+These approximations are not used to establish independence.
+
+\paragraph{Repository snapshot checked.}
+The main-branch source snapshot was
+\href{https://github.com/long-mathematics/exponential-integral-theorem/tree/ba5d54550a98a86608dbab59e312dbf864620abd}{\texttt{ba5d54550a98}}.
+The multicolumn candidate explicitly leaves an actual rank-two,
+two-chain realization open. The archive contains the single-column
+full-translation Laurent argument, which is extended here to the
+joint isotypic kernel. The three open pull requests checked were:
+\begin{itemize}[leftmargin=1.5em]
+\item \href{https://github.com/long-mathematics/exponential-integral-theorem/pull/27}{PR \#27},
+Paper V effective measures, head
+\texttt{718918c80803}.
+It concerns the two amplitudes on one triangle, not two chains.
+\item \href{https://github.com/long-mathematics/exponential-integral-theorem/pull/26}{PR \#26},
+coupled angular monomials, head
+\texttt{6a80cefd6cc53}.
+\item \href{https://github.com/long-mathematics/exponential-integral-theorem/pull/28}{PR \#28},
+exceptional real scales, head
+\texttt{e2bd0a58ec45},
+based on the PR \#26 branch.
+\end{itemize}
+None supplies the actual multichain realization established here.
+Those three existing pull requests were left untouched when this separate
+candidate was prepared for the planned later repository review.
+
+\paragraph{Integration target.}
+The natural addition is a worked example in the existing multicolumn
+candidate, accompanied by the joint local-translation lemma and the
+exact verifier. The result establishes a specific realization and a
+local structural criterion; it does not reinstate the withdrawn
+unrestricted endpoint-complete theorem. The new Cohen--Lenstra work
+motivated the presentation question, but no class-group theorem is an
+input to this proof.
+
+\begin{thebibliography}{9}
+\bibitem{V}
+C. D. Long and A.-A. Le Blanc,
+\emph{Relative Exponential Periods on Polynomial Chains:
+Algebraic Independence over Fixed Boundary Fields}, EIT Paper V.
+The polynomial representative boundary system, actual one-column
+criterion, homogeneous special-linear group theorem, face spectral
+exclusion, and saddle lemma are the inherited inputs.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/ba5d54550a98a86608dbab59e312dbf864620abd/papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex}{Pinned source}.
+\bibitem{Multi}
+C. D. Long and A.-A. Le Blanc,
+\emph{Multicolumn Exponential Periods: Conditional Comparison and
+Geometric Realization}, candidate research draft, October 2026.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/ba5d54550a98a86608dbab59e312dbf864620abd/notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex}{Pinned source}.
+\bibitem{Archive}
+C. D. Long and A.-A. Le Blanc, archived pre-single-chain Paper V,
+October 6, 2026. Full actual translation kernel and affine matrix
+reduction.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/ba5d54550a98a86608dbab59e312dbf864620abd/notes/archives/2026-10-06-paper-v-before-single-chain/polynomial-flag-exponential-periods.tex}{Pinned source}.
+\bibitem{Beukers}
+F. Beukers, \emph{A refined version of the Siegel--Shidlovskii theorem},
+Annals of Mathematics \textbf{163} (2006), 369--379.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}{Published paper}.
+\end{thebibliography}
+\end{document}

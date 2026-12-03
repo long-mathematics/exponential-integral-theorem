@@ -2,6 +2,20 @@
 
 This page is the single entry point for the repository's revision history, mathematical audit records, repair notes, and current review boundaries. The root [README](../README.md) describes the papers as they stand now; this page explains how that state was reached.
 
+## December 3 two-chain research candidate
+
+The [dated preparation record](provenance/two-chain-presentations-2026-12-03.md)
+and [candidate package](candidates/2026-12-03-two-chain-presentations/README.md)
+record an actual rank-two, two-chain comparison, its endpoint character
+presentation, a weighted local calculation, and conditional general
+multichain consequences. The fixed example has four independent interior
+coordinates over the specified union boundary field, including numerical
+specialization at every nonzero algebraic scale. These are candidate proofs
+for review before canonical integration. The existing manuscripts and the
+historical audit verdicts retain their stated scope; general chain detection,
+boundary-group survival, and arithmetic descent questions are distinguished
+in the new notes.
+
 ## November 30 submission revision
 
 The [dated audit](provenance/papers-iv-vi-submission-audit-2026-11-30.md) reviews IV–VI and current arXiv/Hexagon overlap. IV adds a finite presentation for arbitrary Gamma subpackets; V adds an attributed quantitative E-function corollary; VI adds a first radial correction, positive integer Gamma weights, and eventual nonvanishing for its complex-parameter families. The latter strengthens the October infinite-nonvanishing conclusion.
