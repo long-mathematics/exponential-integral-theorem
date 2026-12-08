@@ -17,6 +17,12 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 
 The PDF and LaTeX links point to repository snapshots. The [December 8 source audit](notes/provenance/hexagon-source-audit-2026-12-08.md) compares the six public versions and their accompanying files with this repository. The [December 3 register](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions.
 
+## December 8 research note
+
+[Exponential twists of compact periods](notes/candidates/2026-12-08-exponential-twists/README.md) deduces from Paper I that every logarithm of a normalized interval integral is transcendental at each nonzero algebraic scale. The phase is a nonconstant algebraic polynomial and the amplitude is constant.
+
+For Paper V’s two polygons, the note proves that the twelve moments remain algebraically independent over the boundary field enlarged by all exponentials of algebraic numbers at each nonzero algebraic scale. With the five nonconstant vertex exponentials included as variables, the first relation has total degree **86** and is unique up to scalar in that degree. The [exact verifier](scripts/check_exponential_twists.py) and [second enumeration](tests/test_exponential_twists.py) check the degree threshold. These deductions are separate from the six preprints.
+
 ## Paper guide
 
 Papers I–III progress from transcendence of individual polynomial exponential integrals to linear and polynomial Kontsevich–Zagier completeness on the affine line. Paper IV treats functional relations over a varying algebraic base. Paper V separates linear comparison modulo fixed boundary spans from algebraic independence over fixed boundary fields, with rank-two, rank-three, and rank-six applications. Paper VI uses controlled simplex exponential periods to prove eventual factorial-moment nonvanishing for explicit flat and nonflat families in every dimension. Full statements, hypotheses, and references are in the linked manuscripts.
