@@ -6,6 +6,10 @@ This page is the single entry point for the repository's revision history, mathe
 
 All six numbered manuscripts are public. The [December 8 source audit](provenance/hexagon-source-audit-2026-12-08.md) confirms that Paper V v3 is public and compares all six current deposits with the repository. The [December 3 register](provenance/hexagon-publications-2026-12-03.md) records the earlier versions and publication decision.
 
+## December 8 exponential twists
+
+The [research note](candidates/2026-12-08-exponential-twists/README.md) uses phase shifts in Papers I–II and the full translation group in Paper V. It records a logarithm criterion, an enlarged field of coefficients for the two-polygon theorem, and the first relation after adjoining the five nonconstant vertex coordinates. The polynomial estimates use rational scales. [Exact degree check](../scripts/check_exponential_twists.py) · [Independent elimination](../tests/test_exponential_twists.py)
+
 ## December 3 two-chain research candidate
 
 The [dated preparation record](provenance/two-chain-presentations-2026-12-03.md)
