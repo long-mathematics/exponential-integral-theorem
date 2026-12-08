@@ -4,7 +4,7 @@ This page is the single entry point for the repository's revision history, mathe
 
 ## Hexagon publications
 
-All six numbered manuscripts are public. The [version and source register](provenance/hexagon-publications-2026-12-03.md) identifies each published version, its corresponding repository source, and the December 3 publication decision.
+All six numbered manuscripts are public. The [December 8 source audit](provenance/hexagon-source-audit-2026-12-08.md) confirms that Paper V v3 is public and compares all six current deposits with the repository. The [December 3 register](provenance/hexagon-publications-2026-12-03.md) records the earlier versions and publication decision.
 
 ## December 3 two-chain research candidate
 
