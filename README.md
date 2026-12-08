@@ -12,10 +12,10 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 | II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) | [2611.00737v1](https://hexagonmath.org/2611.00737v1) |
 | III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) | [2611.00738v1](https://hexagonmath.org/2611.00738v1) |
 | IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) | [2612.00056v1](https://hexagonmath.org/2612.00056v1) |
-| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) | [v2 published](https://hexagonmath.org/2612.00057v2) · [v3 submitted](notes/provenance/hexagon-publications-2026-12-03.md#paper-v-revision-of-december-3) |
+| V | Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields | [Read PDF](output/pdf/polynomial-flag-exponential-periods.pdf) | [Source](papers/05-polynomial-flags/polynomial-flag-exponential-periods.tex) | [2612.00057v3](https://hexagonmath.org/2612.00057v3) |
 | VI | Exponential Periods and Factorial Moments | [Read PDF](output/pdf/exponential-factorial-moments.pdf) | [Source](papers/06-exponential-factorial-moments/exponential-factorial-moments.tex) | [2612.00058v3](https://hexagonmath.org/2612.00058v3) |
 
-The PDF and LaTeX links point to repository snapshots. The [publication record](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions and the source comparison for each deposit.
+The PDF and LaTeX links point to repository snapshots. The [December 8 source audit](notes/provenance/hexagon-source-audit-2026-12-08.md) compares the six public versions and their accompanying files with this repository. The [December 3 register](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions.
 
 ## Paper guide
 
