@@ -1,0 +1,5 @@
+# Paper V integration package, October 6
+
+The [original distribution](paper-v-checked-integration-2026-10-06.zip) contains the 21-page integrated Paper V, the 12-page standalone successor, their TeX sources, the checked repository snapshot and the original verification logs. Its SHA-256 is `677fa9b8e69782df2a0fba3678fc44d5f6a45fa56a5f61df5d0aab1aabb833bb`. [PR 21](https://github.com/long-mathematics/exponential-integral-theorem/pull/21) integrated the single-chain case. [PR 22](https://github.com/long-mathematics/exponential-integral-theorem/pull/22) made the later phase-density and citation revisions.
+
+Run `python3 verify_release.py` in this directory. It checks the distribution digest and all files listed in its original verification manifest. The historical runner passed 15 tests, built nine documents and passed its content checks. The original final status records the runner's separate publication failure and the local structural-companion cross-reference differences. The repository's current Paper V is under `papers/`.
