@@ -8,3 +8,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Frobenius spectral rigidity and a second barycentric certificate](frobenius-spectral-certificate/) gives a positive-characteristic proof, a polynomial-matrix check, and the conditional period and factorial applications.
 
 - [October 6 Paper V integration distribution](paper-v-integration-release/) with both manuscripts and the original verification log manifest.
+
+- [Solvable exponential variation and product-phase cube periods](solvable-variation-and-cubes/) preserves the October extensions of Papers III and IV and checks their explicit identities.
