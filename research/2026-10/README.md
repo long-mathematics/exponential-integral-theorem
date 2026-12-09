@@ -1,0 +1,6 @@
+# October 2026 research
+
+Recovered research sources and associated verification programs. Each entry links to its working notes or original package.
+
+- [EIT V, a proposed VI, and the simplex program](eit_v_vi_audit_bundle/) — replayed `verify_extensions.py`.
+- [Single-chain freeze and independent audit](single-chain-frozen-audit-2026-10-06/) — replayed `check_generic_example_audited.py`, `check_formal_exact.py`.

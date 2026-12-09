@@ -1,0 +1,108 @@
+{
+  "python": "3.13.5",
+  "sympy": "1.14.0",
+  "scope": "Finite exact algebra only; not a proof certificate for analytic claims.",
+  "weaker_root_separation_example": {
+    "p": "x**5 - 5*x**4/4 - 35*x**3/3 + 5*x**2/2 + 30*x",
+    "critical_values": [
+      "-26/3",
+      "-217/12",
+      "247/12",
+      "-243/4"
+    ],
+    "distinct_ordered_differences": 12,
+    "Q_fails": "Four rational critical values have three rationally dependent differences."
+  },
+  "noncoprime_rank_three": {
+    "phase": "x**4 + x + y**2",
+    "A0": "Matrix([[0, 3/4, 0], [0, 0, 3/4], [-3/16, 0, 0]])",
+    "residue": "Matrix([[-3/4, 0, 0], [0, -1, 0], [0, 0, -5/4]])",
+    "critical_polynomial": "c**3 + 27/256",
+    "formal_residue_each_eigenline": "-1",
+    "literal_stokes_certificates": [
+      {
+        "amplitude": "1",
+        "P": "x/(4*z)",
+        "Q": "y/(2*z)"
+      },
+      {
+        "amplitude": "x",
+        "P": "x**2/(4*z)",
+        "Q": "x*y/(2*z)"
+      },
+      {
+        "amplitude": "x**2",
+        "P": "x**3/(4*z) + 3/(16*z)",
+        "Q": "x**2*y/(2*z)"
+      }
+    ]
+  },
+  "noncoprime_boundary_separation": {
+    "triangle": [
+      [
+        "-1",
+        "-1"
+      ],
+      [
+        "0",
+        "-1/2"
+      ],
+      [
+        "-1/2",
+        "1"
+      ]
+    ],
+    "interior_difference_square_sum": 0,
+    "quartic_difference_square_sum": "aa*(aa**3 - 27*bb**2)/4",
+    "edges": [
+      {
+        "slope": "1/2",
+        "intercept": "-1/2",
+        "sum_squared_ordered_differences": "-431/1024"
+      },
+      {
+        "slope": "-3",
+        "intercept": "-1/2",
+        "sum_squared_ordered_differences": "2673/4"
+      },
+      {
+        "slope": "4",
+        "intercept": "3",
+        "sum_squared_ordered_differences": "-51116"
+      }
+    ],
+    "interpretation": "Each edge has at most six ordered critical differences; containing all six distinct interior differences would force equality and the same square sum, impossible."
+  },
+  "elliptic_mod5": {
+    "matrix": "Matrix([[h - 1, 2*h**2 + 2], [2, -h - 1]])",
+    "determinant_mod5": 2,
+    "initial_vectors_checked": 5,
+    "direct_reduction_used": true
+  },
+  "elliptic_finite_coprimality": {
+    "range": [
+      0,
+      100
+    ],
+    "number_of_gcds": 101,
+    "all_gcd_degrees_zero": true,
+    "direct_reduction_comparison_range": [
+      0,
+      12
+    ],
+    "maximum_polynomial_degree": 50
+  },
+  "rank_six_recorded_matrix": {
+    "determinant_mod5": 1,
+    "scope": "Determinant of recorded matrix only; its six-variable normal-form construction is not retested here."
+  },
+  "positive_amplitude_counterexample": {
+    "amplitude": "25*t**4 - 50*t**3 + 37*t**2 - 12*t + 2",
+    "positive_form": "25*((t - 1/2)**2 - 1/100)**2 + 14/25",
+    "integral_against_exp_5it": "0 (checked exact primitive with zero endpoints)"
+  },
+  "simplex_affine_jacobians": {
+    "elliptic": 2,
+    "odd_a_absolute": 4
+  }
+}

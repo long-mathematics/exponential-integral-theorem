@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-06",
+  "source_attachment": "file_000000001a848230863eb63b4de336af",
+  "source_git_blob": "2ada1c0e48c01a925ad5f1795feff144753ba700",
+  "repository_serialization_git_blob": "a7e998233ab4f096cb9bd5f40d641e07ca0dfddf",
+  "repository_head": "2a465261c4c149db3d88181023f4b3d48d4ef53e",
+  "canonical_main": "d5ae8f9081c7bc34d1622316bd8463482f244395",
+  "files": {
+    "README.md": "49b2d1aa55e60c39b73b42a5e72902cd3d22c482045a2a65a662974fa2e8e3e8",
+    "audit.md": "ba03cf8b963908d9e7f603148e7d97e334d5e7d0836de164fe57d6bd992ceef3",
+    "check_formal_exact.log": "95e2366ed91f36a42daa3e2b14c7841fad29ce417da5e4790e6d15fb871e8481",
+    "check_formal_exact.py": "76578bc5987e3dac967964d5b6c0276d5c7b16c02908911179192e893338252b",
+    "check_generic_example.log": "918c7c3d1bf4260e3f4def2cc47357cff0d7532471bd12953d1c892ead8f0b54",
+    "check_generic_example_audited.py": "51bec22f0a2f3d4ccbef31d1bf942cf2c170c7d60407f5e3821e3ccdb1f6458e",
+    "freeze-manifest.json": "ae6db44a4450f022ffcd45654053a7fb77a6b1ed5a48f050110fa1b6f61de17b",
+    "generic-single-chain-theorem.pdf": "44e02ae1da693e8b22fe79f1b7960e5d0c1f2920721c06b29962693971632e62",
+    "generic-single-chain-theorem.tex": "3e0f4f801cee6aec7dce897f44efb76ce08a8a10bc5eebcc6a9235a08314b150",
+    "proof-clarifications.pdf": "4a1fcd427913b5ebc6b0a06d1cf49c2e419dd1b4ac4dbb891c7983de1b8e5a8f",
+    "proof-clarifications.tex": "2913596bb0b3d2309b78ab4f15f1ec53c4a4efda6da463e57b5330de9fa337a4",
+    "scope-addendum.md": "77a6569fad619132fd2364f8c03ccb48bb44ae177546acea169fd5dbd3bb0fa2"
+  }
+}
