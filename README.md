@@ -184,3 +184,5 @@ See the [contribution and PDF-update workflow](CONTRIBUTING.md). Mathematical ch
 [MIT License](LICENSE).
 
 [December 7 research-impact note on EIT, zeta and Rohrlich–Lang](notes/2026-12-07-zeta-rohrlich-lang-impact.md). The note preserves the hypotheses of the external announcements.
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
