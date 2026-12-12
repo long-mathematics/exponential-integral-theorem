@@ -91,6 +91,20 @@
       "pdf": "output/pdf/eit_two_chain_presentation.pdf",
       "pdf_sha256": "1a872dcffdd3589f2dc1917aded98fcb94a901ca444e7e2532969599f9732a04",
       "pages": 10
+    },
+    {
+      "source": "notes/candidates/2026-12-12-two-level-relations/all-exponent-remainders.tex",
+      "source_sha256": "1a198e201e86e777cfeba2bcb127a14cd4b863690e5bc992e1e6bc6a940e16e0",
+      "pdf": "output/pdf/all-exponent-remainders.pdf",
+      "pdf_sha256": "c8ead714da75b0e59678ac4c8070edcf544671b72985582ca49ec47e0067b1a6",
+      "pages": 6
+    },
+    {
+      "source": "notes/candidates/2026-12-12-two-level-relations/quadratic-boundary-relations.tex",
+      "source_sha256": "2b3724f39ad41f0970fa4680d13f4005d670662835ea883d0f301a78cb7ad197",
+      "pdf": "output/pdf/quadratic-boundary-relations.pdf",
+      "pdf_sha256": "6b78cf06f81da625671e26516a764f426254831da9444a266d90a935472d5031",
+      "pages": 12
     }
   ]
 }

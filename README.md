@@ -17,6 +17,13 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 
 The PDF and LaTeX links point to repository snapshots. The [December 8 source audit](notes/provenance/hexagon-source-audit-2026-12-08.md) compares the six public versions and their accompanying files with this repository. The [December 3 register](notes/provenance/hexagon-publications-2026-12-03.md) lists earlier versions.
 
+## December 12 candidate notes
+
+Two [unnumbered drafts and a review guide](notes/candidates/2026-12-12-two-level-relations/README.md) propose extensions of Papers V and VI. The six numbered preprints are unchanged.
+
+* [All-exponent remainders](output/pdf/all-exponent-remainders.pdf) gives a proof that Paper VI’s elliptic exceptional set $E_k$ is empty for every $k\ge 0$. A separate argument removes the restriction on odd degree. The two constructions give quartic families with eventually nonzero factorial moments in every dimension $n\ge 3$ at every complex scale. The normalized limits are transcendental at nonzero algebraic scales.
+* [Quadratic boundary relations](output/pdf/quadratic-boundary-relations.pdf) treats complete systems of moments for coprime weighted plane phases. Over the Laurent ring of endpoint exponentials, the proposed generators are linear in the interior moments and at most quadratic in the boundary moments. Applications give joint algebraic independence at all positive rational scales on a fixed triangle and on infinitely many nested triangles at a fixed nonzero algebraic scale.
+
 ## December 8 research note
 
 [Exponential twists of compact periods](notes/candidates/2026-12-08-exponential-twists/README.md) deduces from Paper I that every logarithm of a normalized interval integral is transcendental at each nonzero algebraic scale. The phase is a nonconstant algebraic polynomial and the amplitude is constant.
@@ -109,7 +116,7 @@ The simplex has coordinate volume $1/(n-1)!$. A nonzero limit proves that every 
 
 The November revision computes the first correction with an $O(m^{-2})$ remainder. A nonzero first correction proves eventual nonvanishing even when the leading period vanishes; an explicit complex quadratic example exhibits this. Replication of variables extends the limit and correction to positive integer Gamma weights.
 
-**Explicit families.** An odd-degree weighted planar family works at every nonzero algebraic scale in every dimension, with degree increasing with dimension. A second elliptic construction gives degree-four flat-top families in every dimension. For it, a characteristic-five twisted-remainder argument proves an all-exponent nonexactness theorem whenever $v(\xi)\le0$ at some place above five; the same choice $\xi=101i$ works in every dimension. Exact polynomial gcd checks remove all algebraic parameter exceptions for dimensions $3\le n\le103$. This finite range is not extrapolated to all exponents.
+**Explicit families.** An odd-degree weighted planar family works at every nonzero algebraic scale in every dimension, with degree increasing with dimension. A second elliptic construction gives degree-four flat-top families in every dimension. For it, a characteristic-five twisted-remainder argument proves an all-exponent nonexactness theorem whenever $v(\xi)\le0$ at some place above five; the same choice $\xi=101i$ works in every dimension. Exact polynomial gcd checks remove all algebraic parameter exceptions for dimensions $3\le n\le103$. The separate [December 12 draft](output/pdf/all-exponent-remainders.pdf) addresses all exponents by a different argument at the prime 2.
 
 A block-radial theorem supplies nonflat families with arbitrarily many active angular blocks. For a coupling $\prod_j u_j^{a_j}$ with positive integer powers, the cube period is transcendental at each nonzero algebraic scale. The manuscript gives an exact test for linear relations across distinct algebraic scales and for algebraic values with polynomial markers and rational weights. This extends the squarefree product and marked integrals in [van Rijn’s working note](https://github.com/royvanrijn/jacobian-research/blob/7a7cac7f729f8b9fab4c98101a037ace62bd0c66/research/factorial/image-rigidity/COUPLED_BLOCK_PERIODS.tex).
 
@@ -139,10 +146,12 @@ These unnumbered drafts separate proved reductions and worked examples from rese
 | Candidate | Scope and status | PDF | LaTeX |
 | --- | --- | --- | --- |
 | Simplex Exponential Periods: Reductions and Open Comparison Problems | E-function and conjugate-real reductions, fixed-phase exceptional sets, a positive-amplitude obstruction, and the still-open unrestricted simplex/visibility program | [Read PDF](output/pdf/simplex-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex) |
-| Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Orbit and local-contraction results. The December note below realizes the rank-two example. General geometric and numerical hypotheses remain open. | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
+| Multicolumn Exponential Periods: Conditional Comparison and Geometric Realization | Orbit and local-contraction results. The December 3 note below realizes the rank-two example. General geometric and numerical hypotheses remain open. | [Read PDF](output/pdf/multicolumn-exponential-periods.pdf) | [Source](notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex) |
 | A Concrete Rank-Two, Two-Chain EIT Comparison | December 3 research candidate: four actual compact-chain moments over the union boundary field; exact endpoint presentation; [proof extensions, certificates, and review notes](notes/candidates/2026-12-03-two-chain-presentations/README.md) | [Read PDF](output/pdf/eit_two_chain_presentation.pdf) | [Source](notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex) |
+| All-Exponent Remainders and Factorial Moments | December 12 draft on elliptic coprimality, fixed odd degree and eventual nonvanishing. | [Read PDF](output/pdf/all-exponent-remainders.pdf) | [Source](notes/candidates/2026-12-12-two-level-relations/all-exponent-remainders.tex) |
+| Quadratic Boundary Relations for Polynomial Chains | December 12 draft on relative presentations and joint independence. [Review priorities and checks for both drafts](notes/candidates/2026-12-12-two-level-relations/README.md) | [Read PDF](output/pdf/quadratic-boundary-relations.pdf) | [Source](notes/candidates/2026-12-12-two-level-relations/quadratic-boundary-relations.tex) |
 
-The December example gives four independent moments over the combined boundary field of two prescribed triangles. Paper V develops the joint-translation argument and resolves the proposed rank-six example. [Two-polygon proof checks](notes/provenance/paper-v-two-polygons-2026-12-03.md)
+The December 3 example gives four independent moments over the combined boundary field of two prescribed triangles. Paper V develops the joint-translation argument and resolves the proposed rank-six example. [Two-polygon proof checks](notes/provenance/paper-v-two-polygons-2026-12-03.md)
 
 ## Build and check
 
@@ -155,12 +164,12 @@ sudo apt-get install latexmk texlive-latex-extra texlive-fonts-recommended texli
 From the repository root:
 
 ```sh
-make pdf    # compile all 13 managed documents; refresh PDFs and manifest
+make pdf    # compile all 15 managed documents; refresh PDFs and manifest
 make check  # verify hashes, rebuild, compare PDF text, and check README links
 make test   # build regressions and exact comparison/factorial certificates
 ```
 
-Each managed manuscript has an embedded bibliography. The two-chain note also uses the figure stored alongside its source. The build explicitly selects the three current candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
+Each managed manuscript has an embedded bibliography. The two-chain note also uses the figure stored alongside its source. The build explicitly selects the five current candidate drafts; it does not recursively compile historical archives or frozen candidates. PDFs live in `output/pdf/`; intermediate files stay in ignored `.build/`. The [manifest](output/pdf/manifest.json) records each source hash, PDF hash, and page count.
 
 The [LaTeX workflow](.github/workflows/latex.yml) runs on pull requests and pushes to `main`. It checks committed snapshots without writing back to the repository and uploads fresh PDFs and logs for inspection.
 
@@ -171,9 +180,10 @@ python3 scripts/paper_v_certificate.py 'x**4 + 2*x*y**2 + 1/3'
 python3 scripts/check_paper_v.py  # optional broader exact elliptic suite
 python3 scripts/check_single_chain.py  # rank-six and formal certificates
 python3 scripts/check_comparison_factorial.py --max-k 100
+python3 notes/candidates/2026-12-12-two-level-relations/verify.py
 ```
 
-The elliptic certificate routine uses only the Python standard library. The rank-six, formal-recursion, rank-three, characteristic-five, and finite coprimality suites require SymPy; `make test` runs all of them. The new checker also verifies simplex normalization and the positive-amplitude counterexample. The broader script writes its results under `.build/`. Neither finite checks nor a successful build constitute a formal proof certificate.
+The elliptic certificate routine uses only the Python standard library. The rank-six, formal-recursion, rank-three, characteristic-five, and finite coprimality suites require SymPy; `make test` runs all of them. `check_comparison_factorial.py` also verifies simplex normalization and the positive-amplitude counterexample. The December 12 verifier uses SymPy and runs as part of `make test`. The broader script writes its results under `.build/`. Neither finite checks nor a successful build constitute a formal proof certificate.
 
 ## Contributing
 

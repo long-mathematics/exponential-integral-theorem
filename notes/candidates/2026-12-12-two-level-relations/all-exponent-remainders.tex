@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174F62}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={All-Exponent Remainders and Factorial Moments},
+ pdfauthor={Christopher D. Long; Antoine-Auguste Le Blanc},
+ pdfsubject={Exponential Integral Theorem, unreviewed research draft for the series authors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Exponential Integral Theorem}}
+\fancyhead[R]{\small\color{ink}All-exponent remainders}
+\fancyfoot[L]{\small\color{ink}Research draft for review \enspace/\enspace December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kbar}{\overline{\Q}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\gitref}{\href{https://github.com/long-mathematics/exponential-integral-theorem/tree/f2892f550e5d10e62f5932f8bf2afc7967a24778}{repository snapshot \texttt{f2892f5}}}
+\title{All-Exponent Remainders and Factorial Moments}
+\author{Christopher D. Long \and Antoine-Auguste Le Blanc\thanks{Le Blanc cryptographic author identifier \texttt{b6048125\allowbreak{}30b3535b\allowbreak{}23d6dbb0\allowbreak{}f5abe32d\allowbreak{}1ed1a9de\allowbreak{}35fb4f7d\allowbreak{}04d62cff\allowbreak{}08ea19c8}.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\texttt{galizur@gmail.com}
+\end{center}
+\begin{center}\small\color{ink}
+\textbf{Unnumbered research draft for review.}\\
+Codex prepared this draft for the series authors. Their approval is pending.
+\end{center}
+
+\begin{abstract}
+The two elliptic remainder polynomials in Paper VI are coprime for every
+exponent. The proof combines a binary valuation estimate for a formal
+Airy equation with a change of coordinates to two consecutive Hermite
+polynomials. A separate interlacing argument removes the degree growth
+in the odd-degree construction. Both factorial families therefore work
+in every dimension $n\ge3$ at every complex scale, including in degree
+four. The period conclusions use the comparison theorems of Paper V.
+\end{abstract}
+
+\section{The two conclusions}
+For $q=Y^2-X^3+3X$ and $\ell=(1-2X-2Y)/4$, take the additive quotient by
+the images of $h\partial_X+3(1-X^2)$ and $h\partial_Y+2Y$. Write
+\[
+ [\ell^k]=a_k(h)+b_k(h)X,\qquad
+ E_k=\{\xi\in\kbar^\times:a_k(1/\xi)=b_k(1/\xi)=0\}.
+\]
+\begin{theorem}\label{thm:main}
+For every $k\ge0$, $\gcd_{\Q[h]}(a_k,b_k)=1$. Thus $E_k=\varnothing$.
+\end{theorem}
+The previous calculation in \cite[\S7]{VI} stopped at $k=100$. The proof
+below works at the prime 2 even for parameters that fail the test at 5.
+
+For the second conclusion, set $S=\sum_{i=1}^n x_i$, $\sigma=\sum_{i=3}^n x_i$
+and $\LL_n(x_1^{e_1}\cdots x_n^{e_n})=\prod_i e_i!$. Choose either row
+\begin{align*}
+ H_{\mathrm{ell}}&=S(x_1+2x_2-S)^2-(x_1-S/2)^3+3S^2(x_1-S/2),\\
+ H_{\mathrm{odd},a}&=(2\sigma)^a-2a\sigma S^{a-1}+(x_2-x_1)^2S^{a-2}
+ \quad(a\ge3\text{ odd}).
+\end{align*}
+Thus $a=3$ in the second row gives another cubic choice.
+\begin{theorem}\label{thm:factorial}
+For either form $H$ of degree $d$, take $n\ge3$, $D\ge d+1$,
+$\xi\in\C$, and any $R\in\C[x_1,\ldots,x_n]$ of degree at most $D-2$. Then
+\[
+ f=S^D+D\xi S^{D-1-d}H+R
+ \quad\Longrightarrow\quad
+ \LL_n(f^m)\ne0\quad\text{for all sufficiently large }m.
+\]
+For $\xi\in\kbar^\times$ the limit of $\LL_n(f^m)/\Gamma(Dm+n)$ is transcendental.
+\end{theorem}
+
+\section{A binary estimate for the cubic part}
+
+Let $v_2(2)=1$ and let $\Z_{(2)}$ denote the rationals with odd denominator.
+We need integrality of \emph{ordinary} Taylor coefficients.
+\begin{lemma}\label{lem:airy}
+The solution of
+\[
+ g''=4(A+Bs)g,\qquad g(0)=g_0,\quad g'(0)=g_1
+\]
+has coefficients in $\Z_{(2)}[A,B]g_0+\Z_{(2)}[A,B]g_1$.
+Its coefficients in degrees two and three belong to twice this module.
+\end{lemma}
+\begin{proof}
+Start with $y''=4Bw\,y$. Its solutions with initial data $(1,0),(0,1)$
+are
+\[
+ y_\epsilon(w)=\sum_{m\ge0}
+ \frac{(4B)^m w^{3m+\epsilon}}{\prod_{j=1}^m (3j+\epsilon)(3j+\epsilon-1)}
+ \qquad(\epsilon=0,1).
+\]
+For either sign we claim
+\begin{equation}\label{eq:binary}
+ v_2\left(m!\prod_{j=1}^m(3j\pm1)\right)\le2m .
+\end{equation}
+For $e\ge1$, let $b_e\in[1,2^e-1]$ solve $3b_e\pm1\equiv0\bmod 2^e$.
+The count of $1\le j\le m$ in this residue class equals
+$\lfloor m/2^e\rfloor+\mathbf1_{\{m\bmod 2^e\ge b_e\}}$.
+Writing $s_2(m)$ for binary digit sum, the valuation is therefore
+\[
+ 2m-2s_2(m)+\#\{e\ge1:m\bmod 2^e\ge b_e\}.
+\]
+Each counted $e$ has a one in position $e-1$ or $e-2$ of $m$, numbering
+from zero. Indeed $b_1=1$, and for $e\ge2$ we have $b_e\ge(2^e-1)/3
+\ge2^{e-2}$. Each one accounts for at most two indices. This proves
+\eqref{eq:binary} and the claimed integrality for $y_0,y_1$.
+
+For the constant term $A$, translate by a \emph{formal} indeterminate $v$.
+The Wronskian of the pair is one. Thus
+\[
+ \begin{pmatrix}y_0(v+s)&y_1(v+s)\\y'_0(v+s)&y'_1(v+s)\end{pmatrix}
+ \begin{pmatrix}y_0(v)&y_1(v)\\y'_0(v)&y'_1(v)\end{pmatrix}^{-1}
+\]
+has integral coefficients at 2 and initial matrix $I$. Its first row
+solves the desired equation with $A=Bv$. The Taylor recursion gives
+polynomials in $A,B$ over $\Q$, and distinct monomials $A^iB^j$ map to
+distinct monomials $v^iB^{i+j}$. Hence integrality descends before
+specialization. No convergence at a 2-adic unit is required. Finally the
+two coefficients in question are $2Ag_0$ and
+$2(Ag_1+Bg_0)/3$.
+\end{proof}
+
+\section{The simultaneous-root obstruction}
+
+Here is a version allowing variation of the phase and the amplitude. Work
+over a number field, fix a place over 2 and use its valuation ring.
+Take
+\[
+ q=\beta Y^2-\alpha X^3+3\alpha\rho X,\qquad L=1+bX+cY,\qquad
+ \alpha\beta bc\ne0.
+\]
+Write $[\,\cdot\,]$ for reduction by $h\partial_i+q_i$ in the basis $1,bX$.
+The two variables reduce separately, so the normal form of
+$P(X)Q(Y)$ is the $X$ remainder times the scalar $Y$ remainder. This
+tensor identity does not require an algebra structure on the quotient.
+
+\begin{theorem}\label{thm:general}
+If $A=b^2\rho/4$ and $B=b^3\beta/(6\alpha c^2)$ are integral at the chosen
+place, the two coordinates of $[L^k]$ are relatively prime for every $k\ge0$.
+\end{theorem}
+\begin{proof}
+Use $u=c^2h/(2\beta)$ as parameter. With $W_j=[L^j]$, reduction gives
+\[
+ \sum_{j\ge0}W_j\frac{s^j}{j!}
+  =e^{s-us^2/2}g(s),\qquad
+ g(s)=[e^{bsX}],\quad g''=4(A+Bu s)g,\quad g(0)=e_0,\quad g'(0)=e_1,
+\]
+where $e_0,e_1$ are the coordinate vectors. Indeed, reduction of
+$(h\partial_X+q_X)e^{bsX}$ gives
+$[X^2e^{bsX}]=(\rho+hbs/(3\alpha))g$.
+The $Y$ equation gives $[e^{csY}]=e^{-us^2/2}$.
+
+Differentiating twice and comparing coefficients gives
+\begin{align*}
+ W_{j+2}={}&2W_{j+1}+(4A-1-(2j+1)u)W_j\\
+ &+(4B+2)juW_{j-1}-j(j-1)u^2W_{j-2},
+\end{align*}
+with negative indices omitted. Starting at $W_0=e_0$, $W_1=e_0+e_1$, this
+shows integrality and $\deg_u W_j\le\lfloor j/2\rfloor$. In the residue field
+\[
+ \overline W_{2m}=(1+u)^m e_0,\qquad
+ \overline W_{2m+1}=(1+u)^m(e_0+e_1).
+\]
+For $k=0,1$ we are done. Any simultaneous root for $k\ge2$ is algebraic.
+Extend the chosen place to its field. The first coordinate has unit leading
+coefficient, so the root is integral and reduces to $1$.
+
+At this hypothetical root let $H_i=i![s^i]\exp(s-us^2/2)$, so
+$H_0=H_1=1$ and $H_{i+1}=H_i-iuH_{i-1}$. Put
+$C_j=k!H_{k-j}/(k-j)!$ for $0\le j\le k$. Then
+\begin{equation}\label{eq:back}
+ W_k=\sum_{j=0}^k [s^j]g(s)\, C_j,\qquad
+ C_j=\frac{C_{j-1}-(k-j+2)C_{j-2}}{u}\quad(2\le j\le k).
+\end{equation}
+Regard the second formula as defining linear forms in two
+\emph{independent} inputs $C_0,C_1$. All coefficients are integral. Modulo
+the maximal ideal their values are as follows, up to the available index.
+\[
+\begin{array}{c|cccc}
+ &C_2&C_3&C_4&C_5\\ \hline
+ k\text{ even}&C_1&0&0&0\\
+ k\text{ odd}&C_1+C_0&C_1+C_0&0&0
+\end{array}
+\]
+Hence all forms with $j\ge4$ vanish after reduction. By
+Lemma~\ref{lem:airy} with $B$ replaced by $Bu$, the $j=2,3$ coefficients
+of $g$ also vanish after reduction and all later coefficients are integral.
+The matrix of the first formula in \eqref{eq:back} in these two inputs
+therefore reduces to $I$. It is invertible. Consequently $W_k=0$ would
+force $H_k=kH_{k-1}=0$ in characteristic zero. Since $u\ne0$, the Hermite
+recurrence runs backwards to $H_0=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use $\alpha=\beta=\rho=1$, $b=c=-2$. Then $L=4\ell$, $A=1$, $B=-1/3$,
+$u=2h$. The constant change of basis and the scalar $4^k$ preserve
+coprimality. The argument also works with $L=1-2X+2Y$.
+\end{proof}
+
+\newpage\section{A gap between Taylor coefficients}
+
+Let $a\ge3$ be any integer. The polynomials
+\[
+ P_n(t)=n![s^n]\exp(s+ts^a)
+ =\sum_{j=0}^{\lfloor n/a\rfloor}\frac{n!\,t^j}{j!(n-aj)!}
+\]
+are specializations of the Gould--Hopper polynomials. We give the short
+root argument to specify the strictness needed here.
+\begin{lemma}\label{lem:gap}
+Each $P_n$ has simple negative roots. If $0<n-m<a$, then $P_n$ and
+$P_m$ have no common root.
+\end{lemma}
+\begin{proof}
+Put $F_n(x)=P_n(-x)$. These start with $F_0=\cdots=F_{a-1}=1$, and
+\[
+ F_n=F_{n-1}-a\,\frac{(n-1)!}{(n-a)!}\,x F_{n-a}\qquad(n\ge a).
+\]
+We prove by induction that for $0<n-m<a$ the positive roots alternate
+strictly, starting with a root of $F_n$. For $m<a$ the larger degree is at
+most one, which settles that comparison. Otherwise, at the $i$th positive
+root $x_i$ of $F_m$, each $F_{j-a}(x_i)$ with $m<j\le n$ has sign
+$(-1)^{i-1}$ by induction, since $1\le m-(j-a)<a$. Telescoping from
+$m$ to $n$ gives sign $(-1)^i$ for $F_n(x_i)$. Starting with $F_n(0)=1$
+gives one root before $x_1$ and one in every intervening gap. If the
+degree has increased, its leading sign gives one more beyond the last root.
+These exhaust the degree, proving simplicity and strict alternation.
+\end{proof}
+
+\begin{theorem}\label{thm:powers}
+Let $p(X)=\lambda X^a+\nu X$ with $\lambda\nu\ne0$, $a\ge3$.
+For any $\xi\in\C^\times$ the classes of
+\[
+ X^k,\ldots,X^{k+a-3}\qquad(k\ge0)
+\]
+are linearly independent modulo $(\partial_X+\xi p')\C[X]$.
+Adding $X^{k+a-2}$ preserves independence exactly when
+\[
+ P_k\left(\frac{-\xi\lambda}{(-\xi\nu)^a}\right)\ne0.
+\]
+At a failure the rank drops by one. These statements also hold after
+adding an independent quadratic variable $Y$ to the phase, with amplitudes
+unchanged.
+\end{theorem}
+\begin{proof}
+Suppose a nonzero combination of $r\le a-1$ consecutive powers starting
+at $k$ equals $(\partial_X+\xi p')Q$. Its degree forces
+$\deg Q\le k+r-a$. For $k=0$ this is impossible. Otherwise
+$(e^{\xi p}Q)'$ is divisible by $X^k$, so
+\[
+ Q\equiv Q(0)e^{-\xi p}\pmod{X^{k+1}}.
+\]
+Here $Q(0)\ne0$ since $\deg Q<k$. If $r\le a-2$, the coefficients of
+degrees $k-1,k$ in $e^{-\xi p}$ must both vanish. In degree $i$ the
+coefficient equals $(-\xi\nu)^i P_i(-\xi\lambda/(-\xi\nu)^a)/i!$,
+contradicting Lemma~\ref{lem:gap}. For $r=a-1$ only degree $k$ is forced
+to vanish. When it does, the Taylor polynomial through $k-1$ gives a
+nonzero $Q$ whose twisted derivative is supported on the required powers.
+The shorter block proves the rank claim. Tensoring with the nonzero
+constant class of the quadratic factor preserves all ranks.
+\end{proof}
+
+\newpage\section{From remainders to values and moments}
+Define $T_0=\{-1/2\le X\le1/2,\ |Y|\le1/2-X\}$ and
+$T_1=\{0\le X\le2,\ |Y|\le1-X/2\}$. For the two choices of $H$ respectively, put
+\[
+ J_k(\xi)=\int_{T_0}\ell^k e^{\xi(Y^2-X^3+3X)}\dd X\dd Y,\qquad
+ I_{a,k}(\xi)=\int_{T_1}X^k e^{\xi(X^a-aX+Y^2)}\dd X\dd Y.
+\]
+\begin{proof}[Proof of Theorem~\ref{thm:factorial}]
+For $\xi\in\kbar^\times$, Theorem~\ref{thm:main} and the elliptic
+comparison in \cite[\S14]{V} imply that $J_k(\xi)$ is transcendental
+even over the specified face-value field. For the odd family,
+Theorem~\ref{thm:powers} applies with $\lambda=1$, $\nu=-a$. The critical
+points are $(\omega,0)$, $\omega^{a-1}=1$, with distinct values
+$-(a-1)\omega$ and invertible Hessians. The unique minimum on $T_1$ is
+at $(1,0)$ in its interior. Thus the linear comparison of
+\cite[\S\S3,11]{V} makes $I_{a,k}(\xi)$ transcendental. In fact the
+shorter block in Theorem~\ref{thm:powers} gives linear independence modulo
+the boundary span. The companion note \cite{B} strengthens this to
+algebraic independence over the boundary field.
+
+By the radial theorem of \cite[\S2]{VI}, the normalized limit is the
+coordinate integral of $e^{\xi H}$ on the simplex $S=1$. Write $u=t_1$,
+$v=t_2$, $k=n-3$. Integrating out the other coordinates supplies
+$(1-u-v)^k/k!$. For the two rows respectively, the changes
+\[
+ (X,Y)=(u-1/2,u+2v-1),\qquad (X,Y)=(2(1-u-v),v-u)
+\]
+have absolute Jacobians $2,4$ and give limits
+\[
+ \frac{J_k(\xi)}{2k!},\qquad \frac{I_{a,k}(\xi)}{2^{k+2}k!}.
+\]
+At $\xi=0$ each limit is $1/(n-1)!$. This proves eventual nonvanishing
+for algebraic scales.
+
+For an arbitrary complex parameter tuple $(\xi,R)$, suppose infinitely
+many moments vanish. The corresponding polynomials in the scale and the
+coefficients of $R$ generate a proper ideal over $\kbar$, since the given
+tuple is a common complex zero. The weak Nullstellensatz gives an algebraic
+tuple with the same infinite vanishing set included among its zeros.
+This contradicts the preceding case, as in \cite[\S9]{VI}.
+\end{proof}
+
+\paragraph{Consequences and scope.}
+The product construction of \cite[Corollary 8.2]{VI} now allows either
+row independently on each block of size at least three with any admissible
+degree and any complex scale. First take algebraic scales, when the
+product limit is nonzero, then specialize the moment equations jointly.
+The argument gives no uniform cutoff in the coefficients and makes no
+nonvanishing assertion about the leading limit at transcendental scales.
+It leaves the unrestricted Factorial Conjecture open.
+
+
+\newpage
+\section{A determinant formula for arbitrary polynomial phases}
+
+The Taylor argument also gives the exact determinant for consecutive
+powers in any one-variable twisted quotient. It can be used when a
+phase has more terms than the one in Theorem~\ref{thm:powers}.
+
+\begin{proposition}\label{prop:det}
+Let $P\in\C[X]$ have degree $d+1\ge2$, let $c$ be the leading
+coefficient of $P'$, and put $T=\partial_X+P'$. For $k\ge0$ let $M_k$
+have as columns the remainders of $X^k,\ldots,X^{k+d-1}$ modulo
+$T\C[X]$ in the ordered basis $1,\ldots,X^{d-1}$. Then
+\[
+ \det M_k=\frac{(-1)^{k(d+1)} k!}{c^k}
+              [X^k]\exp(P(0)-P(X)).
+\]
+More generally, for $1\le r\le d$ the first $r$ columns have rank
+$r$ or $r-1$. The latter occurs exactly when the Taylor coefficients
+of $\exp(P(0)-P(X))$ vanish from $\max(0,k+r-d)$ through $k$ inclusive.
+\end{proposition}
+\begin{proof}
+Use monomial rows in increasing order through $k+d-1$. Form the square
+matrix with columns
+\[
+ 1,X,\ldots,X^{d-1},\ T1,TX,\ldots,TX^{k-1}.
+\]
+Its determinant is $c^k$ by triangularity. Replacing the first $d$
+columns by $X^k,\ldots,X^{k+d-1}$ gives determinant $c^k\det M_k$
+by reduction. Moving these columns to the end shows that the new
+determinant is also $(-1)^{kd}$ times that of the first $k$ rows of
+$T1,\ldots,TX^{k-1}$.
+
+For $k>0$, write $F=\exp(P(0)-P(X))=\sum f_jX^j$. Replace $T1$ by
+$T(\sum_{j<k} f_jX^j)$ without changing this last minor, since $f_0=1$.
+As $TF=0$, the new column is zero except for $-kf_k$ in its last
+row. Its complementary minor is triangular with diagonal $1,\ldots,k-1$.
+The determinant is $(-1)^k k!f_k$, as claimed. For $k=0$ the matrix
+$M_0$ is the identity.
+
+For a relation on the first $r$ columns a primitive $Q$ has degree at
+most $k+r-1-d$, and $TQ$ must be divisible by $X^k$. Equivalently
+$Q\equiv Q(0)F\bmod X^{k+1}$. The degree bound is strictly below $k$,
+so this allows at most one dimension of primitives and gives exactly
+the stated vanishing condition. A negative bound precludes a nonzero
+primitive, consistently with $f_0=1$.
+\end{proof}
+
+For $P=\xi(X^a-aX)$ this yields
+$\det M_k=(-1)^{ka}P_k(-t^{a-1}/a)$ with $t=1/(a\xi)$.
+Thus a computable Taylor coefficient controls the full block, even
+though every individual monomial in it survives when $a\ge3$.
+
+
+\paragraph{Checks.}
+The accompanying \texttt{verify.py} compares direct reduction with both
+recurrences and checks finite instances of the valuation, matrix and rank
+statements. The all-exponent arguments above are independent of these tests.
+
+\begin{thebibliography}{9}\small
+\bibitem{V} C.~D.~Long and A.-A.~Le Blanc,
+\href{https://hexagonmath.org/pdf/2612.00057v3}{\emph{Relative Exponential
+Periods on Polynomial Chains}}, Paper V, v3, 2026.
+\bibitem{VI} C.~D.~Long and A.-A.~Le Blanc,
+\href{https://hexagonmath.org/pdf/2612.00058v3}{\emph{Exponential Periods and
+Factorial Moments}}, Paper VI, v3, 2026. Notation follows the \gitref.
+\bibitem{B} \emph{Quadratic Boundary Relations for Polynomial Chains},
+companion candidate note, December 2026, \S5.
+\end{thebibliography}
+\end{document}
