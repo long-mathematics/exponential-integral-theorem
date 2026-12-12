@@ -76,6 +76,8 @@ def sources():
         "notes/candidates/2026-10-10-simplex-program/simplex-exponential-periods.tex",
         "notes/candidates/2026-10-10-multicolumn-program/multicolumn-exponential-periods.tex",
         "notes/candidates/2026-12-03-two-chain-presentations/eit_two_chain_presentation.tex",
+        "notes/candidates/2026-12-12-two-level-relations/all-exponent-remainders.tex",
+        "notes/candidates/2026-12-12-two-level-relations/quadratic-boundary-relations.tex",
     ))
     names = [p.stem for p in result]
     if len(names) != len(set(names)):
