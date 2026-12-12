@@ -6,6 +6,10 @@ This page is the single entry point for the repository's revision history, mathe
 
 All six numbered manuscripts are public. The [December 8 source audit](provenance/hexagon-source-audit-2026-12-08.md) confirms that Paper V v3 is public and compares all six current deposits with the repository. The [December 3 register](provenance/hexagon-publications-2026-12-03.md) records the earlier versions and publication decision.
 
+## December 12 candidate extensions of Papers V and VI
+
+The [two drafts and review guide](candidates/2026-12-12-two-level-relations/README.md) record a proposed all-exponent proof for the elliptic remainders, a fixed-degree construction in every dimension at least three, and a relative presentation of polynomial-chain relations over the Laurent ring of endpoint exponentials. The [exact checks](candidates/2026-12-12-two-level-relations/verify.py) test finite instances. Author approval and independent mathematical review are pending. The six numbered manuscripts and their historical audits are unchanged.
+
 ## December 8 exponential twists
 
 The [research note](candidates/2026-12-08-exponential-twists/README.md) uses phase shifts in Papers I–II and the full translation group in Paper V. It records a logarithm criterion, an enlarged field of coefficients for the two-polygon theorem, and the first relation after adjoining the five nonconstant vertex coordinates. The polynomial estimates use rational scales. [Exact degree check](../scripts/check_exponential_twists.py) · [Independent elimination](../tests/test_exponential_twists.py)
@@ -37,7 +41,7 @@ The [dated audit](provenance/papers-iv-vi-submission-audit-2026-11-30.md) review
 | Paper IV | The canonical manuscript uses the arithmetic mixed-sheaf realization replacement, including its enhancement, tensor and absolute-comparison proofs. The separate October 5 lissity and geometric-origin repairs remain integrated; the realization-to-arithmetic-to-PV chain has the scoped follow-up audit linked below. |
 | Paper V | Two-level comparison: (W),(M) and actual detection give linear comparison and scalar transcendence without (Q)/(R) or (F). Full independence uses finite root separation (R) and intrinsic boundary disjointness, with spectral/rank certificates. The full weighted (M),(R) locus is nonempty Zariski open. Positive extrema, including critical value zero, and a directly proved noncoprime rank-three application are included; elliptic and rank-six examples are retained. Version 2 adds an explicit all-height measure for the single-triangle elliptic pair at scale one. The December 3 revision proves joint independence for the twelve moments on two rank-six polygons. |
 | Paper VI | New radial and block-radial factorial-moment theorems and controlled simplex families in every dimension. Odd-degree all-algebraic-scale family; fixed quartic characteristic-five family; finite exception-free range through dimension 103; eventual nonvanishing at complex scales outside the stated algebraic exceptions, without claiming nonzero limiting periods there. Version 2 adds coupled cube and simplex results. Version 3 determines uniqueness, simplicity, and the asymptotic location of the odd-order real zero for the two specified families. |
-| Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. The December note realizes the elliptic two-chain case. Unrestricted simplex nonvanishing and general multichain completeness remain open. |
+| Candidate drafts | Unnumbered simplex and multicolumn drafts preserve proved reductions and explicit missing hypotheses. The December 3 note realizes the elliptic two-chain case. The December 12 drafts address all-exponent remainders and quadratic boundary relations. Unrestricted simplex nonvanishing and general multichain completeness remain open. |
 | Build | `make test`, `make pdf`, and `make check` are the repository validation entry points. The committed PDF manifest records current source/PDF hashes and page counts. |
 
 The current manuscripts are working research drafts. Successful compilation, finite computational checks, and scoped AI-assisted audits are not independent peer review or formal verification.
@@ -94,6 +98,7 @@ The table gives the high-level flow. Detailed records are linked in the next sec
 | 2026-12-01 | Remaining numbered manuscripts | Papers IV–VI appeared as v1. |
 | 2026-12-02 | Hexagon revisions | Paper V v2 and Paper VI v2 and v3 appeared under their original identifiers. |
 | 2026-12-03 | Research and publication reconciliation | Merged the deposited V and VI sources and the two-chain research candidate. Submitted the rank-six two-polygon revision of V. See the [version register and publication decision](provenance/hexagon-publications-2026-12-03.md). |
+| 2026-12-12 | Candidate extensions of V and VI | Added two unnumbered research drafts, a review guide and exact regression tests. |
 
 ## Detailed records by paper
 
