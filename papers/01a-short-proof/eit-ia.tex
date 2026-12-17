@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,etoolbox}
+\usepackage[colorlinks=true,allcolors=blue!50!black,
+ pdftitle={A Short Proof of the Exponential Integral Theorem},
+ pdfauthor={Christopher D. Long; Antoine-Auguste Le Blanc}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+
+\makeatletter
+\patchcmd{\@maketitle}{\null}{\relax}{}{}
+\patchcmd{\@maketitle}{\vskip 2em}{\vskip 0pt}{}{}
+\patchcmd{\@maketitle}{\vskip 1.5em}{\vskip .55em}{}{}
+\patchcmd{\@maketitle}{\vskip 1em}{\vskip .25em}{}{}
+\patchcmd{\@maketitle}{\vskip 1.5em}{\vskip -1.6em}{}{}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-1.6ex plus -.3ex minus -.2ex}{.6ex}{\normalfont\large\bfseries}}
+\makeatother
+\title{A Short Proof of the Exponential Integral Theorem}
+\author{Christopher D. Long \qquad Antoine-Auguste Le Blanc\thanks{\raggedright Le Blanc cryptographic author identifier\newline \texttt{b604812530b3535b23d6dbb0f5abe32d1ed1a9de35fb4f7d04d62cff08ea19c8}}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\texttt{galizur@gmail.com}
+\end{center}
+\vspace{-1.2em}
+\begin{abstract}
+For any nonconstant polynomial $q$ with algebraic coefficients and distinct
+algebraic $A,B$, the integral $\int_A^B e^{q(x)}\,\dd x$ is transcendental.
+We give a short proof of the more general criterion of EIT I and the linear
+transfer theorem of EIT II. After division at an algebraic zero, regular
+singularity forces the jumps of a Borel transform to be algebraic. A pole count
+eliminates the jumps and residues separate the exponentials.
+\end{abstract}
+
+\section{Transfer and division}
+Write $K=\A$. For each $j$, let $q_j,s_j\in K[x]$ with $n_j=\deg q_j\ge2$
+and $\deg s_j\le n_j-2$. Let $\Gamma_j$ be a finite compact piecewise smooth chain
+in $\C$ with boundary a degree-zero $K$-linear combination of algebraic points.
+For finite families $a_j,b_\nu,\beta_\nu\in K$ with distinct $\beta_\nu$, set
+\[
+ F(z)=\sum_j a_j\int_{\Gamma_j}s_j(x)e^{zq_j(x)}\,\dd x,\qquad
+ P(z)=\sum_\nu b_\nu e^{\beta_\nu z}.
+\]
+Either sum may be empty. Fix $\xi\in K^\times$.
+\begin{theorem}[{\cite[Thm.~1.2]{II}}]\label{th}
+$F(\xi)+P(\xi)=0$ if and only if $F\equiv0$ and all $b_\nu=0$.
+\end{theorem}
+
+\noindent\textit{Proof.} Suppose $U=F+P$ vanishes at $\xi$. To see that $U$ is an $E$-function, write
+$q_j x^k=q_j'g+r$ with $\deg r<n_j-1$. Integration by parts replaces $q_j'g$
+under the integral by $-g'/z$ plus endpoint terms. Since $\deg g'\le k$, the
+moments with $0\le k\le n_j-2$ and endpoint exponentials form a differential
+system over $K(z)$ \cite[Prop.~2.2]{I}. The coefficients of $z^m/m!$ are sums
+of polynomial moments and powers. Evaluation of polynomial primitives at the
+boundary bounds all conjugates by $C^{m+1}$ and gives a common denominator
+through $m$ dividing $C^{m+1}\operatorname{lcm}(1,\ldots,C(m+1))$ for a fixed integer $C$.
+
+By Beukers \cite[Prop.~4.1]{B}, $V=U/(z-\xi)$ is an $E$-function. Put
+$\B(\sum v_m z^m/m!)=\sum v_m t^{-m-1}$, $H=\B V$ and $D=\dd/\dd t$.
+Since $\B(zV)=-DH$, near infinity we have
+\begin{equation}\label{c}
+ -(D+\xi)H=\B U
+ =\sum_j a_j\int_{\Gamma_j}\frac{s_j(x)\,\dd x}{t-q_j(x)}
+    +\sum_\nu\frac{b_\nu}{t-\beta_\nu}.
+\end{equation}
+For $V=\sum v_m z^m/m!$, the series $\sum v_m w^m$ is a $G$-function by the
+coefficient bounds and closure of polynomial recurrences under multiplication
+by $m!$. By Andr\'e--Chudnovsky--Katz \cite[Thm.~6]{FR}, inversion $w=1/t$
+and multiplication by $1/t$ give a Fuchsian annihilator $L\in\C(t)[D]$
+of $H$ (take $L=1$ if $H=0$).
+
+\section{The common tree}
+Join a generic centre by segments to all distinct finite critical and boundary
+values of the $q_j$. By \cite[Lemmas~7.1--7.2]{II}, each $\Gamma_j$ may be
+replaced in the inverse image of this star $T$ by a chain with the same boundary.
+This preserves $F$ by path independence, hence the germ in \eqref{c}.
+For the polynomial moment method see \cite{PM}.
+
+\newpage
+\noindent On an oriented open edge $e$ write $x_{ji}$ for the inverse branches of $q_j$
+and $c_{ji,e}$ for their signed chain coefficients. The integral sum in \eqref{c} becomes
+\[
+ \sum_e\int_e\frac{\psi_e(u)\,\dd u}{t-u},\qquad
+ \psi_e=\sum_{j,i}a_jc_{ji,e}s_j(x_{ji})x_{ji}' .
+\]
+At a vertex $u_0$ a lift of degree $d$ contributes $O(|u-u_0|^{1/d-1})$, an integrable
+bound. Thus $\B U$ is single-valued on the connected domain $\Omega=\C\setminus(T\cup\{\beta_\nu\})$.
+
+\section{Single-valuedness and algebraic jumps}
+
+Right division gives $L=Q(D+\xi)+r$ with $r\in\C(t)^\times$, since otherwise
+$L$ would annihilate $e^{-\xi t}$, impossible by regular singularity at infinity.
+By \eqref{c}, $H$ continues along every path in $\Omega$. Any loop changes it
+by $ce^{-\xi t}$, also killed by $L$, so $c=0$. In fact $LH=0$ and \eqref{c} give
+\begin{equation}\label{q}
+ rH=Q(\B U).
+\end{equation}
+Take a small disk at a generic point of $e$ avoiding the $\beta_\nu$, poles of
+$Q$ and zeros and poles of $r$. The lateral germs of $\B U$ extend across $e$
+with difference $\lambda\psi_e$, $\lambda=\pm2\pi i$, by the Cauchy jump
+formula \cite[\S7]{II}. By \eqref{q} the corresponding difference $h$ for $H$
+satisfies $rh=\lambda Q(\psi_e)$ and $(D+\xi)h=-\lambda\psi_e$.
+
+\section{Poles and residues}
+On the smooth connected projective curve of $\C(t,(x_{ji})_{j,i})$ the function
+$h$ is meromorphic since $D$ preserves this field. For polynomial primitives $S_j$ of $s_j$, set $A=\sum_{j,i}a_jc_{ji,e}S_j(x_{ji})$. Then
+\[
+ \dd h+\xi h\,\dd t=-\lambda\,\dd A .
+\]
+Over finite $t$ the $x_{ji}$ are integral, so $\dd A$ is regular and a pole of
+$h$ is impossible since $\dd h$ would dominate $h\,\dd t$. At a pole of $t$ of
+order $m$, each $x_{ji}$ has pole order $m/n_j$, so $\deg S_j<n_j$ gives
+$\operatorname{ord}(\dd A)\ge-m$. If $k=\operatorname{ord}h\le0$, then
+$\operatorname{ord}(h\,\dd t)=k-m-1<\min(k-1,-m)$, impossible. Thus $h$ is
+holomorphic and vanishes above infinity, so $h=0$. Every $\psi_e$ vanishes and
+$F(z)=\sum_e\int_e e^{zu}\psi_e(u)\,\dd u=0$. Now $\B U$ is rational, hence so is $H$
+by \eqref{q}. Even for $\beta_\nu\in T$ we get
+\[
+ 0=\operatorname{Res}_{t=\beta_\nu}\dd(e^{\xi t}H)=-e^{\xi\beta_\nu}b_\nu .
+\]
+This proves Theorem~\ref{th}, the converse being immediate.\hfill$\square$
+
+\smallskip\noindent\textbf{EIT I \cite[Thm.~1.2]{I}.}
+For nonconstant $q\in K[x]$ and $\partial\Gamma=\sum d_\alpha[\alpha]$ as above,
+$I(z)=\int_\Gamma e^{zq(x)}\dd x$ has $I(\xi)\in K$ exactly when $I\equiv0$.
+For $\deg q\ge2$ take $P=-I(\xi)$ if algebraic. For $q=ax+b$ use
+$a\xi I(\xi)=\sum d_\alpha e^{\xi q(\alpha)}$. If $I(\xi)\in K$, Theorem~\ref{th} with $F=0$ gives $d_\alpha=0$ for $q(\alpha)\ne0$.
+Thus $\sum d_\alpha=0$ forces $\partial\Gamma=0$, so $I\equiv0$. For a path from $A$ to $B\ne A$, $I(0)=B-A\ne0$.
+
+\smallskip\noindent{\small\textit{AI assistance.} ChatGPT assisted with proof development, checks and writing.
+Gemini suggested the monodromy and residue arguments.}
+\begingroup\small\raggedright
+\begin{thebibliography}{5}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{I} C.~D.~Long and A.-A.~Le Blanc, \href{https://hexagonmath.org/2611.00736v1}{Algebraic exponential integrals: transcendence and linear relations}, Hexagon 2611.00736v1 (2026).
+\bibitem{II} C.~D.~Long and A.-A.~Le Blanc, \href{https://hexagonmath.org/2611.00737v1}{A linear Kontsevich--Zagier theorem for compact exponential periods on the affine line}, Hexagon 2611.00737v1 (2026).
+\bibitem{B} F.~Beukers, \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}{A refined version of the Siegel--Shidlovskii theorem}, Ann. of Math. \textbf{163} (2006), 369--379.
+\bibitem{FR} S.~Fischler and T.~Rivoal, \href{https://ems.press/content/serial-article-files/43350}{On the values of $G$-functions}, Comment. Math. Helv. \textbf{89} (2014), 313--341.
+\bibitem{PM} F.~Pakovich and M.~Muzychuk, \href{https://arxiv.org/abs/0710.4085}{Solution of the polynomial moment problem}, Proc. Lond. Math. Soc. \textbf{99} (2009), 633--657.
+\end{thebibliography}
+\endgroup
+\end{document}
