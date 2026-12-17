@@ -9,6 +9,13 @@
       "pages": 15
     },
     {
+      "source": "papers/01a-short-proof/eit-ia.tex",
+      "source_sha256": "49b8707e46218dcb71f8395763a4898ca3bde4b39b0914f89866a935042776da",
+      "pdf": "output/pdf/eit-ia.pdf",
+      "pdf_sha256": "7d75bdb74c1381c345fc9b58892c814b8755b3b65c27461b33060a69014159c9",
+      "pages": 2
+    },
+    {
       "source": "papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex",
       "source_sha256": "4568771bc1113ed443a77ceea9c89ce211f40a471a18b525aa1e4e38acb6e26b",
       "pdf": "output/pdf/linear-kz-affine-line.pdf",

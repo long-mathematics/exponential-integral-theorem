@@ -9,6 +9,7 @@ Authors: **Christopher D. Long and Antoine-Auguste Le Blanc**. Le Blanc cryptogr
 | Paper | Manuscript | PDF | LaTeX | Hexagon record |
 | --- | --- | --- | --- | --- |
 | I | Algebraic Exponential Integrals: Transcendence and Linear Relations | [Read PDF](output/pdf/exponential-integral-theorem.pdf) | [Source](papers/01-exponential-integral-theorem/exponential-integral-theorem.tex) | [2611.00736v1](https://hexagonmath.org/2611.00736v1) |
+| Ia | A Short Proof of the Exponential Integral Theorem | [Read PDF](output/pdf/eit-ia.pdf) | [Source](papers/01a-short-proof/eit-ia.tex) | [2612.03322](https://hexagonmath.org/2612.03322) |
 | II | A Linear Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/linear-kz-affine-line.pdf) | [Source](papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex) | [2611.00737v1](https://hexagonmath.org/2611.00737v1) |
 | III | A Polynomial Kontsevich–Zagier Theorem for Compact Exponential Periods on the Affine Line | [Read PDF](output/pdf/polynomial-kz-affine-line.pdf) | [Source](papers/03-complete-polynomial-kz/polynomial-kz-affine-line.tex) | [2611.00738v1](https://hexagonmath.org/2611.00738v1) |
 | IV | Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori–Ayoub Theorem | [Read PDF](output/pdf/relative-exponential-nori-ayoub.pdf) | [Source](papers/04-relative-exponential-nori-ayoub/relative-exponential-nori-ayoub.tex) | [2612.00056v1](https://hexagonmath.org/2612.00056v1) |
@@ -46,6 +47,10 @@ I_{q,\Delta}(1)\in\overline{\mathbb{Q}}
 ```
 
 Every nonzero member of this family is a purely transcendental E-function: its value at every nonzero algebraic argument is transcendental. In particular, $`\int_A^B e^{q(x)}\,dx`$ is transcendental for distinct algebraic endpoints. For fixed $q$, all algebraic-coefficient linear relations among these values are characterized by inverse-branch densities on a finite tree. The rigidity statement is specific to $dx$ and does not extend unchanged to arbitrary polynomial amplitudes.
+
+### Paper Ia — A short proof
+
+This two-page companion gives a shorter proof of Theorem 1.2 in both I and II. Beukers’ division theorem applies at a nonzero algebraic zero before the Borel transform is taken. Regular singularity forces each jump of the transformed quotient to be algebraic. A pole count eliminates the jumps, and residues separate the exponential terms. The result concerns linear relations over $\overline{\mathbb Q}$. See the [submission record](notes/provenance/eit-ia-2026-12-17/README.md) and the [proof and priority audit](notes/provenance/eit-ia-2026-12-17/eit-ia-audit.pdf).
 
 ### Paper II — Linear Kontsevich–Zagier completeness
 
