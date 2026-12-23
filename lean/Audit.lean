@@ -78,3 +78,8 @@ import EitIa
 #print axioms EitIa.integral_scaled_lcm_mul_polynomial_segment_moment
 #print axioms EitIa.analyticAt_weightedExpSegment
 #print axioms EitIa.weightedExpSegment_hasFPowerSeriesAt_fieldMoments
+#print axioms EitIa.exists_pos_clearing_finite_algebraic_set
+#print axioms EitIa.exists_pos_clearing_finite_polynomial_endpoint_family
+#print axioms EitIa.polynomialSegmentMomentCommonDenominator_pos
+#print axioms EitIa.integral_polynomial_segment_moments_with_common_denominator
+#print axioms EitIa.exists_natural_exponential_bound_polynomial_segment_common_denominator
