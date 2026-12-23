@@ -93,3 +93,4 @@ import EitIa
 #print axioms EitIa.integral_intermediateField_family_moments_with_common_denominator
 #print axioms EitIa.exists_common_denominator_for_finite_dimensional_field_family_moments
 #print axioms EitIa.exists_arithmetic_bounds_for_finite_family_moment_series
+#print axioms EitIa.summable_polynomialSegmentMomentPowerSeries
