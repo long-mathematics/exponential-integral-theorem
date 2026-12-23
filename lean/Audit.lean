@@ -55,3 +55,6 @@ import EitIa
 #print axioms EitIa.exists_moment_matrix_system
 #print axioms EitIa.polynomial_segment_moment_mem_intermediateField
 #print axioms EitIa.polynomial_segment_moments_in_common_number_field
+#print axioms EitIa.exists_exponential_bound_polynomial_segment_moment
+#print axioms EitIa.finite_family_polynomial_moments_in_common_number_field
+#print axioms EitIa.exists_uniform_exponential_bound_polynomial_segment_moments

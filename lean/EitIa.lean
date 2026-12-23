@@ -26,3 +26,7 @@ import EitIa.AlgebraicMoments
 import EitIa.NumberFieldData
 import EitIa.MomentMatrix
 import EitIa.MomentNumberField
+import EitIa.MomentGrowth
+import EitIa.FamilyNumberField
+import EitIa.EFunction
+import EitIa.FamilyGrowth
