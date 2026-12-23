@@ -40,3 +40,4 @@ import EitIa.ScaledPrimitive
 import EitIa.MomentTaylor
 import EitIa.ClearAlgebraicData
 import EitIa.ScaledMomentDenominator
+import EitIa.FamilyScaledMomentDenominator
