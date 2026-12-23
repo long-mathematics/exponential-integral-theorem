@@ -1,0 +1,6 @@
+import EitIa
+
+#print axioms EitIa.expInterval_zero
+#print axioms EitIa.operator_remainder_identity
+#print axioms EitIa.remainder_operator_ne_zero
+#print axioms EitIa.expInterval_transcendental_of_paperIa
