@@ -34,3 +34,4 @@ import EitIa.ConjugateMoments
 import EitIa.ConjugateGrowth
 import EitIa.PrimitiveDenominator
 import EitIa.PrimitiveEvaluation
+import EitIa.ScaledCoefficients
