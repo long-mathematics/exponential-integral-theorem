@@ -6,3 +6,7 @@ import EitIa
 #print axioms EitIa.remainder_operator_ne_zero
 #print axioms EitIa.expInterval_transcendental_of_paperIa
 #print axioms EitIa.expInterval_one_transcendental_of_paperIa
+#print axioms EitIa.expInterval_affine_formula
+#print axioms EitIa.affineExponentialDifference_transcendental
+#print axioms EitIa.expInterval_linear_transcendental_of_endpoint_formula
+#print axioms EitIa.expInterval_transcendental_of_paperIa_and_lindemannWeierstrass
