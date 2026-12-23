@@ -31,3 +31,6 @@ import EitIa.FamilyNumberField
 import EitIa.EFunction
 import EitIa.FamilyGrowth
 import EitIa.ConjugateMoments
+import EitIa.ConjugateGrowth
+import EitIa.PrimitiveDenominator
+import EitIa.PrimitiveEvaluation
