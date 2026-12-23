@@ -21,3 +21,8 @@ import EitIa.MomentSystem
 import EitIa.ResidueCoefficient
 import EitIa.BorelExponential
 import EitIa.AlgebraicEval
+import EitIa.FiniteSystem
+import EitIa.AlgebraicMoments
+import EitIa.NumberFieldData
+import EitIa.MomentMatrix
+import EitIa.MomentNumberField

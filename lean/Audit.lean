@@ -44,3 +44,14 @@ import EitIa
 #print axioms EitIa.formalBorel_finite_exponential_sum
 #print axioms EitIa.isAlgebraic_eval_of_coeff
 #print axioms EitIa.moment_endpoint_values_algebraic
+#print axioms EitIa.finite_moment_system
+#print axioms EitIa.finite_moment_system_solved
+#print axioms EitIa.endpoint_exponential_derivative
+#print axioms EitIa.algebraic_polynomial_segment_moment
+#print axioms EitIa.finite_algebraic_data_in_number_field
+#print axioms EitIa.polynomial_data_in_number_field
+#print axioms EitIa.momentMatrix_row
+#print axioms EitIa.momentMatrix_endpoint_row
+#print axioms EitIa.exists_moment_matrix_system
+#print axioms EitIa.polynomial_segment_moment_mem_intermediateField
+#print axioms EitIa.polynomial_segment_moments_in_common_number_field
