@@ -70,3 +70,9 @@ import EitIa
 #print axioms EitIa.integral_lcm_mul_polynomialPrimitive_eval
 #print axioms EitIa.integral_lcm_mul_polynomial_segment_integral
 #print axioms EitIa.integral_scaled_coeff_mul_pow
+#print axioms EitIa.iteratedDeriv_weightedExpSegment
+#print axioms EitIa.iteratedDeriv_weightedExpSegment_eq_fieldMoment
+#print axioms EitIa.normalized_iteratedDeriv_weightedExpSegment_eq_fieldMoment
+#print axioms EitIa.integral_scaled_lcm_mul_polynomialPrimitive_eval
+#print axioms EitIa.integral_scaled_lcm_mul_polynomial_segment_integral
+#print axioms EitIa.integral_scaled_lcm_mul_polynomial_segment_moment
