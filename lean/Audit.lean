@@ -86,3 +86,4 @@ import EitIa
 #print axioms EitIa.integral_finite_family_segment_moments_with_common_denominator
 #print axioms EitIa.finiteFamilyPolynomialSegmentMomentCommonDenominator_pos
 #print axioms EitIa.exists_natural_exponential_bound_finite_family_common_denominator
+#print axioms EitIa.exists_common_denominator_for_algebraic_finite_family_moments
