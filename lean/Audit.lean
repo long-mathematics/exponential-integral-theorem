@@ -58,3 +58,6 @@ import EitIa
 #print axioms EitIa.exists_exponential_bound_polynomial_segment_moment
 #print axioms EitIa.finite_family_polynomial_moments_in_common_number_field
 #print axioms EitIa.exists_uniform_exponential_bound_polynomial_segment_moments
+#print axioms EitIa.polynomialSegmentMomentOverField_map_eq_integral
+#print axioms EitIa.polynomial_segment_moment_field_value_eq_integral
+#print axioms EitIa.polynomial_segment_moment_any_embedding_eq_integral
