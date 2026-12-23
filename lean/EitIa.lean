@@ -42,3 +42,4 @@ import EitIa.ClearAlgebraicData
 import EitIa.ScaledMomentDenominator
 import EitIa.FamilyScaledMomentDenominator
 import EitIa.FamilyAlgebraicDenominators
+import EitIa.MomentPowerSeries
