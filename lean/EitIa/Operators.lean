@@ -27,6 +27,13 @@ theorem remainder_operator_ne_zero {V : Type*} [AddCommGroup V] [Module ℂ V]
   rw [hdiv e, he, hR]
   simp
 
+/-- The integer-order comparison in the pole count at infinity. This only
+checks the inequalities, not the valuation properties used to obtain them. -/
+theorem pole_order_inequalities (m k : ℤ) (hm : 0 < m) (hk : k ≤ 0) :
+    k - m - 1 < k - 1 ∧ k - m - 1 < -m := by
+  omega
+
+#print axioms pole_order_inequalities
 #print axioms operator_remainder_identity
 #print axioms remainder_operator_ne_zero
 end EitIa
