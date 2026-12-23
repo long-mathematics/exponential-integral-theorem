@@ -30,3 +30,17 @@ import EitIa
 #print axioms EitIa.moment_polynomial_division
 #print axioms EitIa.wronskian_ne_constant_mul
 #print axioms EitIa.rational_homogeneous_numerator_eq_zero
+#print axioms EitIa.LaurentSeries.local_residue_zero_of_ode
+#print axioms EitIa.moment_polynomial_division_algebraic
+#print axioms EitIa.denominator_dvd_lcmUpto
+#print axioms EitIa.lcmUpto_le_exponential
+#print axioms EitIa.lcmUpto_linear_le_exponential
+#print axioms EitIa.hasDerivAt_weightedExpSegment
+#print axioms EitIa.algebraic_segment_moment_differential_reduction
+#print axioms EitIa.weightedExpSegment_as_moments
+#print axioms EitIa.finite_moment_differential_relation
+#print axioms EitIa.LaurentSeries.simple_pole_coefficient_eq_zero_of_regular_remainder
+#print axioms EitIa.formalBorel_exponential
+#print axioms EitIa.formalBorel_finite_exponential_sum
+#print axioms EitIa.isAlgebraic_eval_of_coeff
+#print axioms EitIa.moment_endpoint_values_algebraic
