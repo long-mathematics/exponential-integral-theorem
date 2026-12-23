@@ -1,6 +1,6 @@
 # EIT Ia: conditional Lean formalization
 
-This project pins Lean 4.36.0 and Mathlib `v4.36.0`; `lake-manifest.json` records the resolved dependency commits. It formalizes the straight-segment exponential integral and, **assuming a stated specialization of Paper Ia's transfer theorem**, proves the transcendence conclusion for phases of degree at least two. It also checks two abstract operator identities from the proof. This does not formalize the transfer theorem itself or establish the full result unconditionally. See [AUDIT.md](AUDIT.md) for the precise trust boundary and remaining work.
+This project pins Lean 4.36.0 and Mathlib `v4.36.0`; `lake-manifest.json` records the resolved dependency commits. It formalizes the straight-segment exponential integral and, **assuming a stated specialization of Paper Ia's transfer theorem**, proves the transcendence conclusion for phases of degree at least two at every nonzero algebraic parameter. It also checks two abstract operator identities from the proof. This does not formalize the transfer theorem itself or establish the full result unconditionally. See [AUDIT.md](AUDIT.md) for the precise trust boundary and remaining work.
 
 From this directory, with Elan installed and on `PATH`, fetch Mathlib's precompiled cache and build:
 

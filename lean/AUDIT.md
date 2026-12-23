@@ -11,7 +11,7 @@ The source cites [Beukers, Proposition 4.1](https://annals.math.princeton.edu/wp
 ## Checked steps and limitations
 
 - `expInterval` parametrizes the segment from `A` to `B` by `A + t(B-A)` for real `t ∈ [0,1]`; `expInterval_zero` proves the value at zero is `B-A`. This establishes the nonvanishing witness used for distinct endpoints.
-- `expInterval_transcendental_of_paperIa` applies the explicitly assumed segment transfer theorem to the integral and a single constant exponential term. It proves transcendence for algebraic coefficients and endpoints with `A ≠ B` and polynomial degree at least two, assuming `PaperIaSegmentLinearTransfer`.
+- `expInterval_transcendental_of_paperIa` applies the explicitly assumed segment transfer theorem to the integral and a single constant exponential term. It proves transcendence for algebraic coefficients and endpoints with `A ≠ B` and polynomial degree at least two, at every nonzero algebraic parameter, assuming `PaperIaSegmentLinearTransfer`. `expInterval_one_transcendental_of_paperIa` gives the parameter-one case.
 - `operator_remainder_identity` checks the algebraic identity `R H = Q B` from the operator decomposition `L = Q ∘ δ + R`, `L H = 0`, and `δ H = -B`. It models the identity after `δ = D + ξ` and `R` is multiplication by the rational remainder; existence of the division and the analytic domain are assumptions, not verified here.
 - `remainder_operator_ne_zero` checks that `R` is nonzero if an element is killed by `δ` but not by `L`. The analytic regular-singularity argument for `exp(-ξ t)`, the identification of `R` with multiplication by a rational function, and faithfulness of that action are not formalized.
 

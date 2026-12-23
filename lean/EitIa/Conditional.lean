@@ -27,15 +27,16 @@ contradiction relation consisting of this integral and one constant
 exponential term. -/
 theorem expInterval_transcendental_of_paperIa
     (htransfer : PaperIaSegmentLinearTransfer)
-    (q : Polynomial ℂ) (A B : ℂ)
+    (q : Polynomial ℂ) (A B ξ : ℂ)
     (hq : 2 ≤ q.natDegree)
     (hq_alg : ∀ n, IsAlgebraic ℚ (q.coeff n))
     (hA : IsAlgebraic ℚ A) (hB : IsAlgebraic ℚ B)
+    (hξ : IsAlgebraic ℚ ξ) (hξ0 : ξ ≠ 0)
     (hAB : A ≠ B) :
-    Transcendental ℚ (expInterval q A B 1) := by
-  change ¬ IsAlgebraic ℚ (expInterval q A B 1)
+    Transcendental ℚ (expInterval q A B ξ) := by
+  change ¬ IsAlgebraic ℚ (expInterval q A B ξ)
   intro hvalue
-  let b : ℂ → ℂ := fun β => if β = 0 then -expInterval q A B 1 else 0
+  let b : ℂ → ℂ := fun β => if β = 0 then -expInterval q A B ξ else 0
   have hb : ∀ β ∈ ({0} : Finset ℂ),
       IsAlgebraic ℚ β ∧ IsAlgebraic ℚ (b β) := by
     intro β hβ
@@ -45,14 +46,26 @@ theorem expInterval_transcendental_of_paperIa
     · exact isAlgebraic_zero
     · simpa [b] using hvalue.neg
   have hrelation :
-      expInterval q A B 1 +
-        (∑ β ∈ ({0} : Finset ℂ), b β * Complex.exp (1 * β)) = 0 := by
+      expInterval q A B ξ +
+        (∑ β ∈ ({0} : Finset ℂ), b β * Complex.exp (ξ * β)) = 0 := by
     simp [b]
-  obtain ⟨hzero, _⟩ := htransfer q A B 1 {0} b hq hq_alg hA hB
-    isAlgebraic_one one_ne_zero hb hrelation
+  obtain ⟨hzero, _⟩ := htransfer q A B ξ {0} b hq hq_alg hA hB
+    hξ hξ0 hb hrelation
   have hzeroAtZero : expInterval q A B 0 = 0 := hzero 0
   rw [expInterval_zero] at hzeroAtZero
   exact hAB (sub_eq_zero.mp hzeroAtZero).symm
+
+/-- The `ξ = 1` instance of `expInterval_transcendental_of_paperIa`. -/
+theorem expInterval_one_transcendental_of_paperIa
+    (htransfer : PaperIaSegmentLinearTransfer)
+    (q : Polynomial ℂ) (A B : ℂ)
+    (hq : 2 ≤ q.natDegree)
+    (hq_alg : ∀ n, IsAlgebraic ℚ (q.coeff n))
+    (hA : IsAlgebraic ℚ A) (hB : IsAlgebraic ℚ B)
+    (hAB : A ≠ B) :
+    Transcendental ℚ (expInterval q A B 1) := by
+  exact expInterval_transcendental_of_paperIa htransfer q A B 1 hq hq_alg hA hB
+    isAlgebraic_one one_ne_zero hAB
 
 #print axioms expInterval_transcendental_of_paperIa
 
