@@ -11,3 +11,5 @@ lake env lean Audit.lean
 ```
 
 `Audit.lean` prints the logical axioms used by the checked declarations. Both mathematical hypotheses are explicit arguments to the conditional theorem, so they are not shown as global axioms. Verify declaration signatures and the audit alongside this output.
+
+Ongoing work on the transfer theorem and its remaining proof obligations is documented in [TRANSFER-AUDIT.md](TRANSFER-AUDIT.md). The transfer theorem is not yet proved.

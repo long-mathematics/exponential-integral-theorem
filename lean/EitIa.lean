@@ -1,3 +1,14 @@
 import EitIa.Integral
 import EitIa.Operators
 import EitIa.Conditional
+import EitIa.Borel
+import EitIa.Branch
+import EitIa.Family
+import EitIa.FamilyToSegment
+import EitIa.LaurentOrder
+import EitIa.MomentIBP
+import EitIa.MomentRecurrence
+import EitIa.Pole
+import EitIa.PoleConsequences
+import EitIa.PolynomialReduction
+import EitIa.RationalODE

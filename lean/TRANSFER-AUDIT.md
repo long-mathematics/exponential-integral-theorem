@@ -1,0 +1,22 @@
+# Transfer-theorem formalization: progress and trust boundary
+
+The theorem in [Paper Ia](../papers/01a-short-proof/eit-ia.tex) concerns finite families of phases and polynomial amplitudes, compact chains with algebraic boundary data, an exponential polynomial with distinct algebraic frequencies, and a nonzero algebraic parameter. It concludes that a vanishing numerical relation forces both the integral sum to vanish identically and every exponential coefficient to be zero.
+
+**Status: the transfer theorem is not yet proved in Lean.** `FiniteSegmentTransferStatement` defines the finite-family specialization with explicitly parametrized straight-segment chains. `finite_segment_transfer_implies_single` checks that this target implies the earlier single-segment input; it does not prove the target. Connecting arbitrary compact chains to these segment chains is also unfinished. The prior headline transcendence theorem still assumes the segment transfer assertion, so its success is not evidence that transfer has been established.
+
+## Checked internal pieces
+
+- `moment_polynomial_division` proves the division by `q'` and the quotient, derivative, and remainder degree bounds over any characteristic-zero field. `momentIBPIntegral_eq_boundary` proves the straight-segment integration-by-parts identity. `segment_moment_reduction` combines them and chooses the polynomials uniformly in the segment endpoints and parameter. Differentiation under the integral and the E-function arithmetic bounds are separate tasks.
+- `formalBorel_expMulCoeff` and `formalBorel_shift_sub_scale` prove the Borel identities coefficientwise in the reciprocal formal variable `w`. They do not establish convergence, the Cauchy-integral representation, or analytic continuation.
+- `inverse_branch_derivative` and `derivative_of_branch_sum` check the algebraic chain rule and differentiation of the finite sum of branch primitives, assuming a differential field and the displayed branch identities. They do not construct the branches or their common algebraic curve.
+- `finite_differential_equation_impossible` and `pole_differential_equation_impossible` prove the finite and infinity order comparisons using Mathlib `AddValuation`; `LaurentSeries.derivative_order_of_neg` proves a concrete finite-pole derivative-order fact for formal Laurent series in characteristic zero. `jump_zero_of_local_orders_and_projective_rigidity` proves the global vanishing deduction **assuming** the indicated local order bounds, the differential equation in a common local one-form basis, an infinity place, and the usual projective rigidity principle. None of these assumptions constructs the paper's curve or proves its local order bounds.
+- `rational_homogeneous_numerator_eq_zero` proves the cleared-denominator obstruction to a nonzero rational solution of `h' + ξh=0`. This does not establish the Fuchsian growth statement or handle the algebraic-over-`ℂ(t)` jump. `formalResidue_derivative_zero` checks that an exact formal Laurent differential has zero residue in a chosen coordinate; it does not construct the expansions or prove the paper's residue comparison.
+
+## Remaining proof obligations
+
+1. Specify the E-function and G-function conditions, prove the moment recurrence actually differentiates under the integral, and establish algebraicity, conjugate growth, and common-denominator bounds. Formulate Beukers' division theorem and André–Chudnovsky–Katz regular-singularity theorem as faithful external inputs rather than assuming transfer.
+2. Construct or import the common-tree representation with its exact boundary and branch hypotheses, analytic continuation, the Cauchy jump formula, and a Fuchsian differential-operator/right-division interface. Prove algebraicity of the jump from the displayed identities.
+3. Realize the algebraic curve and its places, prove the local differential-order bounds in a common one-form trivialization, and apply projective rigidity. Connect the formal Laurent residue calculation to the rational Borel transform and each exponential coefficient.
+4. Assemble the finite-family transfer theorem and prove the passage from general compact chains to the represented segment chains. Eliminate the earlier specialized transfer hypothesis only after deriving it from the assembled theorem.
+
+The formal statements and their hypotheses are the authoritative scope. `lake build` and `lake env lean Audit.lean` check the listed results; `#print axioms` does not reveal mathematical propositions passed as explicit hypotheses.
