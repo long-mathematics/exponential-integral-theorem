@@ -99,3 +99,6 @@ import EitIa
 #print axioms EitIa.exists_nontrivial_relation_finite_coordinates
 #print axioms EitIa.segment_transfer_converse
 #print axioms EitIa.finite_segment_transfer_equivalence_of_target
+#print axioms EitIa.eFunctionValue_polynomialSegmentMomentPowerSeries_eq_weightedExpSegment
+#print axioms EitIa.iterDeriv_eq_differentialRow
+#print axioms EitIa.exists_nontrivial_scalar_ode_of_system

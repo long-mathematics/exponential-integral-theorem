@@ -50,3 +50,5 @@ import EitIa.MomentSeriesAnalytic
 import EitIa.MomentEFunction
 import EitIa.MomentDependence
 import EitIa.TransferEquivalence
+import EitIa.MomentSeriesIdentification
+import EitIa.HolonomicRows
