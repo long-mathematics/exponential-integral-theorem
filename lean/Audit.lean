@@ -108,3 +108,6 @@ import EitIa
 #print axioms EitIa.exists_moment_matrix_system_in_common_number_field
 #print axioms EitIa.beukersQuotientValueObligation_of_formal_factor
 #print axioms EitIa.exists_beukers_quotient_with_value_obligation
+#print axioms EitIa.ratFunc_eval_const_div_X
+#print axioms EitIa.momentRationalMatrix_eval
+#print axioms EitIa.exists_moment_rational_matrix
