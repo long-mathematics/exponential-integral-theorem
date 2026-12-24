@@ -159,4 +159,7 @@ theorem exists_nontrivial_scalar_ode_of_system
       intro j hj
       rw [hrows j, map_zero, zero_mul]
 
+#print axioms iterDeriv_eq_differentialRow
+#print axioms exists_nontrivial_scalar_ode_of_system
+
 end EitIa

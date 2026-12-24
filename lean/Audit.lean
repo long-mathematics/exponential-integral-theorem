@@ -102,3 +102,6 @@ import EitIa
 #print axioms EitIa.eFunctionValue_polynomialSegmentMomentPowerSeries_eq_weightedExpSegment
 #print axioms EitIa.iterDeriv_eq_differentialRow
 #print axioms EitIa.exists_nontrivial_scalar_ode_of_system
+#print axioms EitIa.ratFunc_family_clear_denominators
+#print axioms EitIa.ratFunc_relation_to_polynomial
+#print axioms EitIa.exists_polynomial_scalar_ode_of_rational_system

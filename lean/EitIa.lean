@@ -52,3 +52,4 @@ import EitIa.MomentDependence
 import EitIa.TransferEquivalence
 import EitIa.MomentSeriesIdentification
 import EitIa.HolonomicRows
+import EitIa.HolonomicDenominators
