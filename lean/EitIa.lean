@@ -60,3 +60,5 @@ import EitIa.PowerSeriesDerivativeMap
 import EitIa.LaurentDerivativeCompat
 import EitIa.MomentFormalSystem
 import EitIa.MomentFormalRecurrence
+import EitIa.MomentFormalRecurrenceBridge
+import EitIa.LaurentDerivativeLeibniz

@@ -120,3 +120,6 @@ import EitIa
 #print axioms EitIa.polynomialPrimitiveOverField_add
 #print axioms EitIa.polynomialPrimitiveOverField_C_mul
 #print axioms EitIa.polynomialPrimitiveOverField_derivative_eval_sub
+#print axioms EitIa.fieldMoment_recurrence_of_polynomial_division
+#print axioms EitIa.fieldMomentSeries_cleared_row_of_polynomial_division
+#print axioms EitIa.laurentDerivative_mul
