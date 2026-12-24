@@ -56,3 +56,4 @@ import EitIa.HolonomicDenominators
 import EitIa.MomentMatrixField
 import EitIa.BeukersQuotient
 import EitIa.MomentRationalMatrix
+import EitIa.PowerSeriesDerivativeMap

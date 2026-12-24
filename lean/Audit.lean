@@ -111,3 +111,5 @@ import EitIa
 #print axioms EitIa.ratFunc_eval_const_div_X
 #print axioms EitIa.momentRationalMatrix_eval
 #print axioms EitIa.exists_moment_rational_matrix
+#print axioms EitIa.powerSeries_map_derivative
+#print axioms EitIa.powerSeries_map_iterated_derivative
