@@ -23,6 +23,10 @@ The theorem in [Paper Ia](../papers/01a-short-proof/eit-ia.tex) concerns finite 
 
 ## Remaining proof obligations
 
+Paper Ia cites the following inputs for its short proof: Paper I, Proposition 2.2 (the moment system and E-function property); Beukers, Proposition 4.1 (division at a nonzero algebraic zero); the André–Chudnovsky–Katz theorem as cited through Fischler–Rivoal, Theorem 6 (a Fuchsian equation for a G-function); and Paper II, Lemmas 7.1–7.2 and §7 (common-tree representation and the Cauchy jump formula). These inputs must be formulated at the precise scope used here. Paper II's transfer theorem is the result being reproved, not an input to the short proof.
+
+The right-division and monodromy argument, algebraicity and elimination of the jumps, and the final rationality and residue deductions remain internal proof obligations. The checked abstract pole and residue lemmas below do not by themselves connect these steps to the segment integrals or arbitrary compact chains.
+
 1. Justify the E-function and Beukers interfaces against their cited definitions; specify the G-function conditions and André–Chudnovsky–Katz regular-singularity input. Combine the checked segment matrix systems for the entire finite family, and prove holonomicity for the moment series to complete the E-function interface.
 2. Construct or import the common-tree representation with its exact boundary and branch hypotheses, analytic continuation, the Cauchy jump formula, and a Fuchsian differential-operator/right-division interface. Prove algebraicity of the jump from the displayed identities.
 3. Realize the algebraic curve and its places, prove the local differential-order bounds in a common one-form trivialization, and apply projective rigidity. Connect the formal Laurent residue calculation to the rational Borel transform and each exponential coefficient.
