@@ -59,3 +59,4 @@ import EitIa.MomentRationalMatrix
 import EitIa.PowerSeriesDerivativeMap
 import EitIa.LaurentDerivativeCompat
 import EitIa.MomentFormalSystem
+import EitIa.MomentFormalRecurrence

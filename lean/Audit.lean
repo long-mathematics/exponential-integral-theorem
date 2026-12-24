@@ -116,3 +116,7 @@ import EitIa
 #print axioms EitIa.laurentDerivative_ofPowerSeries
 #print axioms EitIa.powerSeries_cleared_ode_of_coeff_recurrence
 #print axioms EitIa.fieldMomentSeries_cleared_row_of_recurrence
+#print axioms EitIa.derivative_polynomialPrimitiveOverField
+#print axioms EitIa.polynomialPrimitiveOverField_add
+#print axioms EitIa.polynomialPrimitiveOverField_C_mul
+#print axioms EitIa.polynomialPrimitiveOverField_derivative_eval_sub
