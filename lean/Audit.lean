@@ -113,3 +113,4 @@ import EitIa
 #print axioms EitIa.exists_moment_rational_matrix
 #print axioms EitIa.powerSeries_map_derivative
 #print axioms EitIa.powerSeries_map_iterated_derivative
+#print axioms EitIa.laurentDerivative_ofPowerSeries
