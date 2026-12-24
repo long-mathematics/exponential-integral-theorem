@@ -94,3 +94,8 @@ import EitIa
 #print axioms EitIa.exists_common_denominator_for_finite_dimensional_field_family_moments
 #print axioms EitIa.exists_arithmetic_bounds_for_finite_family_moment_series
 #print axioms EitIa.summable_polynomialSegmentMomentPowerSeries
+#print axioms EitIa.analyticAt_eFunctionValue_polynomialSegmentMomentPowerSeries
+#print axioms EitIa.momentSeries_isEFunction_of_holonomic
+#print axioms EitIa.exists_nontrivial_relation_finite_coordinates
+#print axioms EitIa.segment_transfer_converse
+#print axioms EitIa.finite_segment_transfer_equivalence_of_target

@@ -46,3 +46,7 @@ import EitIa.MomentPowerSeries
 import EitIa.MomentFieldDenominators
 import EitIa.MomentSeriesArithmetic
 import EitIa.MomentSeriesConvergence
+import EitIa.MomentSeriesAnalytic
+import EitIa.MomentEFunction
+import EitIa.MomentDependence
+import EitIa.TransferEquivalence
