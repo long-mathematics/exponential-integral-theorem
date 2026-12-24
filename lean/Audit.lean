@@ -114,3 +114,5 @@ import EitIa
 #print axioms EitIa.powerSeries_map_derivative
 #print axioms EitIa.powerSeries_map_iterated_derivative
 #print axioms EitIa.laurentDerivative_ofPowerSeries
+#print axioms EitIa.powerSeries_cleared_ode_of_coeff_recurrence
+#print axioms EitIa.fieldMomentSeries_cleared_row_of_recurrence
