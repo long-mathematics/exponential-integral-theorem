@@ -10,10 +10,12 @@ coefficient linear differential equation. Convergence and analyticity of the
 coefficientwise realization are recorded as separate clauses; this file does
 not derive them from the growth bound.
 
-The proposed fixed-field interface for Beukers division is left as an explicit proposition. Its quotient is a formal
-power series `g` satisfying `(X - ξ) g = f`. The removable analytic value
-formula is recorded separately as an unproved obligation; at `z = ξ`, that
-formula uses the complex derivative of `f`, with no division by zero.
+The proposed fixed-field interface for Beukers division is left as an explicit
+proposition. Its quotient is a formal power series `g` satisfying `(X - ξ) g = f`.
+This file records the removable analytic value formula separately;
+`BeukersQuotient` proves it from the formal factorization and the stated
+analytic properties. At `z = ξ`, the formula uses the complex derivative of
+`f`, with no division by zero.
 -/
 
 noncomputable section
@@ -87,9 +89,9 @@ noncomputable def removableQuotientValue {K : Type u} [Field K]
   if z = σ ξ then deriv (eFunctionValue f σ) (σ ξ)
   else eFunctionValue f σ z / (z - σ ξ)
 
-/-- Remaining analytic obligation: identify evaluation of the Beukers formal
-quotient with the entire removable extension. This is not part of Beukers's
-Proposition 4.1 and is not proved in this module. -/
+/-- The analytic quotient property identifies evaluation of the Beukers formal
+quotient with the entire removable extension. It is proved from the formal
+factorization and analytic properties in `BeukersQuotient`, not in this module. -/
 def BeukersQuotientValueObligation {K : Type u} [Field K]
     (f g : PowerSeries K) (ξ : K) (σ : K →+* ℂ) : Prop :=
   ∀ z : ℂ, eFunctionValue g σ z = removableQuotientValue f σ ξ z

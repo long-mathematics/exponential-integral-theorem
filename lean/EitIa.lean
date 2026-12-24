@@ -54,3 +54,4 @@ import EitIa.MomentSeriesIdentification
 import EitIa.HolonomicRows
 import EitIa.HolonomicDenominators
 import EitIa.MomentMatrixField
+import EitIa.BeukersQuotient

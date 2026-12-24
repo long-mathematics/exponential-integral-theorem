@@ -106,3 +106,5 @@ import EitIa
 #print axioms EitIa.ratFunc_relation_to_polynomial
 #print axioms EitIa.exists_polynomial_scalar_ode_of_rational_system
 #print axioms EitIa.exists_moment_matrix_system_in_common_number_field
+#print axioms EitIa.beukersQuotientValueObligation_of_formal_factor
+#print axioms EitIa.exists_beukers_quotient_with_value_obligation
