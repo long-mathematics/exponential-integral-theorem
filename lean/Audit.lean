@@ -1,0 +1,149 @@
+import EitIa
+
+#print axioms EitIa.expInterval_zero
+#print axioms EitIa.pole_order_inequalities
+#print axioms EitIa.operator_remainder_identity
+#print axioms EitIa.remainder_operator_ne_zero
+#print axioms EitIa.expInterval_transcendental_of_paperIa
+#print axioms EitIa.expInterval_one_transcendental_of_paperIa
+#print axioms EitIa.expInterval_affine_formula
+#print axioms EitIa.affineExponentialDifference_transcendental
+#print axioms EitIa.expInterval_linear_transcendental_of_endpoint_formula
+#print axioms EitIa.expInterval_transcendental_of_paperIa_and_lindemannWeierstrass
+#print axioms EitIa.formalBorel_expMulCoeff
+#print axioms EitIa.formalBorel_shift_sub_scale
+#print axioms EitIa.inverse_branch_derivative
+#print axioms EitIa.derivative_of_branch_sum
+#print axioms EitIa.weightedExpSegment_one
+#print axioms EitIa.finite_segment_transfer_implies_single
+#print axioms EitIa.LaurentSeries.derivative_order_of_neg
+#print axioms EitIa.momentIBPIntegral_eq_boundary
+#print axioms EitIa.formalResidue_derivative_zero
+#print axioms EitIa.weighted_twisted_integration_by_parts
+#print axioms EitIa.segment_moment_reduction
+#print axioms EitIa.no_zero_sum_of_unique_minimum
+#print axioms EitIa.finite_differential_equation_impossible
+#print axioms EitIa.pole_differential_equation_impossible
+#print axioms EitIa.finite_equation_forces_regular
+#print axioms EitIa.infinity_equation_forces_vanishing
+#print axioms EitIa.jump_zero_of_local_orders_and_projective_rigidity
+#print axioms EitIa.moment_polynomial_division
+#print axioms EitIa.wronskian_ne_constant_mul
+#print axioms EitIa.rational_homogeneous_numerator_eq_zero
+#print axioms EitIa.LaurentSeries.local_residue_zero_of_ode
+#print axioms EitIa.moment_polynomial_division_algebraic
+#print axioms EitIa.denominator_dvd_lcmUpto
+#print axioms EitIa.lcmUpto_le_exponential
+#print axioms EitIa.lcmUpto_linear_le_exponential
+#print axioms EitIa.hasDerivAt_weightedExpSegment
+#print axioms EitIa.algebraic_segment_moment_differential_reduction
+#print axioms EitIa.weightedExpSegment_as_moments
+#print axioms EitIa.finite_moment_differential_relation
+#print axioms EitIa.LaurentSeries.simple_pole_coefficient_eq_zero_of_regular_remainder
+#print axioms EitIa.formalBorel_exponential
+#print axioms EitIa.formalBorel_finite_exponential_sum
+#print axioms EitIa.isAlgebraic_eval_of_coeff
+#print axioms EitIa.moment_endpoint_values_algebraic
+#print axioms EitIa.finite_moment_system
+#print axioms EitIa.finite_moment_system_solved
+#print axioms EitIa.endpoint_exponential_derivative
+#print axioms EitIa.algebraic_polynomial_segment_moment
+#print axioms EitIa.finite_algebraic_data_in_number_field
+#print axioms EitIa.polynomial_data_in_number_field
+#print axioms EitIa.momentMatrix_row
+#print axioms EitIa.momentMatrix_endpoint_row
+#print axioms EitIa.exists_moment_matrix_system
+#print axioms EitIa.polynomial_segment_moment_mem_intermediateField
+#print axioms EitIa.polynomial_segment_moments_in_common_number_field
+#print axioms EitIa.exists_exponential_bound_polynomial_segment_moment
+#print axioms EitIa.finite_family_polynomial_moments_in_common_number_field
+#print axioms EitIa.exists_uniform_exponential_bound_polynomial_segment_moments
+#print axioms EitIa.polynomialSegmentMomentOverField_map_eq_integral
+#print axioms EitIa.polynomial_segment_moment_field_value_eq_integral
+#print axioms EitIa.polynomial_segment_moment_any_embedding_eq_integral
+#print axioms EitIa.exists_uniform_exponential_bound_all_number_field_conjugates
+#print axioms EitIa.exists_uniform_exponential_bound_all_number_field_ring_embeddings
+#print axioms EitIa.exists_uniform_exponential_bound_all_number_field_conjugates_of_complex_family
+#print axioms EitIa.exists_uniform_nat_exponential_bound_all_number_field_conjugates
+#print axioms EitIa.exists_uniform_nat_exponential_bound_all_number_field_conjugates_of_complex_family
+#print axioms EitIa.integral_lcm_mul_division
+#print axioms EitIa.integral_lcm_mul_polynomialPrimitive_eval
+#print axioms EitIa.integral_lcm_mul_polynomial_segment_integral
+#print axioms EitIa.integral_scaled_coeff_mul_pow
+#print axioms EitIa.iteratedDeriv_weightedExpSegment
+#print axioms EitIa.iteratedDeriv_weightedExpSegment_eq_fieldMoment
+#print axioms EitIa.normalized_iteratedDeriv_weightedExpSegment_eq_fieldMoment
+#print axioms EitIa.integral_scaled_lcm_mul_polynomialPrimitive_eval
+#print axioms EitIa.integral_scaled_lcm_mul_polynomial_segment_integral
+#print axioms EitIa.integral_scaled_lcm_mul_polynomial_segment_moment
+#print axioms EitIa.analyticAt_weightedExpSegment
+#print axioms EitIa.weightedExpSegment_hasFPowerSeriesAt_fieldMoments
+#print axioms EitIa.exists_pos_clearing_finite_algebraic_set
+#print axioms EitIa.exists_pos_clearing_finite_polynomial_endpoint_family
+#print axioms EitIa.polynomialSegmentMomentCommonDenominator_pos
+#print axioms EitIa.integral_polynomial_segment_moments_with_common_denominator
+#print axioms EitIa.exists_natural_exponential_bound_polynomial_segment_common_denominator
+#print axioms EitIa.integral_finite_family_segment_moments_with_common_denominator
+#print axioms EitIa.finiteFamilyPolynomialSegmentMomentCommonDenominator_pos
+#print axioms EitIa.exists_natural_exponential_bound_finite_family_common_denominator
+#print axioms EitIa.exists_common_denominator_for_algebraic_finite_family_moments
+#print axioms EitIa.factorialScaledCoeff_polynomialSegmentMomentPowerSeries
+#print axioms EitIa.exists_uniform_exponential_bound_factorialScaledCoeff_momentSeries_ringHom
+#print axioms EitIa.isIntegral_nat_multiple_of_intermediateField_val
+#print axioms EitIa.integral_intermediateField_family_moments_with_common_denominator
+#print axioms EitIa.exists_common_denominator_for_finite_dimensional_field_family_moments
+#print axioms EitIa.exists_arithmetic_bounds_for_finite_family_moment_series
+#print axioms EitIa.summable_polynomialSegmentMomentPowerSeries
+#print axioms EitIa.analyticAt_eFunctionValue_polynomialSegmentMomentPowerSeries
+#print axioms EitIa.momentSeries_isEFunction_of_holonomic
+#print axioms EitIa.exists_nontrivial_relation_finite_coordinates
+#print axioms EitIa.segment_transfer_converse
+#print axioms EitIa.finite_segment_transfer_equivalence_of_target
+#print axioms EitIa.eFunctionValue_polynomialSegmentMomentPowerSeries_eq_weightedExpSegment
+#print axioms EitIa.iterDeriv_eq_differentialRow
+#print axioms EitIa.exists_nontrivial_scalar_ode_of_system
+#print axioms EitIa.ratFunc_family_clear_denominators
+#print axioms EitIa.ratFunc_relation_to_polynomial
+#print axioms EitIa.exists_polynomial_scalar_ode_of_rational_system
+#print axioms EitIa.exists_moment_matrix_system_in_common_number_field
+#print axioms EitIa.beukersQuotientValueObligation_of_formal_factor
+#print axioms EitIa.exists_beukers_quotient_with_value_obligation
+#print axioms EitIa.ratFunc_eval_const_div_X
+#print axioms EitIa.momentRationalMatrix_eval
+#print axioms EitIa.exists_moment_rational_matrix
+#print axioms EitIa.powerSeries_map_derivative
+#print axioms EitIa.powerSeries_map_iterated_derivative
+#print axioms EitIa.laurentDerivative_ofPowerSeries
+#print axioms EitIa.powerSeries_cleared_ode_of_coeff_recurrence
+#print axioms EitIa.fieldMomentSeries_cleared_row_of_recurrence
+#print axioms EitIa.derivative_polynomialPrimitiveOverField
+#print axioms EitIa.polynomialPrimitiveOverField_add
+#print axioms EitIa.polynomialPrimitiveOverField_C_mul
+#print axioms EitIa.polynomialPrimitiveOverField_derivative_eval_sub
+#print axioms EitIa.fieldMoment_recurrence_of_polynomial_division
+#print axioms EitIa.fieldMomentSeries_cleared_row_of_polynomial_division
+#print axioms EitIa.laurentDerivative_mul
+
+-- The actual transfer theorem, its assumptions and its corollary.
+#print EitIa.IaInputs
+#print EitIa.MomentInput
+#print EitIa.DivisionInput
+#print EitIa.RegularSingularityInput
+#print EitIa.CommonTreeInput
+#print EitIa.EdgeRepresentation
+#print EitIa.ProjectiveInput
+#check EitIa.paperIa_transfer
+#check EitIa.paperIa_transcendental
+#print axioms EitIa.DifferentialTransport.solve
+#print axioms EitIa.rationalTransport
+#print axioms EitIa.branchPrimitive_of_polynomial
+#print axioms EitIa.edge_vanishes
+#print axioms EitIa.borel_total
+#print axioms EitIa.coefficients_vanish
+#print axioms EitIa.segment_transfer
+#print axioms EitIa.smoothChainPeriod_eq_boundary
+#print axioms EitIa.paperIa_transfer
+#print axioms EitIa.paperIa_transcendental
+#check EitIa.paperIa_criterion
+#print axioms EitIa.paperIa_boundary_criterion
+#print axioms EitIa.paperIa_criterion
