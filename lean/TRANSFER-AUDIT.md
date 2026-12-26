@@ -1,35 +1,86 @@
-# Transfer-theorem formalization: progress and trust boundary
+# Conditional transfer in Paper Ia
 
-The theorem in [Paper Ia](../papers/01a-short-proof/eit-ia.tex) concerns finite families of phases and polynomial amplitudes, compact chains with algebraic boundary data, an exponential polynomial with distinct algebraic frequencies, and a nonzero algebraic parameter. It concludes that a vanishing numerical relation forces both the integral sum to vanish identically and every exponential coefficient to be zero.
+[Paper Ia](../papers/01a-short-proof/eit-ia.tex) gives a short reproof of
+Paper II, Theorem 1.2. The entry points are in [Transfer.lean](EitIa/Transfer.lean)
+and [Criterion.lean](EitIa/Criterion.lean). All three take the same explicit
+argument `inputs : IaInputs`.
 
-**Status: the transfer theorem is not yet proved in Lean.** `FiniteSegmentTransferStatement` defines the forward implication for the finite-family specialization with explicitly parametrized straight-segment chains. `segment_transfer_converse` proves the reverse implication unconditionally, and `finite_segment_transfer_equivalence_of_target` combines it with the forward target only as an explicit hypothesis. `finite_segment_transfer_implies_single` checks that this target implies the earlier single-segment input; it does not prove the target. Connecting arbitrary compact chains to these segment chains is also unfinished. The prior headline transcendence theorem still assumes the segment transfer assertion, so its success is not evidence that transfer has been established.
+* `paperIa_transfer` proves both implications for finite families of chains.
+* `paperIa_criterion` proves that a unit-amplitude integral has algebraic value
+  at the specified parameter exactly when it vanishes identically.
+* `paperIa_transcendental` proves transcendence between distinct algebraic
+  endpoints for every nonconstant phase, including affine phases.
 
-## Checked internal pieces
+## What is assumed
 
-- `moment_polynomial_division` proves the division by `q'` and the quotient, derivative, and remainder degree bounds over any characteristic-zero field. `momentIBPIntegral_eq_boundary` proves the straight-segment integration-by-parts identity. `segment_moment_reduction` combines them and chooses the polynomials uniformly in the segment endpoints and parameter. `hasDerivAt_weightedExpSegment` proves differentiation under the integral; `finite_moment_differential_relation` combines this with algebraic polynomial division to give the finite-basis moment differential relation with algebraic coefficients. `moment_endpoint_values_algebraic` proves algebraicity of the phase and polynomial endpoint values. `finite_moment_system_solved` packages these relations simultaneously, solved away from `z=0`; `exists_moment_matrix_system` assembles them with the endpoint exponential derivatives into an explicit first-order matrix equation for each straight segment. `exists_moment_matrix_system_in_common_number_field` places the phase, amplitude, endpoints and all matrix constants in one finite number field. `exists_moment_rational_matrix` constructs the matrix over its rational-function field and proves that evaluation recovers the pointwise system away from zero. Connecting this pointwise system to the formal-series holonomicity condition requires further work.
-- `algebraic_polynomial_segment_moment` proves that each segment moment is algebraic. `polynomial_segment_moments_in_common_number_field` places the phase, amplitude, endpoints and every moment in one finite-dimensional field. `finite_family_polynomial_moments_in_common_number_field` extends this to one common field for a finite family of segments. The uniform conjugate and denominator bounds are established separately below.
-- `exists_exponential_bound_polynomial_segment_moment` proves one exponential bound for the moments along a fixed complex segment. `exists_uniform_exponential_bound_polynomial_segment_moments` gives one constant for any finite family of complex segments. `polynomial_segment_moment_field_value_eq_integral` identifies the original moment with a field-valued primitive expression, and `polynomial_segment_moment_any_embedding_eq_integral` identifies the image of that expression under any field embedding with the moment of the embedded data. `exists_uniform_exponential_bound_all_number_field_ring_embeddings` gives one exponential bound, uniform over all field embeddings and all moments of a finite family over one fixed finite-dimensional field. `exists_uniform_nat_exponential_bound_all_number_field_conjugates` provides a natural-number base greater than one.
-- `iteratedDeriv_weightedExpSegment` proves that every parameter derivative inserts a power of the phase into the amplitude; at zero, `iteratedDeriv_weightedExpSegment_eq_fieldMoment` identifies the derivative with the field-valued moment. `analyticAt_weightedExpSegment` proves analyticity at every parameter, and `weightedExpSegment_hasFPowerSeriesAt_fieldMoments` identifies the local Taylor series at zero with the moments divided by factorials. The latter theorem asserts a positive local radius, not global convergence of that particular series.
-- `IsEFunction` specifies a number-field power-series interface with holonomicity, conjugate bounds, a common-denominator condition, and explicit convergence and analyticity clauses. `BeukersDivisionInput` is a proposed fixed-field formulation of the division input for a nonzero algebraic zero, not a proved theorem; the cited proposition does not explicitly fix the coefficient field, and the extra analytic clauses have not been derived here. `beukersQuotientValueObligation_of_formal_factor` proves the removable quotient identity from the formal factorization and the stated E-function properties, including the derivative value at the root. `exists_beukers_quotient_with_value_obligation` combines that identity with the proposed explicit division input; it does not prove the input.
-- `polynomialSegmentMomentPowerSeries` defines the number-field formal series with coefficients given by moments divided by factorials. `factorialScaledCoeff_polynomialSegmentMomentPowerSeries` identifies the scaled coefficients with the moments. `exists_arithmetic_bounds_for_finite_family_moment_series` combines the conjugate-growth and common-denominator estimates for these formal coefficients with one uniform natural base. `summable_polynomialSegmentMomentPowerSeries` proves summability at every complex argument and embedding, and `analyticAt_eFunctionValue_polynomialSegmentMomentPowerSeries` proves that its sum is analytic. `eFunctionValue_polynomialSegmentMomentPowerSeries_eq_weightedExpSegment` identifies that sum globally with the segment integral formed from the embedded data. `momentSeries_isEFunction_of_holonomic` assembles these facts into the proposed `IsEFunction` predicate **assuming holonomicity**.
-- `exists_nontrivial_relation_finite_coordinates` proves the finite-dimensional linear dependence step used to derive a scalar equation from a finite system. `iterDeriv_eq_differentialRow` constructs the coefficient-row recurrence abstractly, and `exists_nontrivial_scalar_ode_of_system` proves a nonzero scalar differential relation for a coordinate of a finite system over a differential-field extension. `ratFunc_family_clear_denominators` clears the coefficients of a finite rational-function family without losing nontriviality, and `exists_polynomial_scalar_ode_of_rational_system` combines this with the abstract recurrence. The resulting theorem has not yet been instantiated with the moment matrix or connected to the formal polynomial differential equation required by `IsHolonomicPowerSeries`.
-- `powerSeries_map_derivative` and `powerSeries_map_iterated_derivative` prove that coefficientwise ring maps commute with all formal derivatives. `laurentDerivative_ofPowerSeries` proves compatibility with the canonical embedding of power series into Laurent series, and `laurentDerivative_mul` proves the product rule for arbitrary Laurent series. Packaging it as a derivation and proving compatibility with the rational-function embedding remain to be established.
-- `powerSeries_cleared_ode_of_coeff_recurrence` converts a coefficient recurrence into a pole-cleared formal equation. The field-valued primitive identities `derivative_polynomialPrimitiveOverField`, `polynomialPrimitiveOverField_add`, `polynomialPrimitiveOverField_C_mul`, and `polynomialPrimitiveOverField_derivative_eval_sub` lead to `fieldMoment_recurrence_of_polynomial_division`, which proves the needed recurrence from the stated polynomial-division identity. `fieldMomentSeries_cleared_row_of_polynomial_division` then proves one pole-cleared formal row from that identity. The endpoint rows and full formal system are not yet assembled by these declarations.
-- `denominator_dvd_lcmUpto` and `lcmUpto_linear_le_exponential` prove the generic common-denominator divisibility and exponential lcm bound used in the paper. `integral_scaled_lcm_mul_polynomial_segment_moment` provides a clearing factor for each moment once a common input-clearing integer is given. `exists_pos_clearing_finite_polynomial_endpoint_family` constructs such a positive integer for finitely many algebraic input polynomials and endpoints. `exists_common_denominator_for_algebraic_finite_family_moments` combines these results: for a finite family of algebraic polynomial segments it gives, uniformly through order `N`, a positive common denominator with an exponential size bound. `exists_common_denominator_for_finite_dimensional_field_family_moments` reflects that integrality into the common finite-dimensional coefficient field. Its connection to the formal E-function predicate remains to be done.
-- `formalBorel_expMulCoeff` and `formalBorel_shift_sub_scale` prove the Borel identities coefficientwise in the reciprocal formal variable `w`. `formalBorel_exponential` and `formalBorel_finite_exponential_sum` check the formal geometric-series representation of the exponential terms. These results do not establish convergence, the Cauchy-integral representation, or analytic continuation.
-- `inverse_branch_derivative` and `derivative_of_branch_sum` check the algebraic chain rule and differentiation of the finite sum of branch primitives, assuming a differential field and the displayed branch identities. They do not construct the branches or their common algebraic curve.
-- `finite_differential_equation_impossible` and `pole_differential_equation_impossible` prove the finite and infinity order comparisons using Mathlib `AddValuation`; `LaurentSeries.derivative_order_of_neg` proves a concrete finite-pole derivative-order fact for formal Laurent series in characteristic zero. `jump_zero_of_local_orders_and_projective_rigidity` proves the global vanishing deduction **assuming** the indicated local order bounds, the differential equation in a common local one-form basis, an infinity place, and the usual projective rigidity principle. None of these assumptions constructs the paper's curve or proves its local order bounds.
-- `rational_homogeneous_numerator_eq_zero` proves the cleared-denominator obstruction to a nonzero rational solution of `h' + ξh=0`. This does not establish the Fuchsian growth statement or handle the algebraic-over-`ℂ(t)` jump. `formalResidue_derivative_zero` checks that an exact formal Laurent differential has zero residue. The stronger `LaurentSeries.local_residue_zero_of_ode` proves, for formal Laurent series, that `H' + ξH = -B` and an at-most-simple pole for `B` force `H` regular and the residue of `B` zero. `LaurentSeries.simple_pole_coefficient_eq_zero_of_regular_remainder` then extracts the coefficient of a specified simple pole. These results do not construct the paper’s local Laurent expansions or identify the residue with an exponential coefficient.
+These are mathematical hypotheses. Their formulations include the indicated
+changes of coordinates and consequences of the cited results. No derivation
+from the original publications is claimed.
 
-## Remaining proof obligations
+| Field of `IaInputs` | Exact scope of the input |
+| --- | --- |
+| `moments` | [MomentInput](EitIa/SeriesInputs.lean) gives the E-function property and Taylor identification for the entire finite sum, including exponentials. This packages Paper I, Proposition 2.2 with finite-sum closure and evaluation. |
+| `division` | [DivisionInput](EitIa/SeriesInputs.lean) gives Beukers, Proposition 4.1 in factorial-scaled coefficients at a nonzero algebraic zero. The quotient can use a different number field. |
+| `regular` | [RegularSingularityInput](EitIa/Transfer.lean) gives the consequence of André–Chudnovsky–Katz used through Fischler–Rivoal, Theorem 6. It includes passage to the G-series, inversion and multiplication by the reciprocal variable. After clearing denominators the highest derivative has strictly higher coefficient degree than all lower derivatives. |
+| `tree` | [CommonTreeInput](EitIa/Transfer.lean) packages Paper II, Lemmas 7.1–7.2 and §7 with the analytic identification of the Borel germ, continuation to the edges and the normalized Cauchy jump. [EdgeRepresentation](EitIa/TreeInput.lean) states the resulting algebraic branch and linearity properties. |
+| `projective` | [ProjectiveInput](EitIa/TreeInput.lean) supplies the standard smooth projective curve facts used implicitly in Ia, separately from the named citations. [CurveOrders](EitIa/CurveOrders.lean) lists the places, local differentiation laws, an infinity place and rigidity for a finite extension of ℂ(t). |
 
-Paper Ia cites the following inputs for its short proof: Paper I, Proposition 2.2 (the moment system and E-function property); Beukers, Proposition 4.1 (division at a nonzero algebraic zero); the André–Chudnovsky–Katz theorem as cited through Fischler–Rivoal, Theorem 6 (a Fuchsian equation for a G-function); and Paper II, Lemmas 7.1–7.2 and §7 (common-tree representation and the Cauchy jump formula). These inputs must be formulated at the precise scope used here. Paper II's transfer theorem is the result being reproved, not an input to the short proof.
+The common-tree assumption concerns the integral term alone. It gives a
+finite sum of edge periods. On each edge the normalized jump of the Borel
+transform of that integral is a sum of branch densities. The jump is modeled
+as a partially defined operation, single-valued on its domain, killing 1 and
+compatible with addition, differentiation and rational multiplication.
+The edge integral is represented by a linear functional on the branch field
+evaluated at the density. Only its value on the density is prescribed.
+No assertion that arbitrary meromorphic functions are integrable is needed.
+Constructing these data from analytic continuation remains part of the input.
 
-The right-division and monodromy argument, algebraicity and elimination of the jumps, and the final rationality and residue deductions remain internal proof obligations. The checked abstract pole and residue lemmas below do not by themselves connect these steps to the segment integrals or arbitrary compact chains.
+## What Lean derives
 
-1. Justify the E-function and Beukers interfaces against their cited definitions; specify the G-function conditions and André–Chudnovsky–Katz regular-singularity input. Combine the checked segment matrix systems for the entire finite family, and prove holonomicity for the moment series to complete the E-function interface.
-2. Construct or import the common-tree representation with its exact boundary and branch hypotheses, analytic continuation, the Cauchy jump formula, and a Fuchsian differential-operator/right-division interface. Prove algebraicity of the jump from the displayed identities.
-3. Realize the algebraic curve and its places, prove the local differential-order bounds in a common one-form trivialization, and apply projective rigidity. Connect the formal Laurent residue calculation to the rational Borel transform and each exponential coefficient.
-4. Assemble the finite-family transfer theorem and prove the passage from general compact chains to the represented segment chains. Eliminate the earlier specialized transfer hypothesis only after deriving it from the assembled theorem.
+1. [CompactChains.lean](EitIa/CompactChains.lean) uses entire primitives to
+   replace each chain by radial segments. A piece is a C¹ parametrization on
+   the real line restricted to [0,1]. The weights and internal endpoints can be
+   arbitrary complex numbers. Equality of boundary cycles is expressed by
+   equality on every test function. The supplied boundary has algebraic
+   weights and points and total weight zero.
+2. [Infinity.lean](EitIa/Infinity.lean) works in formal Laurent series in
+   w = 1/t with derivative −w² d/dw. Factorization at ξ yields the first-order
+   equation. The exponential terms give the actual fractions b/(t−β).
+3. [DifferentialTransport.lean](EitIa/DifferentialTransport.lean) computes
+   right division on H by induction. The remainder is the polynomial sum of
+   pᵢ(t)(−ξ)ⁱ. [FuchsianSymbol.lean](EitIa/FuchsianSymbol.lean) proves it
+   nonzero by degree dominance. Thus the existence of the jump of H follows
+   from that of the right-hand side. This uses Ia's equation (2) directly,
+   bypassing a separate monodromy proof.
+4. [EdgeElimination.lean](EitIa/EdgeElimination.lean) obtains the jump equation
+   in the branch field. [BranchOrders.lean](EitIa/BranchOrders.lean) proves
+   the branch order formulas from q(x) = t. The degree bound gives the strict
+   pole bound for the primitive. Local order comparison and projective
+   rigidity force the density to vanish. Summing gives F identically zero.
+5. [RationalTransport.lean](EitIa/RationalTransport.lean) constructs the
+   re-expansion of rational functions by common numerators and denominators.
+   The same division argument gives a rational representation of H and its
+   local equation. [PoleExpansion.lean](EitIa/PoleExpansion.lean) isolates
+   the chosen coefficient with regular remainder. The Laurent equation
+   kills that coefficient at every frequency, including points on the tree.
+6. The affine deductions use the empty integral family, grouping any
+   zero frequency with the constant term. In the criterion the degree-zero
+   condition then removes the last possible boundary weight.
 
-The formal statements and their hypotheses are the authoritative scope. `lake build` and `lake env lean Audit.lean` check the listed results; `#print axioms` does not reveal mathematical propositions passed as explicit hypotheses.
+Neither transfer nor Lindemann–Weierstrass is an input to the final theorems.
+Earlier auxiliary declarations accepting those hypotheses remain available
+as intermediate implications. The earlier fixed-field Beukers proposal and
+the separate partial formalization of the moment machinery are not required
+by this proof.
+
+## Verification
+
+Run `lake build` and `lake env lean Audit.lean` in this directory. Inspect
+the printed propositions as well as the axiom report. The latter cannot
+detect mathematical assumptions supplied as arguments. This audit certifies
+the conditional deductions only.
+
+On 2026-12-26 both commands passed with Lean 4.36.0 and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The three final declarations
+reported only `propext`, `Classical.choice` and `Quot.sound`. The source check
+found no proof placeholders or new axiom declarations.

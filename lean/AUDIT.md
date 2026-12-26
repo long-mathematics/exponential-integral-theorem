@@ -2,7 +2,20 @@
 
 Source under review: [`papers/01a-short-proof/eit-ia.tex`](../papers/01a-short-proof/eit-ia.tex), repository main at `0aff216159929801a972cae72286f806b50eec92`, especially the transfer theorem and the subsequent EIT I consequence. The source proves a finite-family transfer statement and deduces transcendence for nonconstant algebraic polynomial phases and distinct algebraic endpoints.
 
-## Trust boundary
+## Current result
+
+The conditional proof and its five explicit hypotheses are documented in
+[TRANSFER-AUDIT.md](TRANSFER-AUDIT.md). The main declarations are
+`paperIa_transfer`, `paperIa_criterion` and `paperIa_transcendental`.
+They derive the segment transfer implication, then use it for chains,
+boundary cycles and intervals. They require neither a transfer hypothesis
+nor a separate Lindemann–Weierstrass hypothesis.
+
+The following notes describe the initial implementation as of 2026-12-23.
+Its standalone conditional lemmas are still present. The limitations in
+those notes describe that earlier stage.
+
+## Historical trust boundary
 
 This project is an initial **conditional** formalization. The transfer assertion used as a hypothesis is a specialization of the paper's main theorem, not an independent formal derivation of that theorem. The project does not establish Beukers' division theorem, the G-function regular-singularity theorem, the common-tree representation, the Cauchy jump formula, or their application to the paper’s algebraic curve and residues. Subsequent partial internal results and their explicit assumptions are tracked in [TRANSFER-AUDIT.md](TRANSFER-AUDIT.md). The interval is the explicit straight segment; general compact chains and finite families of phases are outside the current checked conclusion. The degree-one case separately assumes the Lindemann–Weierstrass exponential-difference consequence stated in Lean; this is an alternative to the paper’s use of transfer with an empty integral family. Consult the Lean declaration signatures for exact hypotheses and conclusions.
 

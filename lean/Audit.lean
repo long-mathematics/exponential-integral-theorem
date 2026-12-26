@@ -123,3 +123,27 @@ import EitIa
 #print axioms EitIa.fieldMoment_recurrence_of_polynomial_division
 #print axioms EitIa.fieldMomentSeries_cleared_row_of_polynomial_division
 #print axioms EitIa.laurentDerivative_mul
+
+-- The actual transfer theorem, its assumptions and its corollary.
+#print EitIa.IaInputs
+#print EitIa.MomentInput
+#print EitIa.DivisionInput
+#print EitIa.RegularSingularityInput
+#print EitIa.CommonTreeInput
+#print EitIa.EdgeRepresentation
+#print EitIa.ProjectiveInput
+#check EitIa.paperIa_transfer
+#check EitIa.paperIa_transcendental
+#print axioms EitIa.DifferentialTransport.solve
+#print axioms EitIa.rationalTransport
+#print axioms EitIa.branchPrimitive_of_polynomial
+#print axioms EitIa.edge_vanishes
+#print axioms EitIa.borel_total
+#print axioms EitIa.coefficients_vanish
+#print axioms EitIa.segment_transfer
+#print axioms EitIa.smoothChainPeriod_eq_boundary
+#print axioms EitIa.paperIa_transfer
+#print axioms EitIa.paperIa_transcendental
+#check EitIa.paperIa_criterion
+#print axioms EitIa.paperIa_boundary_criterion
+#print axioms EitIa.paperIa_criterion

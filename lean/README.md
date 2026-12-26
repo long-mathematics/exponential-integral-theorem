@@ -1,8 +1,19 @@
-# EIT Ia: conditional Lean formalization
+# EIT Ia in Lean
 
-This project pins Lean 4.36.0 and Mathlib `v4.36.0`; `lake-manifest.json` records the resolved dependency commits. It formalizes the straight-segment exponential integral and, **assuming a stated specialization of Paper Ia's transfer theorem and a stated Lindemann–Weierstrass consequence**, proves the transcendence conclusion for every nonconstant polynomial phase at every nonzero algebraic parameter. It also checks two abstract operator identities from the proof. This does not formalize the transfer theorem itself or establish the full result unconditionally. See [AUDIT.md](AUDIT.md) for the precise trust boundary and remaining work.
+[Transfer.lean](EitIa/Transfer.lean) proves the conditional transfer equivalence
+`EitIa.paperIa_transfer` for finite chains of continuously differentiable pieces
+and the interval consequence `EitIa.paperIa_transcendental` for every nonconstant
+algebraic polynomial phase. [Criterion.lean](EitIa/Criterion.lean) proves the general algebraic-value
+criterion `EitIa.paperIa_criterion`. Both corollaries include the affine case.
 
-From this directory, with Elan installed and on `PATH`, fetch Mathlib's precompiled cache and build:
+The five hypotheses are grouped in `IaInputs`. They cover the E-function moment
+and division results, Borel regular singularity, the common-tree and jump
+representation, and standard projective curve facts. Neither the transfer
+theorem of Paper II nor Lindemann–Weierstrass is a hypothesis of the final results.
+See [the audit](TRANSFER-AUDIT.md) for the precise scope of these formulations.
+
+The project pins Lean 4.36.0 and Mathlib v4.36.0. With Elan on PATH, run from
+this directory
 
 ```bash
 lake exe cache get
@@ -10,6 +21,6 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the logical axioms used by the checked declarations. Both mathematical hypotheses are explicit arguments to the conditional theorem, so they are not shown as global axioms. Verify declaration signatures and the audit alongside this output.
-
-Ongoing work on the transfer theorem and its remaining proof obligations is documented in [TRANSFER-AUDIT.md](TRANSFER-AUDIT.md). The scoped search for reusable Lean inputs is recorded in [EXTERNAL-INPUTS.md](EXTERNAL-INPUTS.md). The transfer theorem is not yet proved.
+The audit prints the assumptions, theorem signatures and logical axioms.
+Explicit mathematical hypotheses do not appear in the logical axiom list.
+[EXTERNAL-INPUTS.md](EXTERNAL-INPUTS.md) records an earlier library search.
